@@ -1,0 +1,82 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Columna de celular centrada; el fondo exterior lo da el tema */
+.marco {
+  min-height: 100vh;
+  background: var(--t-fondo-2);
+}
+
+.invitacion {
+  max-width: 460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--t-fondo);
+}
+
+.seccion-pendiente {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  border-bottom: 1px dashed var(--t-salvia);
+}
+
+.no-encontrado {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}

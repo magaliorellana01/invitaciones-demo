@@ -1,0 +1,17 @@
+[data-tema="lacre-olivo"] {
+  --t-fondo: #f6f1e8;
+  --t-fondo-2: #ece5d8;
+  --t-oliva: #5e6e4b;
+  --t-oliva-oscuro: #45532f;
+  --t-salvia: #a3ae8f;
+  --t-beige: #ddd0bd;
+  --t-dorado: #b39a64;
+  --t-texto: #3a4130;
+  --t-texto-claro: #f6f1e8;
+
+  --t-fuente-script: "Great Vibes", cursive;
+  --t-fuente-texto: "Cormorant Garamond", Georgia, serif;
+
+  font-family: var(--t-fuente-texto);
+  color: var(--t-texto);
+}

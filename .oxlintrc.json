@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc"],
+  "env": { "browser": true, "es2022": true },
+  "categories": { "correctness": "error" },
+  "rules": { "react/react-in-jsx-scope": "off" }
+}
