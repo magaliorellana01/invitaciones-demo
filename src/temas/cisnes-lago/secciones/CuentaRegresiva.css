@@ -1,26 +1,27 @@
 .cl-cuenta__unidades {
   display: flex;
   justify-content: center;
-  gap: 10px;
 }
 .cl-cuenta__unidades div {
-  width: 70px;
-  padding: 12px 0;
-  border: 1px solid var(--t-linea);
-  border-radius: 8px;
-  background: var(--t-superficie);
+  flex: 1;
+  max-width: 90px;
+  padding: 6px 0;
+}
+.cl-cuenta__unidades div + div {
+  border-left: 1px solid var(--t-beige);
 }
 .cl-cuenta__unidades b {
   display: block;
-  font-size: 32px;
+  font-size: 44px;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
   color: var(--t-oliva-oscuro);
 }
 .cl-cuenta__unidades span {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--t-texto-suave);
 }

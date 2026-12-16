@@ -71,3 +71,10 @@
 .cl-lugar .cl-btn--pildora + .cl-btn--pildora {
   margin-top: 10px;
 }
+/* con calendario (Premium y Pro), los dos botones miden lo mismo */
+.cl-lugar .cl-btn--pildora:has(+ .cl-btn--pildora),
+.cl-lugar .cl-btn--pildora + .cl-btn--pildora {
+  width: min(100%, 290px);
+  padding-inline: 14px;
+  letter-spacing: 0.1em;
+}

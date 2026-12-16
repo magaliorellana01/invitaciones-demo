@@ -226,8 +226,8 @@
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 600ms ease,
-    transform 600ms ease;
+    opacity var(--t-fundido, 600ms) ease,
+    transform var(--t-fundido, 600ms) ease;
 }
 .cl-portada--rapido.cl-portada--cierre {
   transform: translateX(-50%);
@@ -240,5 +240,171 @@
 @media (prefers-reduced-motion: reduce) {
   .cl-portada > .cl-portada__tocar {
     animation: none;
+  }
+}
+
+/* ================= Portada animada (Premium y Pro) ================= */
+
+/* ---- Sobre cerrado: fondo, tarjeta (escondida), bolsillo, solapa y sello ---- */
+.cl-portada--animada .cl-sobre__cuerpo {
+  perspective: 900px;
+}
+.cl-sobre__ventana {
+  position: absolute;
+  z-index: 1;
+  inset: -200% 0 0;
+  clip-path: inset(0 0 0.9% 0); /* que no asome ningún filo bajo el sobre */
+  overflow: hidden;
+}
+/* la ventana mide 3 altos de sobre (2 por encima): posiciones en tercios */
+.cl-portada .cl-sobre__ventana > .cl-carta {
+  position: absolute;
+  top: 0;
+  height: calc(100% / 3);
+  translate: 0 calc((2 + var(--tarjeta-adentro)) * 100%);
+}
+.cl-portada .cl-carta__hoja {
+  position: relative;
+}
+.cl-carta img {
+  position: static;
+  width: 100%;
+  height: auto;
+  filter: contrast(1.12) drop-shadow(0 -2px 5px color-mix(in srgb, var(--t-sombra) 26%, transparent));
+}
+.cl-portada .cl-carta__nombre {
+  position: absolute;
+  top: var(--nombre-arriba);
+  right: 6%;
+  left: 6%;
+  color: var(--t-texto);
+  font-family: var(--t-fuente-script);
+  font-size: 26px;
+}
+.cl-sobre__bolsillo {
+  z-index: 2;
+}
+/* La solapa gira sobre su pliegue (el borde inferior de la imagen) */
+.cl-sobre__tapa {
+  bottom: calc(100% - 1.5px);
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  transform-origin: bottom;
+  transform: rotateX(180deg);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--t-sombra) 26%, transparent));
+}
+.cl-portada--animada .cl-sobre__sello {
+  z-index: 4;
+}
+
+/* ---- Apertura: sello, solapa, tarjeta (después, el fundido de .cl-portada--cierre) ---- */
+.cl-portada--abriendo {
+  pointer-events: none;
+}
+.cl-portada--abriendo .cl-sobre__sello {
+  animation: cl-sello var(--t-sello) ease-in forwards;
+}
+.cl-portada--abriendo .cl-sobre__tapa {
+  animation:
+    cl-tapa var(--t-solapa) ease-in-out var(--t-sello) forwards,
+    cl-tapa-atras var(--t-solapa) linear var(--t-sello) forwards;
+}
+.cl-portada--abriendo .cl-sobre__ventana > .cl-carta {
+  animation: cl-carta var(--t-tarjeta) cubic-bezier(0.4, 0, 0.2, 1) calc(var(--t-sello) + var(--t-solapa)) forwards;
+}
+.cl-portada--abriendo .cl-portada__tocar {
+  opacity: 0;
+  animation: none;
+  transition: opacity 200ms ease;
+}
+@keyframes cl-sello {
+  to {
+    opacity: 0;
+    translate: 0 -18px;
+    rotate: 14deg;
+    scale: 1.08;
+  }
+}
+@keyframes cl-tapa {
+  to {
+    transform: rotateX(0deg) scaleY(var(--solapa));
+  }
+}
+/* a mitad del giro (de canto) pasa por detrás del fondo y de la tarjeta */
+@keyframes cl-tapa-atras {
+  0%,
+  49.9% {
+    z-index: 3;
+  }
+  50%,
+  100% {
+    z-index: -1;
+  }
+}
+@keyframes cl-carta {
+  to {
+    translate: 0 calc((2 + var(--tarjeta-afuera)) * 100%);
+  }
+}
+
+/* ---- Ambiente mientras espera (solo transform y opacity) ---- */
+.cl-portada > .cl-portada__agua {
+  position: absolute;
+  inset: 50% -40% 13%; /* no llega hasta "Tocá para abrir el sobre" */
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    var(--t-blanco-texto) 46%,
+    transparent 56%,
+    color-mix(in srgb, var(--t-blanco-texto) 60%, transparent) 66%,
+    transparent 76%
+  );
+  opacity: var(--agua-opacidad);
+  -webkit-mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+  mask-image: linear-gradient(transparent, black 30%, black 70%, transparent);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-portada--animada > .cl-portada__agua {
+    animation: cl-agua var(--agua-ciclo) ease-in-out infinite alternate;
+  }
+  .cl-portada--animada .cl-estanque > .cl-cisnes {
+    animation: cl-nadar var(--cisnes-ciclo) ease-in-out infinite;
+  }
+  .cl-portada--animada .cl-nenufares {
+    animation: cl-mecer var(--nenu-ciclo) ease-in-out infinite alternate;
+  }
+  .cl-portada--animada .cl-nenufares--espejado {
+    animation-delay: var(--nenu-desfasaje);
+  }
+}
+@keyframes cl-agua {
+  from {
+    translate: -18% 0;
+  }
+  to {
+    translate: 18% 0;
+  }
+}
+@keyframes cl-nadar {
+  25% {
+    translate: var(--cisnes-x) calc(var(--cisnes-y) * -1);
+  }
+  50% {
+    translate: 0 0;
+  }
+  75% {
+    translate: calc(var(--cisnes-x) * -1) calc(var(--cisnes-y) * -1);
+  }
+}
+@keyframes cl-mecer {
+  from {
+    translate: calc(var(--nenu-x) * -1) 0;
+    rotate: calc(var(--nenu-giro) * -1);
+  }
+  to {
+    translate: var(--nenu-x) 1px;
+    rotate: var(--nenu-giro);
   }
 }
