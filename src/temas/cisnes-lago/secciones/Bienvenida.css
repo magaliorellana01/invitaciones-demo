@@ -1,0 +1,33 @@
+.cl-bienvenida__cisnes {
+  display: block;
+  width: 78%;
+  height: auto;
+  aspect-ratio: 1100 / 471;
+  margin: 0 auto 8px;
+}
+.cl-bienvenida__acceso {
+  margin-top: 22px;
+  padding: 20px;
+  border-block: 1px solid var(--t-linea);
+}
+.cl-bienvenida__acceso p {
+  margin: 0;
+}
+.cl-bienvenida__lugar {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t-oliva-oscuro);
+}
+.cl-bienvenida__para {
+  font-style: italic;
+}
+.cl-bienvenida__invitado {
+  font-size: 22px;
+  font-weight: 600;
+}
+.cl-bienvenida__acceso .cl-bienvenida__fecha {
+  margin-top: 10px;
+  color: var(--t-texto-suave);
+}

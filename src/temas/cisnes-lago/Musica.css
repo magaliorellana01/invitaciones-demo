@@ -1,0 +1,26 @@
+[data-tema="cisnes-lago"] .cl-musica {
+  position: fixed;
+  right: max(16px, calc(50vw - 230px + 16px));
+  bottom: 20px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--t-beige);
+  border-radius: 50%;
+  background: var(--t-fondo);
+  color: var(--t-oliva-oscuro);
+  cursor: pointer;
+}
+[data-tema="cisnes-lago"] .cl-musica:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  [data-tema="cisnes-lago"] .cl-musica:hover {
+    background: var(--t-oliva-oscuro);
+    color: var(--t-blanco-texto);
+  }
+}

@@ -1,0 +1,25 @@
+.cl-dialogo {
+  max-width: min(320px, 90vw);
+  padding: 24px;
+  border: 1px solid var(--t-linea);
+  border-radius: 14px;
+  background: var(--t-fondo);
+  color: var(--t-texto);
+  font: 500 17px/1.5 var(--t-fuente-texto);
+  text-align: center;
+}
+.cl-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-sombra) 60%, transparent);
+}
+.cl-dialogo__titulo {
+  margin: 0 0 8px;
+  font-size: 22px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.cl-dialogo__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}

@@ -1,0 +1,19 @@
+.cl-mesa__tarjeta {
+  max-width: 280px;
+  margin: 12px auto 0;
+  padding: 16px;
+  border: 1px solid var(--t-linea);
+  border-radius: 12px;
+  background: var(--t-superficie);
+}
+.cl-mesa__tarjeta p {
+  margin: 0;
+}
+.cl-mesa__mesa {
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--t-oliva-oscuro);
+}
+.cl-mesa__aviso {
+  font-weight: 600;
+}

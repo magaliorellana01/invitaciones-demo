@@ -1,0 +1,172 @@
+.cl-portada {
+  position: fixed;
+  top: var(--barra-alto, 0px);
+  left: 50%;
+  z-index: 50;
+  transform: translateX(-50%);
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 460px);
+  height: calc(100vh - var(--barra-alto, 0px));
+  height: calc(100dvh - var(--barra-alto, 0px));
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--t-sombra);
+  color: var(--t-blanco-texto);
+  font-family: var(--t-fuente-texto);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.cl-portada:focus-visible {
+  outline: 3px solid var(--t-dorado-claro);
+  outline-offset: -6px;
+}
+.cl-portada > span {
+  position: relative;
+  display: block;
+}
+.cl-portada__lago,
+.cl-portada > .cl-portada__velo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cl-portada__lago {
+  object-fit: cover;
+}
+/* Velo oscuro: más cargado detrás del texto, suave abajo para que se vea el agua */
+.cl-portada > .cl-portada__velo {
+  background: linear-gradient(
+    color-mix(in srgb, var(--t-sombra) 58%, transparent),
+    color-mix(in srgb, var(--t-sombra) 66%, transparent) 30%,
+    color-mix(in srgb, var(--t-sombra) 64%, transparent) 60%,
+    color-mix(in srgb, var(--t-sombra) 34%, transparent)
+  );
+}
+
+.cl-portada > .cl-portada__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 5cqh;
+  padding: 0 16px;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--t-sombra) 70%, transparent);
+}
+.cl-portada__titulo {
+  font-family: var(--t-fuente-script);
+  font-size: min(15cqw, 8.6cqh);
+  line-height: 1.15;
+}
+.cl-portada__sub {
+  margin-top: 1cqh;
+  font-size: min(4cqw, 2.2cqh);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+.cl-portada__linea {
+  width: 64px;
+  height: 1px;
+  margin: 1.8cqh 0;
+  background: var(--t-dorado-claro);
+}
+.cl-portada__nombres {
+  display: flex;
+  flex-direction: column;
+  font-size: min(8cqw, 4.2cqh);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cl-portada__y {
+  font-family: var(--t-fuente-script);
+  font-size: 1.35em;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--t-dorado-claro);
+}
+.cl-portada__fecha {
+  margin-top: 1.8cqh;
+  font-size: min(4.8cqw, 2.6cqh);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+.cl-portada__lugar {
+  margin-top: 0.4cqh;
+  font-size: min(4.2cqw, 2.3cqh);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ---- Sobre cerrado (piezas de 900 x 600; la solapa, 900 x 371 con el pliegue en y=367) ---- */
+.cl-portada > .cl-sobre {
+  flex: none;
+  width: min(82cqw, 45cqh);
+  aspect-ratio: 3 / 2;
+  margin-top: auto;
+  filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--t-sombra) 55%, transparent));
+}
+.cl-sobre img {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+.cl-sobre__fondo,
+.cl-sobre__bolsillo {
+  top: 0;
+}
+/* Cerrada: espejada hacia abajo sobre el pliegue (y=367 de la solapa = borde superior del sobre) */
+.cl-sobre__solapa {
+  top: calc(-367 / 600 * 100%);
+  transform-origin: 50% calc(367 / 371 * 100%);
+  transform: scaleY(-1);
+  filter: drop-shadow(0 -3px 4px color-mix(in srgb, var(--t-sombra) 26%, transparent));
+}
+/* El disco del sello (centro en 31% / 70% de su imagen) cae sobre la punta de la solapa */
+.cl-sobre img.cl-sobre__sello {
+  left: 38.5%;
+  top: 30%;
+  width: 37%;
+}
+
+.cl-portada > .cl-portada__tocar {
+  margin: 2.6cqh 0 3cqh;
+  font-size: min(4.8cqw, 2.6cqh);
+  font-style: italic;
+  font-weight: 600;
+  text-shadow: 0 1px 8px var(--t-sombra);
+  animation: cl-pulso 2.4s ease-in-out infinite;
+}
+@keyframes cl-pulso {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ---- Fundido al abrir ---- */
+.cl-portada--cierre {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+.cl-portada--rapido.cl-portada--cierre {
+  transition-duration: 300ms;
+}
+/* la invitación se ve por debajo durante el fundido */
+.capa-portada:has(.cl-portada--cierre) {
+  background: transparent;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-portada > .cl-portada__tocar {
+    animation: none;
+  }
+}

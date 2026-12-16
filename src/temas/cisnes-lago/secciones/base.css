@@ -1,0 +1,252 @@
+/* Estilos compartidos por las secciones de Cisnes del lago */
+.cl-s {
+  padding: 44px 28px;
+  border-bottom: 1px solid var(--t-linea);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+}
+.cl-s *,
+.cl-s *::before,
+.cl-s *::after {
+  box-sizing: border-box;
+}
+.cl-titulo,
+.cl-script {
+  margin: 0;
+  color: var(--t-oliva-oscuro);
+}
+.cl-titulo {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.cl-script {
+  font-family: var(--t-fuente-script);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+/* el título recibe el foco al abrir la portada (no es un control) */
+.cl-titulo:focus,
+.cl-script:focus {
+  outline: none;
+}
+.cl-ramita {
+  display: block;
+  width: 96px;
+  height: 28px;
+  margin: 8px auto 18px;
+  color: var(--t-oliva);
+}
+.cl-eb {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.cl-p {
+  max-width: 30ch;
+  margin: 0 auto 12px;
+}
+
+/* ---- Botón ---- */
+.cl-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--t-oliva-oscuro);
+  border-radius: 4px;
+  background: var(--t-oliva-oscuro);
+  color: var(--t-blanco-texto);
+  font: 600 13px var(--t-fuente-texto);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.cl-btn--borde {
+  background: transparent;
+  color: var(--t-oliva-oscuro);
+}
+.cl-btn--claro {
+  border-color: var(--t-blanco-texto);
+  background: var(--t-blanco-texto);
+  color: var(--t-oliva-oscuro);
+}
+.cl-btn:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .cl-btn:hover {
+    background: var(--t-texto);
+    color: var(--t-blanco-texto);
+  }
+}
+
+/* ---- Campos de formulario ---- */
+.cl-campo {
+  display: block;
+  max-width: 280px;
+  margin: 0 auto 12px;
+  text-align: left;
+}
+.cl-campo > label,
+.cl-etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.cl-inp {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--t-beige);
+  border-radius: 6px;
+  background: var(--t-fondo);
+  color: var(--t-texto);
+  font: 500 16px var(--t-fuente-texto);
+}
+.cl-inp::placeholder {
+  color: var(--t-texto-suave);
+  opacity: 1;
+}
+textarea.cl-inp {
+  min-height: 74px;
+  resize: vertical;
+}
+.cl-inp:focus-visible,
+.cl-opc:focus-within {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}
+.cl-inp[aria-invalid="true"] {
+  border-color: var(--t-error);
+}
+.cl-error {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t-error);
+}
+.cl-estado {
+  margin: 12px auto 0;
+  font-weight: 600;
+}
+.cl-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Formulario de confirmación (Pro) ---- */
+.cl-rsvp__opciones {
+  max-width: 280px;
+  margin: 0 auto 12px;
+  padding: 0;
+  border: 0;
+}
+.cl-opc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--t-beige);
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+.cl-opc input {
+  accent-color: var(--t-oliva-oscuro);
+}
+.cl-cnt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cl-cnt button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--t-oliva-oscuro);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--t-oliva-oscuro);
+  font-size: 20px;
+  cursor: pointer;
+}
+.cl-cnt button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cl-cnt button:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}
+.cl-rsvp__tarjeta {
+  max-width: 280px;
+  margin: 12px auto 16px;
+  padding: 16px;
+  border: 1px solid var(--t-linea);
+  border-radius: 12px;
+  background: var(--t-superficie);
+}
+.cl-rsvp__tarjeta p {
+  margin: 0;
+}
+.cl-rsvp__decision {
+  font-family: var(--t-fuente-script);
+  font-size: 32px;
+  color: var(--t-oliva-oscuro);
+}
+
+/* ---- Aparición suave (Premium y Pro, ver logica/useAparecer.js) ---- */
+.cl-s [data-aparece] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    transform 600ms ease var(--aparece-retraso, 0ms);
+}
+.cl-s [data-aparece="oculto"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ---- Íconos con movimiento (Pro) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .cl-iconos-vivos .cl-dresscode__icono {
+    animation: cl-flotar 2.8s ease-in-out infinite;
+  }
+  .cl-iconos-vivos li:nth-child(2) .cl-dresscode__icono {
+    animation-delay: -1.4s;
+  }
+  .cl-iconos-vivos .cl-lugar__pin {
+    animation: cl-flotar 1.8s ease-in-out infinite;
+  }
+}
+@keyframes cl-flotar {
+  50% {
+    translate: 0 -5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-s [data-aparece] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+  .cl-btn {
+    transition: none;
+  }
+}
