@@ -1,11 +1,28 @@
-.cl-regalos__alias {
-  margin: 0;
-  font-size: 22px;
+.cl-regalos__tarjeta {
+  max-width: 300px;
+  margin: 22px auto 0;
+  padding: 4px 18px;
+  border: 1px solid var(--t-beige);
+  background: var(--t-campo);
+}
+.cl-regalos__dato {
+  padding: 16px 0;
+}
+.cl-regalos__dato + .cl-regalos__dato {
+  border-top: 1px solid var(--t-linea);
+}
+.cl-regalos__dato p {
+  margin: 0 0 10px;
+  font-size: 19px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.cl-regalos__dato .cl-eb {
+  margin-bottom: 2px;
+  font-size: 12px;
+}
 .cl-regalos__titular {
-  margin: 2px 0 14px;
+  margin: 12px 0 0;
   font-size: 15px;
   color: var(--t-texto-suave);
 }

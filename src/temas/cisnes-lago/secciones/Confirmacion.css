@@ -3,11 +3,29 @@
   border: 0;
 }
 .cl-confirmacion__cuerpo {
-  padding: 44px 28px 36px;
+  padding: 52px 28px 44px;
+}
+.cl-confirmacion__cuerpo .cl-p {
+  margin-bottom: 22px;
+}
+.cl-confirmacion__cuerpo form {
+  margin-bottom: 14px;
+}
+.cl-confirmacion__playlist {
+  margin: 0 0 14px;
+}
+.cl-confirmacion__cuerpo .cl-ramita--filete {
+  margin: 28px auto 12px;
+}
+.cl-confirmacion__frase {
+  max-width: 28ch;
+  margin: 0 auto;
+  font-style: italic;
+  font-size: 18px;
 }
 .cl-pie {
   position: relative;
-  min-height: 190px;
+  min-height: 170px;
   background: var(--t-sombra);
   color: var(--t-blanco-texto);
 }
@@ -28,10 +46,4 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-}
-.cl-confirmacion__cuerpo p {
-  margin-bottom: 12px;
-}
-.cl-confirmacion__cuerpo form {
-  margin-bottom: 14px;
 }

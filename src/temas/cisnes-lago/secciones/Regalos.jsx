@@ -155,39 +155,48 @@ export default function Regalos({ evento, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
   const dinero = Boolean(funciones?.regaloDinero)
-  // null | 'copiado' | 'error'
+  // null | { nombre, ok }
   const [aviso, setAviso] = useState(null)
   const timer = useRef(null)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  const copiar = async () => {
-    const ok = await copiarTexto(evento.alias)
-    setAviso(ok ? 'copiado' : 'error')
+  const copiar = async (nombre, valor) => {
+    const ok = await copiarTexto(valor)
+    setAviso({ nombre, ok })
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setAviso(null), MS_AVISO)
   }
+  const datos = [
+    ['Alias', evento.alias],
+    ['CBU', evento.cbu],
+  ].filter(([, valor]) => valor)
 
   return (
-    <section className={`cl-s cl-regalos${dinero ? ' cl-regalos--dinero' : ''}`} ref={raiz}>
-
-      <div className="cl-panel" data-aparece>
-        <Titulo>Nuestro regalo</Titulo>
+    <section className="cl-s cl-regalos" ref={raiz}>
+      <div data-aparece>
+        <Titulo>Regalos</Titulo>
         {dinero ? (
           <RegaloDinero evento={evento} />
         ) : (
           <>
-            <p className="cl-p cl-regalos__texto">{evento.fraseRegalos}</p>
-            <p className="cl-regalos__alias">{evento.alias}</p>
+            <p className="cl-p">{evento.fraseRegalos}</p>
+            <div className="cl-regalos__tarjeta">
+              {datos.map(([nombre, valor]) => (
+                <div key={nombre} className="cl-regalos__dato">
+                  <p className="cl-eb">{nombre}</p>
+                  <p>{valor}</p>
+                  <button type="button" className="cl-btn" onClick={() => copiar(nombre, valor)} aria-label={`Copiar ${nombre}`}>
+                    {aviso?.nombre === nombre && aviso.ok ? '¡Copiado!' : 'Copiar'}
+                  </button>
+                </div>
+              ))}
+            </div>
             <p className="cl-regalos__titular">Titular: {evento.titularAlias}</p>
-            <button type="button" className="cl-btn" onClick={copiar}>
-              {aviso === 'copiado' ? '¡Alias copiado!' : 'Copiar alias'} <span aria-hidden="true">⧉</span>
-            </button>
-            <span className="cl-socl-lector" role="status">
-              {aviso === 'copiado' && 'Alias copiado al portapapeles'}
-              {aviso === 'error' && 'No se pudo copiar. Copialo a mano.'}
+            <span className="cl-solo-lector" role="status">
+              {aviso && (aviso.ok ? `${aviso.nombre} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
             </span>
-            {aviso === 'error' && <p className="cl-regalos__error">No se pudo copiar: copialo a mano.</p>}
+            {aviso && !aviso.ok && <p className="cl-regalos__error">No se pudo copiar: copialo a mano.</p>}
           </>
         )}
       </div>

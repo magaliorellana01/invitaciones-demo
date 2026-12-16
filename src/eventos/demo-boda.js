@@ -92,6 +92,7 @@ const demoBoda = {
   regalosIniciales: [{ monto: 50000, nombre: 'Lucía Fernández', mensaje: '¡Para la luna de miel!' }],
   alias: 'camila.joaquin.boda',
   titularAlias: 'Camila Fernández',
+  cbu: '0000000000000000000000', // ficticio: la demo no recibe dinero
   fechaLimiteConfirmacion: '2027-03-06',
 }
 
