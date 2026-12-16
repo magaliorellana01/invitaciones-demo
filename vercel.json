@@ -1,6 +1,6 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/demo/lacre-olivo/estandar", "permanent": false }
+    { "source": "/", "destination": "/casamiento/lacre-olivo/estandar", "permanent": false }
   ],
   "rewrites": [
     { "source": "/((?!.*\\.[^/]+$).*)", "destination": "/index.html" }

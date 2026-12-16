@@ -1,0 +1,11 @@
+.marco {
+  min-height: 100vh;
+  background: var(--t-fondo-2);
+}
+
+.invitacion {
+  max-width: 460px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--t-fondo);
+}
