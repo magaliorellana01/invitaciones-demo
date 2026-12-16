@@ -9,18 +9,46 @@ import { dibujarCinta } from '../../comun/3d/cinta.js'
 import { geometriaLacre } from '../../comun/3d/geometriaLacre.js'
 import { useParalaje } from '../../comun/3d/useParalaje.js'
 import { cl, grados, liberarEscena, materialesDe, suave, textura } from '../../comun/3d/utiles.js'
+import { CINTA_ALTO, CINTA_Y as CINTA_Y_ARRIBA, GRADOS_TAPA, LADO_SELLO, RAMAS, T_CINTA, T_SELLO, T_TAPA } from './composicion.js'
 import { dibujarFrente, dibujarSello, fuentesDelTema, leerColores } from './texturas.js'
 
 const FOV = 30
 const DIST = 6
 const T = 0.012 // grosor de la tarjeta (alto de la tarjeta = 1)
-const CINTA_Y = -0.245
-const CINTA_ALTO = 0.075
+const CINTA_Y = 0.5 - CINTA_Y_ARRIBA
 const CINTA_GROSOR = 0.006
 const R_SELLO = 0.088
 const MAX_GRADOS = 4
 
 const MAX_TEXTURA = 2048
+// Luces blancas y moderadas: con sRGB en salida y sin tone mapping, el papel se ve como en la imagen original
+const LUZ_HEMI = 1
+const LUZ_DIRECTA = 1.4
+const LUZ_ENTORNO = 0.25
+
+function texturaImagen(img) {
+  const t = new THREE.Texture(img)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  t.needsUpdate = true
+  return t
+}
+
+// Sombra suave y difusa del sello (color del tema, con transparencia)
+function dibujarSombraSello(c) {
+  const S = 256
+  const k = lienzo(S, S)
+  const ctx = k.getContext('2d')
+  ctx.shadowColor = c.texto
+  ctx.shadowBlur = 36
+  ctx.shadowOffsetX = S * 2
+  ctx.fillStyle = c.texto
+  ctx.globalAlpha = 0.55
+  ctx.beginPath()
+  ctx.arc(S / 2 - S * 2, S / 2, S * 0.2, 0, Math.PI * 2)
+  ctx.fill()
+  return k
+}
 
 function Mundo({ rec, abierta, reducido, onListo }) {
   const { size, invalidate } = useThree()
@@ -29,6 +57,7 @@ function Mundo({ rec, abierta, reducido, onListo }) {
   const par = useRef()
   const bisagra = useRef()
   const sello = useRef()
+  const selloSombra = useRef()
   const cintaI = useRef()
   const cintaD = useRef()
   const ramas = useRef([])
@@ -47,7 +76,7 @@ function Mundo({ rec, abierta, reducido, onListo }) {
   useFrame((st, dt) => {
     cuadros.current += 1
     if (reducido && cuadros.current < 3) invalidate()
-    if (cuadros.current >= 3 && !avisado.current) {
+    if (cuadros.current >= 2 && !avisado.current) {
       avisado.current = true
       onListo()
     }
@@ -64,7 +93,7 @@ function Mundo({ rec, abierta, reducido, onListo }) {
 
     if (ini.current == null) {
       ini.current = t
-      const todos = [sello.current, cintaI.current, cintaD.current, ...ramas.current, tul.current]
+      const todos = [sello.current, selloSombra.current, cintaI.current, cintaD.current, ...ramas.current, tul.current]
       for (const g of todos) {
         if (!g) continue
         for (const m of materialesDe(g)) {
@@ -82,22 +111,26 @@ function Mundo({ rec, abierta, reducido, onListo }) {
     }
 
     // 0–0,7 s: el sello se despega
-    const ps = suave(cl(s / 0.7))
+    const ps = suave(cl((s - T_SELLO[0]) / (T_SELLO[1] - T_SELLO[0])))
     sello.current.position.z = T / 2 + CINTA_GROSOR + 0.008 + ps * 0.9
     sello.current.rotation.z = ps * 0.7
     sello.current.rotation.x = ps * 0.35
     opacidad(sello.current, 1 - ps)
+    if (selloSombra.current) {
+      selloSombra.current.scale.setScalar(1 + ps * 0.8)
+      opacidad(selloSombra.current, 1 - ps)
+    }
 
     // 0,3–1 s: las dos mitades de la cinta se deslizan y se desvanecen
-    const pc = suave(cl((s - 0.3) / 0.7))
+    const pc = suave(cl((s - T_CINTA[0]) / (T_CINTA[1] - T_CINTA[0])))
     cintaI.current.position.x = -pc * A * 0.75
     cintaD.current.position.x = pc * A * 0.75
     opacidad(cintaI.current, 1 - pc)
     opacidad(cintaD.current, 1 - pc)
 
     // 0,8–2 s: la tarjeta se abre con bisagra a la izquierda; las ramas se alejan
-    const pt = suave(cl((s - 0.8) / 1.2))
-    bisagra.current.rotation.y = -pt * grados(110)
+    const pt = suave(cl((s - T_TAPA[0]) / (T_TAPA[1] - T_TAPA[0])))
+    bisagra.current.rotation.y = -pt * grados(GRADOS_TAPA)
     ramas.current.forEach((g) => {
       if (!g) return
       const d = g.userData.dir
@@ -111,11 +144,11 @@ function Mundo({ rec, abierta, reducido, onListo }) {
   return (
     <>
       <color attach="background" args={[c.fondo2]} />
-      <hemisphereLight args={[c.fondo, c.beige, 0.9]} />
+      <hemisphereLight args={['white', 'white', LUZ_HEMI]} />
       <directionalLight
-        color={c.fondo}
+        color="white"
         position={[-1.6, 2.6, 3.2]}
-        intensity={2.4}
+        intensity={LUZ_DIRECTA}
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-radius={5}
@@ -172,36 +205,53 @@ function Mundo({ rec, abierta, reducido, onListo }) {
             ))}
           </group>
 
-          {/* Sello de lacre */}
-          <group ref={sello} position={[0, CINTA_Y, T / 2 + CINTA_GROSOR + 0.008]}>
-            <mesh geometry={geoSello} castShadow receiveShadow>
-              <meshPhysicalMaterial
-                attach="material-0"
-                color={c.olivaOscuro}
-                roughness={0.5}
-                metalness={0}
-                clearcoat={0.35}
-                clearcoatRoughness={0.4}
-                bumpMap={rec.selloBump}
-                bumpScale={2.5}
-              />
-              <meshPhysicalMaterial
-                attach="material-1"
-                color={c.olivaOscuro}
-                roughness={0.45}
-                clearcoat={0.3}
-                clearcoatRoughness={0.4}
-              />
-            </mesh>
-          </group>
+          {/* Sello de lacre: imagen con sombra suave sobre la tarjeta, o procedural con relieve */}
+          {rec.selloImg ? (
+            <>
+              <group ref={selloSombra} position={[0.012, CINTA_Y - 0.016, T / 2 + CINTA_GROSOR + 0.002]}>
+                <mesh>
+                  <planeGeometry args={[LADO_SELLO * 1.5, LADO_SELLO * 1.5]} />
+                  <meshBasicMaterial map={rec.selloImg.sombra} transparent depthWrite={false} />
+                </mesh>
+              </group>
+              <group ref={sello} position={[0, CINTA_Y, T / 2 + CINTA_GROSOR + 0.008]}>
+                <mesh>
+                  <planeGeometry args={[LADO_SELLO, LADO_SELLO]} />
+                  <meshBasicMaterial map={rec.selloImg.tex} transparent alphaTest={0.05} toneMapped={false} />
+                </mesh>
+              </group>
+            </>
+          ) : (
+            <group ref={sello} position={[0, CINTA_Y, T / 2 + CINTA_GROSOR + 0.008]}>
+              <mesh geometry={geoSello} castShadow receiveShadow>
+                <meshPhysicalMaterial
+                  attach="material-0"
+                  color={c.olivaOscuro}
+                  roughness={0.5}
+                  metalness={0}
+                  clearcoat={0.35}
+                  clearcoatRoughness={0.4}
+                  bumpMap={rec.selloBump}
+                  bumpScale={2.5}
+                />
+                <meshPhysicalMaterial
+                  attach="material-1"
+                  color={c.olivaOscuro}
+                  roughness={0.45}
+                  clearcoat={0.3}
+                  clearcoatRoughness={0.4}
+                />
+              </mesh>
+            </group>
+          )}
 
           {/* Ramas en las esquinas, a distintas profundidades */}
           {rec.ramas.map((r, i) => {
             const [ex, ey] = r.esq
             const ancho = A * r.ancho
             const alto = ancho * r.relacion
-            const x0 = ex * (A / 2 - ancho * r.entra)
-            const y0 = ey * (0.5 - alto * r.entra)
+            const x0 = ex * (A / 2 - r.cx * A)
+            const y0 = ey * (0.5 - r.cy)
             return (
               <group
                 key={r.nombre}
@@ -210,11 +260,11 @@ function Mundo({ rec, abierta, reducido, onListo }) {
                   if (g) g.userData = { x0, y0, dir: [ex, ey] }
                 }}
                 position={[x0, y0, r.z]}
-                rotation={[0, 0, r.rot]}
+                rotation={[0, 0, grados(r.rot)]}
               >
-                <mesh castShadow={r.z > 0}>
+                <mesh scale={[r.espejo ? -1 : 1, 1, 1]} castShadow={r.z > 0}>
                   <planeGeometry args={[ancho, alto]} />
-                  <meshStandardMaterial map={r.tex} alphaTest={0.4} side={THREE.DoubleSide} roughness={0.9} />
+                  <meshBasicMaterial map={r.tex} transparent alphaTest={0.3} side={THREE.DoubleSide} toneMapped={false} />
                 </mesh>
               </group>
             )
@@ -247,13 +297,15 @@ export default function Portada3D({ evento, tema, abierta, detenido, reducido, d
       try {
         const c = leerColores(ref.current)
         await esperarFuentes(fuentesDelTema(c))
-        const nombresRama = ['rama-1', 'rama-2', 'rama-3']
-        const [imgPapel, imgTul, ...imgRamas] = await Promise.all([
+        const imagenes = await Promise.all([
           cargarImagen(tema.assets.papel),
           cargarImagen(tema.assets.tul),
-          ...nombresRama.map((n) => cargarImagen(tema.assets[n])),
+          cargarImagen(tema.assets.sello),
+          cargarImagen(tema.assets.cinta),
+          ...RAMAS.map((r) => cargarImagen(tema.assets[r.nombre])),
         ])
         if (cancelado) return
+        const [imgPapel, imgTul, imgSello, imgCinta, ...imgRamas] = imagenes
 
         const caja = ref.current.getBoundingClientRect()
         const A = THREE.MathUtils.clamp(caja.width / caja.height, 0.4, 0.8)
@@ -272,42 +324,49 @@ export default function Portada3D({ evento, tema, abierta, detenido, reducido, d
         dibujarPapel(lDorso.getContext('2d'), 1024, 1024, imgPapel, c, 19)
         const dorso = textura(lDorso, { color: true })
 
-        const s = dibujarSello(c, evento)
-        const selloBump = textura(s.lienzo)
-        selloBump.wrapS = selloBump.wrapT = THREE.ClampToEdgeWrapping
-        // Los UV de la cara superior del extruido son las coordenadas de la forma
-        selloBump.repeat.set(1 / (2 * R_SELLO * (s.S / 2 / s.rho)), 1 / (2 * R_SELLO * (s.S / 2 / s.rho)))
-        selloBump.offset.set(0.5, 0.5)
-        const geoSello = geometriaLacre(R_SELLO)
+        // Sello: imagen (por defecto) o procedural con relieve
+        const usarImagen = tema.sello3D !== 'procedural' && imgSello
+        let selloImg = null
+        let selloBump = null
+        let geoSello = null
+        if (usarImagen) {
+          const tex = texturaImagen(imgSello)
+          selloImg = { tex, sombra: textura(dibujarSombraSello(c), { color: true }) }
+          liberables.push(tex, selloImg.sombra)
+        } else {
+          const s = dibujarSello(c, evento)
+          selloBump = textura(s.lienzo)
+          selloBump.wrapS = selloBump.wrapT = THREE.ClampToEdgeWrapping
+          // Los UV de la cara superior del extruido son las coordenadas de la forma
+          selloBump.repeat.set(1 / (2 * R_SELLO * (s.S / 2 / s.rho)), 1 / (2 * R_SELLO * (s.S / 2 / s.rho)))
+          selloBump.offset.set(0.5, 0.5)
+          geoSello = geometriaLacre(R_SELLO)
+          liberables.push(selloBump, geoSello)
+        }
 
-        const cinta = textura(dibujarCinta(c), { color: true })
+        let cinta
+        if (imgCinta) {
+          cinta = texturaImagen(imgCinta)
+        } else {
+          cinta = textura(dibujarCinta(c), { color: true })
+        }
 
-        const confRamas = [
-          { esq: [-1, 1], z: 0.06, ancho: 0.62, entra: 0.18, rot: 0 },
-          { esq: [1, -1], z: 0.05, ancho: 0.62, entra: 0.18, rot: Math.PI },
-          { esq: [-1, 1], z: -0.03, ancho: 0.75, entra: 0, rot: 0.15 },
-        ]
         const ramas = []
         imgRamas.forEach((img, i) => {
           if (!img) return
-          const tex = new THREE.Texture(img)
-          tex.colorSpace = THREE.SRGBColorSpace
-          tex.anisotropy = 8
-          tex.needsUpdate = true
+          const tex = texturaImagen(img)
           liberables.push(tex)
-          ramas.push({ ...confRamas[i], nombre: nombresRama[i], tex, relacion: img.naturalHeight / img.naturalWidth })
+          ramas.push({ ...RAMAS[i], tex, relacion: img.naturalHeight / img.naturalWidth })
         })
         let tul = null
         if (imgTul) {
-          const tex = new THREE.Texture(imgTul)
-          tex.colorSpace = THREE.SRGBColorSpace
-          tex.needsUpdate = true
+          const tex = texturaImagen(imgTul)
           liberables.push(tex)
           tul = { tex, relacion: imgTul.naturalHeight / imgTul.naturalWidth }
         }
 
-        liberables.push(frente.color, frente.bump, frente.rm, dorso, selloBump, cinta, geoSello)
-        setRec({ c, A, frente, dorso, selloBump, geoSello, cinta, ramas, tul })
+        liberables.push(frente.color, frente.bump, frente.rm, dorso, cinta)
+        setRec({ c, A, frente, dorso, selloImg, selloBump, geoSello, cinta, ramas, tul })
       } catch (e) {
         if (!cancelado) onError(e)
       }
@@ -340,15 +399,15 @@ export default function Portada3D({ evento, tema, abierta, detenido, reducido, d
           shadows="percentage"
           frameloop={detenido ? 'never' : reducido ? 'demand' : 'always'}
           camera={{ fov: FOV, position: [0, 0, DIST], near: 0.1, far: 20 }}
-          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }}
+          gl={{ antialias: true, toneMapping: THREE.NoToneMapping, outputColorSpace: THREE.SRGBColorSpace }}
           onCreated={({ gl, scene }) => {
             // Entorno procedural (sin descargas) para que foil, cinta y lacre reflejen luz
             const sala = new RoomEnvironment()
             const pmrem = new THREE.PMREMGenerator(gl)
             const rt = pmrem.fromScene(sala, 0.04)
             scene.environment = rt.texture
-            scene.environmentIntensity = 0.45
-            gl.toneMappingExposure = 1.35
+            scene.environmentIntensity = LUZ_ENTORNO
+            gl.toneMappingExposure = 1
             entorno.current = [rt, pmrem, sala]
             render.current = { gl, scene }
             gl.domElement.addEventListener('webglcontextlost', (e) => {

@@ -46,9 +46,29 @@
   position: absolute;
   inset: 0;
 }
-.lo-portada--3d .lo-portada__2d {
-  visibility: hidden;
-  transition: visibility 0s 0.5s;
+
+/* Indicador mínimo mientras carga la 3D: un punto que pulsa, sin texto */
+.lo-portada__cargando {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--t-oliva);
+  animation: lo-portada-latido 1.2s ease-in-out infinite;
+}
+@keyframes lo-portada-latido {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
 }
 
 .lo-portada__ayuda {
@@ -208,7 +228,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lo-portada__ayuda {
+  .lo-portada__ayuda,
+  .lo-portada__cargando {
     animation: none;
   }
 }

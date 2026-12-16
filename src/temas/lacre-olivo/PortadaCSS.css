@@ -1,0 +1,293 @@
+/* Portada en HTML/CSS (comparación con la 3D). Medidas en múltiplos del alto de la tarjeta (--h).
+   Tiempos de la apertura = composicion.js: sello 0–0,7 s, cinta 0,3–1 s, tapa 0,8–2 s. */
+
+.lc-escena {
+  --h: min(94cqh, calc(94cqw / var(--A)));
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  /* misma cámara que la 3D: fov 30°, distancia 6 → perspectiva ≈ 1,87 veces el alto */
+  perspective: calc(1.87 * 100cqh);
+}
+
+.lc-par {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--py, 0) * var(--h))) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.lc-tarjeta {
+  position: relative;
+  height: var(--h);
+  aspect-ratio: var(--A);
+  transform-style: preserve-3d;
+}
+
+/* ---- tapa con bisagra a la izquierda ---- */
+.lc-tapa {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.lc-cara {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--t-fondo);
+  backface-visibility: hidden;
+  box-shadow: 0 calc(var(--h) * 0.012) calc(var(--h) * 0.03) color-mix(in srgb, var(--t-texto) 28%, transparent);
+}
+.lc-dorso {
+  transform: rotateY(180deg);
+}
+.lc-papel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- frente: arco, monograma, nombres y fecha ---- */
+.lc-arco {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 6%;
+  bottom: 6.5%;
+  border: 2px solid color-mix(in srgb, var(--t-texto) 14%, transparent);
+  border-radius: 999px 999px 0 0;
+}
+.lc-arco::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--h) * 0.0101);
+  border: 1px solid color-mix(in srgb, var(--t-texto) 14%, transparent);
+  border-radius: 999px 999px 0 0;
+}
+.lc-frente p {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  transform: translateY(-50%);
+  line-height: 1;
+  color: var(--t-texto);
+}
+.lc-monograma {
+  top: 27%;
+  display: flex;
+  justify-content: center;
+  font-family: var(--t-fuente-script);
+  font-size: calc(var(--h) * 0.135);
+  color: var(--t-dorado) !important;
+}
+.lc-monograma span + span {
+  margin-left: -0.12em;
+}
+.lc-nombre {
+  font-weight: 500;
+  font-size: calc(var(--h) * 0.03);
+  letter-spacing: calc(var(--h) * 0.012);
+  padding-left: calc(var(--h) * 0.012);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.lc-nombre--1 {
+  top: 43.5%;
+}
+.lc-nombre--2 {
+  top: 51.7%;
+}
+.lc-conector {
+  top: 47.5%;
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--h) * 0.032);
+}
+.lc-fecha {
+  top: 57.8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--h) * 0.016);
+  font-weight: 500;
+  font-size: calc(var(--h) * 0.022);
+  letter-spacing: calc(var(--h) * 0.006);
+}
+.lc-fecha i {
+  position: relative;
+  width: calc(var(--h) * 0.046);
+  height: 1px;
+  background: var(--t-dorado);
+}
+.lc-fecha i::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--t-dorado);
+}
+.lc-fecha i:first-child::after {
+  left: calc(var(--h) * -0.014);
+}
+.lc-fecha i:last-child::after {
+  right: calc(var(--h) * -0.014);
+}
+
+/* ---- cinta, en dos mitades que se tocan en el centro ---- */
+.lc-cinta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--cinta-y) * 100% - 3.75%);
+  height: 7.5%;
+  transform: translateZ(calc(var(--h) * 0.009)) rotate(var(--cinta-rot));
+}
+.lc-cinta__mitad {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 54.3%;
+  background: linear-gradient(
+    to bottom,
+    var(--t-beige),
+    var(--t-fondo) 8%,
+    var(--t-texto-claro) 30%,
+    var(--t-fondo) 50%,
+    var(--t-texto-claro) 72%,
+    var(--t-fondo) 92%,
+    var(--t-beige)
+  );
+  border-block: 1px solid var(--t-beige);
+  box-shadow: 0 calc(var(--h) * 0.004) calc(var(--h) * 0.01) color-mix(in srgb, var(--t-texto) 30%, transparent);
+}
+.lc-cinta__mitad--i {
+  left: -4.3%;
+}
+.lc-cinta__mitad--d {
+  right: -4.3%;
+}
+
+/* ---- sello ---- */
+.lc-sello,
+.lc-sello-sombra {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cinta-y) * 100%);
+}
+.lc-sello {
+  width: calc(var(--h) * 0.24);
+  height: calc(var(--h) * 0.24);
+  transform: translate(-50%, -50%) translateZ(calc(var(--h) * 0.02));
+  filter: drop-shadow(0 calc(var(--h) * 0.008) calc(var(--h) * 0.012) color-mix(in srgb, var(--t-texto) 45%, transparent));
+}
+.lc-sello--css {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--t-oliva-oscuro);
+  color: var(--t-texto-claro);
+  font-family: var(--t-fuente-script);
+  font-size: calc(var(--h) * 0.07);
+  width: calc(var(--h) * 0.18);
+  height: calc(var(--h) * 0.18);
+}
+.lc-sello-sombra {
+  width: calc(var(--h) * 0.18);
+  height: calc(var(--h) * 0.18);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--t-texto) 35%, transparent);
+  filter: blur(calc(var(--h) * 0.014));
+  transform: translate(calc(-50% + var(--h) * 0.012), calc(-50% + var(--h) * 0.016)) translateZ(calc(var(--h) * 0.011));
+}
+
+/* ---- ramas ---- */
+.lc-rama {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translateZ(calc(var(--z) * var(--h)));
+}
+.lc-rama img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--ancho) * var(--A) * var(--h));
+  max-width: none;
+  transform: translate(-50%, -50%) var(--giro);
+  filter: drop-shadow(0 calc(var(--h) * 0.008) calc(var(--h) * 0.01) color-mix(in srgb, var(--t-texto) 40%, transparent));
+}
+
+/* ---- apertura ---- */
+.lo-portada--abriendo .lc-sello {
+  animation: lc-sello 0.7s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.lo-portada--abriendo .lc-sello-sombra {
+  animation: lc-sello-sombra 0.7s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.lo-portada--abriendo .lc-cinta__mitad--i {
+  animation: lc-cinta-i 0.7s 0.3s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.lo-portada--abriendo .lc-cinta__mitad--d {
+  animation: lc-cinta-d 0.7s 0.3s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.lo-portada--abriendo .lc-tapa {
+  animation: lc-tapa 1.2s 0.8s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.lo-portada--abriendo .lc-rama {
+  animation: lc-rama 1.2s 0.8s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+@keyframes lc-sello {
+  to {
+    transform: translate(-50%, -50%) translateZ(calc(var(--h) * 0.92)) rotateX(-20deg) rotateZ(-40deg);
+    opacity: 0;
+  }
+}
+@keyframes lc-sello-sombra {
+  to {
+    transform: translate(calc(-50% + var(--h) * 0.012), calc(-50% + var(--h) * 0.016)) translateZ(calc(var(--h) * 0.011)) scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes lc-cinta-i {
+  to {
+    transform: translateX(calc(var(--A) * var(--h) * -0.75));
+    opacity: 0;
+  }
+}
+@keyframes lc-cinta-d {
+  to {
+    transform: translateX(calc(var(--A) * var(--h) * 0.75));
+    opacity: 0;
+  }
+}
+@keyframes lc-tapa {
+  to {
+    transform: rotateY(-110deg);
+  }
+}
+@keyframes lc-rama {
+  to {
+    translate: calc(var(--dx) * var(--h)) calc(var(--dy) * var(--h));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-sello,
+  .lc-sello-sombra,
+  .lc-cinta__mitad,
+  .lc-tapa,
+  .lc-rama {
+    animation: none !important;
+  }
+}
