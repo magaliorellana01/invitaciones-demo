@@ -16,6 +16,20 @@ export default function Demo() {
   const plan = Object.hasOwn(planes, idPlan) ? planes[idPlan] : undefined
   const [abierta, setAbierta] = useState(false)
 
+  const [abierta, setAbierta] = useState(() => !tema?.portada)
+  const principal = useRef(null)
+  const yaAbrio = useRef(false)
+
+  // Al abrirse la portada, el foco pasa al primer título de la invitación
+  useEffect(() => {
+    if (!abierta || yaAbrio.current) return
+    yaAbrio.current = true
+    if (!principal.current) return
+    const destino = principal.current.querySelector('h1, h2') ?? principal.current
+    destino.setAttribute('tabindex', '-1')
+    destino.focus({ preventScroll: true })
+  }, [abierta])
+
   useEffect(() => {
     if (!tema) return undefined
     const links = tema.fuentes.map((href) => {
@@ -32,6 +46,8 @@ export default function Demo() {
 
   const Portada = tema.Portada ?? Portada2D
 
+  const Portada = tema.portada
+
   return (
     <ContenedorCelular tema={tema}>
       {!abierta && (
@@ -42,6 +58,9 @@ export default function Demo() {
         </CapaPortada>
       )}
       <Suspense fallback={<Cargando />}>
+    <div className="marco" data-tema={tema.id}>
+      {Portada && !abierta && <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />}
+      <main className="invitacion" ref={principal} inert={!abierta}>
         {plan.secciones.map((id) => {
           const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
           return Seccion ? (
