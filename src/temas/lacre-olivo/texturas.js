@@ -27,44 +27,6 @@ export const fuentesDelTema = (c) => [`400 80px ${c.script}`, `500 80px ${c.seri
 
 // ---------------------------------------------------------------- frente
 
-function ramita(ctxs, c, { x0, y0, x1, y1, curva, hoja }) {
-  const pt = (t) => ({
-    x: (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * (x0 + (x1 - x0) / 2 + curva) + t * t * x1,
-    y: (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ((y0 + y1) / 2) + t * t * y1,
-  })
-  const pasos = 40
-  for (const modo of ['color', 'bump']) {
-    const ctx = ctxs[modo]
-    const col = modo === 'color' ? c.salvia : 'rgb(175,175,175)'
-    ctx.save()
-    ctx.strokeStyle = col
-    ctx.fillStyle = col
-    ctx.globalAlpha = modo === 'color' ? 0.85 : 1
-    ctx.lineWidth = hoja * 0.12
-    ctx.lineCap = 'round'
-    ctx.beginPath()
-    for (let i = 0; i <= pasos; i++) {
-      const p = pt(i / pasos)
-      if (i === 0) ctx.moveTo(p.x, p.y)
-      else ctx.lineTo(p.x, p.y)
-    }
-    ctx.stroke()
-    for (let i = 2; i <= 18; i++) {
-      const t = i / 18
-      const p = pt(t)
-      const q = pt(Math.min(1, t + 0.02))
-      const ang = Math.atan2(q.y - p.y, q.x - p.x)
-      const lado = i % 2 ? 1 : -1
-      const largo = hoja * (1.15 - t * 0.55)
-      const a = ang + lado * 0.85
-      ctx.beginPath()
-      ctx.ellipse(p.x + Math.cos(a) * largo * 0.5, p.y + Math.sin(a) * largo * 0.5, largo * 0.5, largo * 0.2, a, 0, TAU)
-      ctx.fill()
-    }
-    ctx.restore()
-  }
-}
-
 export function dibujarFrente({ papel, c, evento, conector, fecha, W, H }) {
   const lienzos = { color: lienzo(W, H), bump: lienzo(W, H), rm: lienzo(W, H) }
   const ctxs = {}
@@ -116,13 +78,6 @@ export function dibujarFrente({ papel, c, evento, conector, fecha, W, H }) {
     ctxs.bump.stroke()
   }
   ctxs.bump.restore()
-
-  // Ramitas finas a los costados del arco
-  const hoja = W * 0.026
-  ramita(ctxs, c, { x0: W * 0.095, y0: H * 0.86, x1: W * 0.1, y1: H * 0.5, curva: -W * 0.04, hoja })
-  ramita(ctxs, c, { x0: W * 0.905, y0: H * 0.86, x1: W * 0.9, y1: H * 0.5, curva: W * 0.04, hoja })
-  ramita(ctxs, c, { x0: W * 0.1, y0: H * 0.48, x1: W * 0.115, y1: H * 0.3, curva: -W * 0.025, hoja: hoja * 0.8 })
-  ramita(ctxs, c, { x0: W * 0.9, y0: H * 0.48, x1: W * 0.885, y1: H * 0.3, curva: W * 0.025, hoja: hoja * 0.8 })
 
   const cx = W / 2
 

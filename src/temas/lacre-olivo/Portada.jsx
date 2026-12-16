@@ -121,7 +121,6 @@ export default function Portada({ evento, tema, onAbierta }) {
                 tema={tema}
                 abierta={fase !== 'cerrada'}
                 detenido={fase === 'cerrando'}
-                reducido={reducido}
                 dprMax={dprMax}
                 onListo={alListo}
                 onError={alError}

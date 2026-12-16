@@ -14,11 +14,19 @@ export const T_CIERRE = 1.7 // empieza el fundido de salida
 export const T_ABIERTA = 2.3 // se oculta la portada
 export const GRADOS_TAPA = 110
 
-// Ramas: esq = esquina de la tarjeta; (cx, cy) = centro de la rama medido desde esa esquina hacia
-// adentro; ancho = ancho del plano (en múltiplos de A); rot en grados (antihorario, aplicada
-// después del espejo); z = profundidad.
+// Ramas sobre los costados del arco, apoyadas en el papel (se editan acá, valen para 3D y CSS).
+// Cada rama tiene:
+//   nombre    imagen de assets/ (rama-1 = assets/rama-1.webp, etc.)
+//   x, y      centro de la rama en la tarjeta: 0 = borde izquierdo/superior, 1 = derecho/inferior
+//             (x: 0.125 = costado izquierdo del arco, 0.875 = costado derecho; y: 0.53 = un poco debajo de la mitad)
+//   ancho     ancho de la imagen, en múltiplos del alto de la tarjeta (más grande = rama más grande)
+//   rotacion  grados en sentido horario (negativo = antihorario). Las imágenes originales van en diagonal
+//             (abajo-izq → arriba-der); -55° y -57° las dejan casi verticales con la punta hacia arriba
+//   espejada  true = da vuelta la imagen horizontalmente (antes de rotar)
+//   opacidad  0 a 1
+//   z         separación del papel, en múltiplos del alto de la tarjeta (muy chica: apoyada, sin flotar)
+// Ejemplo: para bajar la rama izquierda y achicarla, cambiá y: 0.53 → 0.6 y ancho: 0.27 → 0.22.
 export const RAMAS = [
-  { nombre: 'rama-1', esq: [-1, 1], cx: 0.2, cy: 0.12, ancho: 0.5, rot: -90, espejo: false, z: 0.06 },
-  { nombre: 'rama-2', esq: [1, -1], cx: 0.24, cy: 0.09, ancho: 0.5, rot: 0, espejo: true, z: 0.05 },
-  { nombre: 'rama-3', esq: [1, 1], cx: 0.2, cy: 0.1, ancho: 0.4, rot: 90, espejo: true, z: -0.03 },
+  { nombre: 'rama-1', x: 0.125, y: 0.53, ancho: 0.27, rotacion: -55, espejada: false, opacidad: 0.9, z: 0.004 },
+  { nombre: 'rama-2', x: 0.875, y: 0.53, ancho: 0.27, rotacion: -57, espejada: false, opacidad: 0.9, z: 0.004 },
 ]

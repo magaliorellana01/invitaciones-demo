@@ -16,7 +16,6 @@
   display: grid;
   place-items: center;
   transform-style: preserve-3d;
-  transform: translateY(calc(var(--py, 0) * var(--h))) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
 .lc-tarjeta {
@@ -220,10 +219,12 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: calc(var(--ancho) * var(--A) * var(--h));
+  width: calc(var(--ancho) * var(--h));
   max-width: none;
+  opacity: var(--opacidad);
   transform: translate(-50%, -50%) var(--giro);
-  filter: drop-shadow(0 calc(var(--h) * 0.008) calc(var(--h) * 0.01) color-mix(in srgb, var(--t-texto) 40%, transparent));
+  /* sombra muy leve: apoyada en el papel, sin flotar */
+  filter: drop-shadow(calc(var(--h) * 0.003) calc(var(--h) * 0.004) calc(var(--h) * 0.003) color-mix(in srgb, var(--t-texto) 16%, transparent));
 }
 
 /* ---- apertura ---- */
@@ -277,7 +278,7 @@
 }
 @keyframes lc-rama {
   to {
-    translate: calc(var(--dx) * var(--h)) calc(var(--dy) * var(--h));
+    translate: calc(var(--dx) * var(--h)) 0;
     opacity: 0;
   }
 }

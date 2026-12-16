@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useParalaje } from '../../comun/3d/useParalaje.js'
 import { fechaCorta } from '../../logica/fechas.js'
 import { CINTA_ROT_GRADOS, CINTA_Y, RAMAS, T_ABIERTA, T_CIERRE } from './composicion.js'
 import './Portada.css'
@@ -16,35 +15,9 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
   const [A] = useState(proporcion)
-  const par = useRef(null)
   const timers = useRef([])
-  const objetivo = useParalaje({ activo: !reducido, maxGrados: 4 })
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
-
-  // Paralaje suave: se acerca al objetivo en cada cuadro y se detiene al cerrar
-  useEffect(() => {
-    if (reducido || fase === 'cerrando') return undefined
-    let id = 0
-    let ultimo = performance.now()
-    const actual = { x: 0, y: 0 }
-    const paso = (ahora) => {
-      const dt = Math.min(0.05, (ahora - ultimo) / 1000)
-      ultimo = ahora
-      const k = 1 - Math.exp(-dt * 4)
-      actual.x += (objetivo.current.x - actual.x) * k
-      actual.y += (objetivo.current.y - actual.y) * k
-      const el = par.current
-      if (el) {
-        el.style.setProperty('--rx', `${(-actual.x * 180) / Math.PI}deg`)
-        el.style.setProperty('--ry', `${(actual.y * 180) / Math.PI}deg`)
-        el.style.setProperty('--py', `${Math.sin(ahora / 1000 * 1.1) * 0.006}`)
-      }
-      id = requestAnimationFrame(paso)
-    }
-    id = requestAnimationFrame(paso)
-    return () => cancelAnimationFrame(id)
-  }, [reducido, fase, objetivo])
 
   const nombres = evento.nombres.join(` ${tema.textos.conector} `)
   const etiqueta = tema.textos.abrirEtiqueta.replace('{nombres}', nombres)
@@ -71,7 +44,7 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   return (
     <button type="button" className={clases.join(' ')} aria-label={etiqueta} onClick={abrir}>
       <div className="lc-escena" aria-hidden="true" style={{ '--A': A, '--cinta-y': CINTA_Y, '--cinta-rot': `${-CINTA_ROT_GRADOS}deg` }}>
-        <div className="lc-par" ref={par}>
+        <div className="lc-par">
           <div className="lc-tarjeta">
             <div className="lc-tapa">
               <div className="lc-cara lc-frente">
@@ -111,16 +84,15 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
             {RAMAS.map((r) => {
               const src = tema.assets[r.nombre]
               if (!src) return null
-              const [ex, ey] = r.esq
-              // La rama se ancla por su centro, medido desde la esquina hacia adentro
+              // La rama se ancla por su centro (x, y de composicion.js)
               const pos = {
-                [ex < 0 ? 'left' : 'right']: `${r.cx * 100}%`,
-                [ey > 0 ? 'top' : 'bottom']: `${r.cy * 100}%`,
-                '--dx': ex * 0.7,
-                '--dy': -ey * 0.7,
+                left: `${r.x * 100}%`,
+                top: `${r.y * 100}%`,
+                '--dx': r.x < 0.5 ? -0.7 : 0.7,
                 '--z': r.z,
                 '--ancho': r.ancho,
-                '--giro': `rotate(${-r.rot}deg) scaleX(${r.espejo ? -1 : 1})`,
+                '--opacidad': r.opacidad,
+                '--giro': `rotate(${r.rotacion}deg) scaleX(${r.espejada ? -1 : 1})`,
               }
               return (
                 <div key={r.nombre} className="lc-rama" style={pos}>
