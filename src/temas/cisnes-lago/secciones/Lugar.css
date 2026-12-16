@@ -78,3 +78,7 @@
   padding-inline: 14px;
   letter-spacing: 0.1em;
 }
+.cl-lugar__pin {
+  display: block;
+  margin: 0 auto 8px;
+}

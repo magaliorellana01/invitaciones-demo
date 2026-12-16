@@ -5,6 +5,17 @@
   border: 1px solid var(--t-beige);
   background: var(--t-campo);
 }
+.cl-regalos__tarjeta--dinero {
+  padding: 20px 14px;
+}
+.cl-regalos__tarjeta--dinero .cl-chip {
+  padding-inline: 11px;
+}
+.cl-regalos__tarjeta--dinero .cl-btn {
+  width: 100%;
+  padding-inline: 8px;
+  letter-spacing: 0.08em;
+}
 .cl-regalos__dato {
   padding: 16px 0;
 }

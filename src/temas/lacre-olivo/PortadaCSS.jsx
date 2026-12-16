@@ -19,7 +19,7 @@ const posicion = (p) => ({
   bottom: p.abajo != null ? `${p.abajo}%` : undefined,
 })
 
-export default function PortadaCSS({ evento, tema, funciones, onAbierta }) {
+export default function PortadaCSS({ evento, tema, funciones, onAbierta, onGesto }) {
   const animada = Boolean(funciones?.portadaAnimada)
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
@@ -35,6 +35,7 @@ export default function PortadaCSS({ evento, tema, funciones, onAbierta }) {
 
   const abrir = () => {
     if (fase !== 'cerrada') return
+    onGesto?.() // dentro del gesto: acá arranca la música
     setFase('abriendo')
     if (reducido) {
       timers.current.push(setTimeout(() => setFase('cerrando'), 0))

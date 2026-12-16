@@ -1,15 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useImperativeHandle, useRef } from 'react'
 import { useMusica } from '../../logica/useMusica.js'
 import './Musica.css'
 
 // Botón redondo flotante de música. Arranca al abrir la portada (gesto del usuario).
-export default function Musica({ src, abierta }) {
+export default function Musica({ src, abierta, control }) {
   const audio = useRef(null)
-  const { sonando, reproducir, alternar } = useMusica(audio)
+  const { sonando, preparar, aparecer, alternar } = useMusica(audio)
+
+  // la portada llama a control.current.preparar() dentro del gesto del usuario
+  useImperativeHandle(control, () => ({ preparar }), [preparar])
 
   useEffect(() => {
-    if (abierta) reproducir()
-  }, [abierta, reproducir])
+    if (abierta) aparecer()
+  }, [abierta, aparecer])
 
   return (
     <>

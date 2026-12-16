@@ -11,12 +11,24 @@ export default function Hospedaje({ evento, funciones }) {
   return (
     <section className="cl-s cl-hospedaje" ref={raiz}>
       <div data-aparece>
-        <Titulo>Hospedaje y traslados</Titulo>
+        <Titulo>Hospedaje</Titulo>
         <ul className="cl-hospedaje__lista">
           {evento.hospedaje.map((h) => (
             <li key={h.nombre}>
-              <b>{h.nombre}</b>
-              <small>{h.detalle}</small>
+              <h3>{h.nombre}</h3>
+              {h.distancia && <p className="cl-hospedaje__distancia">{h.distancia}</p>}
+              <p>{h.texto ?? h.detalle}</p>
+              {h.mapsUrl && (
+                <a
+                  className="cl-btn cl-btn--pildora"
+                  href={h.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${h.nombre}: ver mapa (se abre en una pestaña nueva)`}
+                >
+                  Ver mapa
+                </a>
+              )}
             </li>
           ))}
         </ul>

@@ -10,12 +10,12 @@ export default function Programa({ evento, funciones }) {
   useAparecer(raiz, funciones?.animaciones)
 
   return (
-    <section className="cl-s cl-programa" ref={raiz}>
+    <section className={`cl-s cl-programa${funciones?.iconosAnimados ? ' cl-iconos-vivos' : ''}`} ref={raiz}>
       <div data-aparece>
         <Titulo>Programa del día</Titulo>
         <ol className="cl-programa__lista">
-          {evento.programa.map((p) => (
-            <li key={p.hora}>
+          {evento.programa.map((p, i) => (
+            <li key={p.hora} style={{ '--orden': i }}>
               <Ramita className="cl-programa__ramita" />
               <span className="cl-programa__dato">
                 <b>{p.hora}</b>

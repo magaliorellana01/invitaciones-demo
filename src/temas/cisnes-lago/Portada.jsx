@@ -7,12 +7,12 @@ import './Portada.css'
 //   sin funciones.portadaAnimada: sobre abierto y fundido al tocar
 //   con funciones.portadaAnimada: ambiente, sobre cerrado y apertura (sello, solapa, tarjeta, fundido)
 // Con prefers-reduced-motion no hay ambiente ni apertura: solo el fundido.
-// nombreInvitado (opcional, plan Pro): texto escrito sobre la tarjeta que sale del sobre.
+// invitado (solo plan Pro con ?i= válido): su nombre aparece sobre la tarjeta que sale del sobre.
 const SALTO_DESLIZAR = 40 // px hacia arriba para contar como deslizamiento
 
 const prefiereReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function Portada({ evento, tema, funciones, onAbierta, nombreInvitado }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const animada = Boolean(funciones?.portadaAnimada)
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
@@ -25,10 +25,13 @@ export default function Portada({ evento, tema, funciones, onAbierta, nombreInvi
 
   const abrir = () => {
     if (fase !== 'cerrada') return // sin dobles toques
+    onGesto?.() // dentro del gesto: acá arranca la música
     const antes = animada && !reducido ? APERTURA.sello + APERTURA.solapa + APERTURA.tarjeta : 0
     setFase(antes ? 'abriendo' : 'cerrando')
-    if (antes) timers.current.push(setTimeout(() => setFase('cerrando'), antes))
-    timers.current.push(setTimeout(onAbierta, antes + APERTURA.fundido))
+    // con nombre en la tarjeta se espera un momento para que se llegue a leer
+    const lectura = antes && invitado ? APERTURA.lectura : 0
+    if (antes) timers.current.push(setTimeout(() => setFase('cerrando'), antes + lectura))
+    timers.current.push(setTimeout(onAbierta, antes + lectura + APERTURA.fundido))
   }
 
   // Deslizar hacia arriba abre igual que un toque (Enter y Espacio los da el botón)
@@ -136,7 +139,12 @@ export default function Portada({ evento, tema, funciones, onAbierta, nombreInvi
                 <span className="cl-carta" style={{ left: `${SOBRE.tarjeta.izq}%`, width: `${SOBRE.tarjeta.ancho}%` }}>
                   <span className="cl-carta__hoja">
                     {assets.tarjeta && <img src={assets.tarjeta} alt="" />}
-                    {nombreInvitado && <span className="cl-carta__nombre">{nombreInvitado}</span>}
+                    {invitado && (
+                      <span className="cl-carta__invitado" style={{ '--letras': invitado.nombre.length }}>
+                        <span className="cl-carta__nombre">{invitado.nombre}</span>
+                        <span className="cl-carta__esperamos">{invitado.lugares === 1 ? textos.esperamos : textos.esperamosVarios}</span>
+                      </span>
+                    )}
                   </span>
                 </span>
               </span>
