@@ -12,13 +12,20 @@
 .lo-historia__carril {
   display: flex;
   gap: 16px;
-  padding: 10px 40px 20px;
+  /* el padding centra la primera y la última foto en la columna */
+  padding: 10px calc(50% - 120px) 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  cursor: grab;
   scrollbar-width: none;
 }
 .lo-historia__carril::-webkit-scrollbar {
   display: none;
+}
+.lo-historia__carril--arrastrando {
+  cursor: grabbing;
+  scroll-snap-type: none; /* mientras se arrastra con el mouse */
 }
 .lo-historia__carril:focus-visible {
   outline: 3px solid var(--t-dorado);
@@ -28,10 +35,13 @@
   flex: 0 0 240px;
   margin: 0;
   scroll-snap-align: center;
+  scroll-snap-stop: always; /* un deslizamiento = una foto */
   text-align: center;
+  user-select: none;
 }
 .lo-historia__carril img {
   display: block;
+  -webkit-user-drag: none;
   width: 240px;
   height: 300px;
   border: 6px solid var(--t-crema-2);
@@ -91,4 +101,12 @@
 .lo-historia__flecha:focus-visible {
   outline: 3px solid var(--t-dorado);
   outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .lo-historia__flecha:not(:disabled):hover {
+    border-color: var(--t-oliva-oscuro);
+    background: var(--t-oliva-oscuro);
+    color: var(--t-texto-claro);
+  }
 }
