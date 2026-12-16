@@ -1,4 +1,182 @@
-[data-tema="lacre-olivo"] .lo-bienvenida {
-  padding: 3rem 1.5rem;
+/* ---- Ajustes a mano de las ramas (posición del centro y tamaño) ----
+   Rama 1: sobre la curva del arco, arriba a la izquierda, saliendo un poco por fuera.
+   Rama 2: en la esquina de abajo a la derecha (imagen espejada).
+   x / y: porcentaje del ancho / alto del arco; 100cqw = ancho de la columna.
+   Para moverlas: cambiá x e y (más y = más abajo). Para agrandarlas: --rama-N-ancho. */
+.lo-bienvenida {
+  --rama-1-x: 13%;
+  --rama-1-y: calc(100cqw * 0.07);
+  --rama-1-ancho: 8rem;
+  --rama-1-giro: 0deg;
+  --rama-2-x: 90%;
+  --rama-2-y: calc(100% - 1.4rem);
+  --rama-2-ancho: 7.5rem;
+  --rama-2-giro: 0deg;
+  --rama-opacidad: 0.95;
+
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  padding: 2.5rem 24px 2rem;
+  background: var(--t-fondo);
   text-align: center;
+}
+
+/* Textura de papel muy sutil */
+.lo-bienvenida::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/papel.webp") center / cover;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+}
+
+/* ---- Panel en forma de arco con dos filetes interiores ---- */
+.lo-bienvenida__arco {
+  position: relative;
+  border: 1px solid var(--t-beige);
+  border-radius: 999px 999px 0 0;
+  background: var(--t-fondo-claro);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--t-texto-claro) 80%, transparent) inset, 0 6px 18px color-mix(in srgb, var(--t-texto) 10%, transparent);
+}
+.lo-bienvenida__arco::before,
+.lo-bienvenida__arco::after {
+  content: "";
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--t-dorado) 50%, transparent);
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+.lo-bienvenida__arco::before {
+  inset: 8px;
+}
+.lo-bienvenida__arco::after {
+  inset: 14px;
+  border-color: color-mix(in srgb, var(--t-beige) 90%, transparent);
+}
+
+/* El título recibe el foco al abrir la portada: sin recuadro (no es un control) */
+.lo-bienvenida__titulo:focus {
+  outline: none;
+}
+
+/* El texto empieza debajo de la curva */
+.lo-bienvenida__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(100cqw * 0.3) 1.75rem 4rem;
+}
+
+.lo-bienvenida__titulo {
+  margin: 0;
+  font-family: var(--t-fuente-script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11cqw, 3.4rem);
+  line-height: 1.1;
+  color: var(--t-oliva-oscuro);
+}
+.lo-bienvenida__titulo span {
+  display: block;
+}
+
+.lo-bienvenida__frase {
+  max-width: 30ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--t-texto);
+}
+
+.lo-bienvenida__separador {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.75rem 0;
+  color: var(--t-oliva);
+}
+.lo-bienvenida__separador i {
+  width: 2.2rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--t-dorado) 70%, transparent);
+}
+.lo-bienvenida__ramita {
+  width: 5rem;
+  height: auto;
+}
+
+/* ---- Tarjeta de acceso ---- */
+.lo-bienvenida__acceso {
+  width: min(100%, 17rem);
+  padding: 1.25rem 1rem 1.1rem;
+  border: 1px solid var(--t-beige);
+  background: color-mix(in srgb, var(--t-fondo-claro), white 55%);
+}
+.lo-bienvenida__acceso p {
+  margin: 0;
+}
+.lo-bienvenida__reservado {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-texto);
+}
+.lo-bienvenida__lugar {
+  margin-top: 0.1rem;
+  font-family: var(--t-fuente-script);
+  font-size: 2.6rem;
+  line-height: 1.2;
+  color: var(--t-oliva-oscuro);
+}
+.lo-bienvenida__acceso hr {
+  width: 3rem;
+  height: 1px;
+  margin: 0.6rem auto 0.8rem;
+  border: 0;
+  background: var(--t-dorado);
+}
+.lo-bienvenida__fecha {
+  text-wrap: balance;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--t-texto);
+}
+
+/* ---- Ramas decorativas ---- */
+.lo-bienvenida__rama {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  opacity: var(--rama-opacidad);
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 2px color-mix(in srgb, var(--t-texto) 18%, transparent));
+}
+.lo-bienvenida__rama--1 {
+  left: var(--rama-1-x);
+  top: var(--rama-1-y);
+  width: var(--rama-1-ancho);
+  transform: translate(-50%, -50%) rotate(var(--rama-1-giro));
+}
+.lo-bienvenida__rama--2 {
+  left: var(--rama-2-x);
+  top: var(--rama-2-y);
+  width: var(--rama-2-ancho);
+  transform: translate(-50%, -50%) rotate(var(--rama-2-giro)) scaleX(-1);
+}
+
+/* ---- Ramita de cierre y espacio ---- */
+.lo-bienvenida__cierre {
+  display: block;
+  width: 5rem;
+  height: auto;
+  margin: 2.25rem auto 1.5rem;
+  color: var(--t-oliva);
+}
+
+.lo-bienvenida__hora {
+  white-space: nowrap;
 }
