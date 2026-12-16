@@ -1,0 +1,317 @@
+.jn-portada {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  min-height: 520px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--t-noche);
+  color: var(--t-luz);
+  font: inherit;
+  cursor: pointer;
+  container-type: size;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    opacity var(--t-fundido) ease,
+    transform var(--t-fundido) ease;
+}
+.jn-portada:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: -5px;
+}
+.jn-portada--cierre {
+  opacity: 0;
+  transform: scale(1.03);
+}
+/* cubre la pantalla como object-fit: cover, pero alineada arriba para no perder las luces */
+.jn-portada__escena {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100cqw, calc(100cqh * var(--aspecto)));
+  aspect-ratio: var(--aspecto);
+  translate: -50% 0;
+}
+.jn-portada__escena img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.jn-portada__petalos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.jn-portada__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--t-noche) 35%, transparent),
+    color-mix(in srgb, var(--t-noche) 35%, transparent) 30%,
+    transparent 55%,
+    transparent 85%,
+    color-mix(in srgb, var(--t-noche) 70%, transparent)
+  );
+}
+.jn-portada__texto {
+  position: absolute;
+  inset: 17% 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-shadow: 0 2px 12px var(--t-noche);
+}
+.jn-portada__nombres {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--t-fuente-numeros);
+  font-size: min(19cqw, 11cqh);
+  font-weight: 400;
+  line-height: 0.92;
+}
+.jn-portada__sub {
+  margin-top: 2.4cqh;
+  text-indent: 0.36em;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+}
+.jn-portada__fecha {
+  margin-top: 6px;
+  font-family: var(--t-fuente-numeros);
+  font-size: min(8cqw, 4.6cqh);
+  font-variant-numeric: lining-nums;
+}
+.jn-portada__rosas {
+  position: absolute;
+  bottom: -4%;
+  left: -13%;
+  width: 50%;
+  pointer-events: none;
+}
+.jn-portada__tocar {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  left: 30%;
+  text-indent: 0.24em;
+  text-wrap: balance;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 8px var(--t-noche),
+    0 0 3px var(--t-noche);
+  animation: jn-pulso 2s ease-in-out infinite;
+}
+@keyframes jn-pulso {
+  50% {
+    opacity: 0.55;
+    scale: 1.04;
+  }
+}
+/* ---- "Se encienden las luces" (Premium y Pro) ---- */
+.jn-portada__noche {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--t-noche) 55%, transparent);
+  transition: opacity var(--t-luces) ease;
+}
+.jn-portada--animada .jn-portada__foto,
+.jn-portada--animada .jn-portada__rosas {
+  filter: brightness(0.24);
+  transition: filter var(--t-luces) ease;
+}
+.jn-portada--animada .jn-portada__texto {
+  opacity: 0.62;
+  transition:
+    opacity var(--t-luces) ease,
+    filter var(--t-luces) ease;
+}
+.jn-portada--encendida .jn-portada__foto,
+.jn-portada--encendida .jn-portada__rosas {
+  filter: brightness(1);
+}
+.jn-portada--encendida .jn-portada__noche {
+  opacity: 0;
+}
+.jn-portada--encendida .jn-portada__texto {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--t-dorado) 55%, transparent));
+}
+.jn-portada--encendida .jn-portada__tocar {
+  animation: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* cada lamparita: un disco oscuro que la apaga y un destello cálido que queda brillando */
+.jn-luz {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.jn-luz__apagada,
+.jn-luz__brillo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.jn-luz__apagada {
+  inset: 26%;
+  background: radial-gradient(circle, var(--t-noche) 45%, transparent 70%);
+  transition: opacity 250ms ease var(--espera);
+}
+.jn-luz__brillo {
+  background: radial-gradient(
+    circle,
+    var(--t-luz) 0 7%,
+    color-mix(in srgb, var(--t-dorado) 85%, transparent) 15%,
+    color-mix(in srgb, var(--t-dorado) 28%, transparent) 36%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.jn-luz--inquieta .jn-luz__brillo {
+  animation: jn-titubeo 3.2s ease-in-out calc(var(--orden) * 370ms) infinite;
+}
+.jn-portada--encendida .jn-luz__apagada {
+  opacity: 0;
+}
+.jn-portada--encendida .jn-luz__brillo {
+  animation:
+    jn-destello var(--t-destello) ease-out var(--espera) forwards,
+    jn-titilar 1.7s ease-in-out calc(var(--espera) + var(--t-destello)) infinite alternate;
+}
+@keyframes jn-titubeo {
+  0%,
+  60%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  66% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.22;
+  }
+}
+@keyframes jn-destello {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+@keyframes jn-titilar {
+  to {
+    scale: 0.86;
+  }
+}
+
+/* pétalos: el de afuera cae, el de adentro zigzaguea y gira */
+.jn-petalo {
+  position: absolute;
+  top: 0;
+  transform: translateY(-15cqh);
+  animation: jn-caer var(--dur) linear var(--ret) forwards;
+}
+.jn-petalo img {
+  display: block;
+  width: 100%;
+  animation: jn-vaiven calc(var(--dur) / 3) ease-in-out var(--ret) infinite alternate;
+}
+@keyframes jn-caer {
+  to {
+    transform: translateY(108cqh);
+  }
+}
+@keyframes jn-vaiven {
+  from {
+    transform: translateX(calc(var(--vaiven) * -1)) rotate(0deg);
+  }
+  to {
+    transform: translateX(var(--vaiven)) rotate(var(--giro));
+  }
+}
+
+/* nombre del invitado (Pro): ocupa su lugar desde antes, así nada salta al aparecer */
+.jn-portada__invitado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 92%;
+  margin-top: 1.6cqh;
+  padding: 4px 0 8px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--t-noche) 78%, transparent), transparent);
+  opacity: 0;
+}
+.jn-portada--encendida .jn-portada__invitado {
+  opacity: 1;
+  transition: opacity 200ms ease var(--t-nombre-desde);
+}
+.jn-portada__mascara {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.3em;
+  font-family: var(--t-fuente-script);
+  /* los nombres largos achican la letra (--letras = cantidad de caracteres) */
+  font-size: min(12cqw, calc(200cqw / var(--letras)));
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: translateX(-100%);
+}
+.jn-portada__nombre {
+  display: block;
+  padding: 0 0.15em;
+  transform: translateX(100%);
+}
+.jn-portada--encendida .jn-portada__mascara,
+.jn-portada--encendida .jn-portada__nombre {
+  transform: translateX(0);
+  transition: transform var(--t-nombre) linear var(--t-nombre-desde);
+}
+.jn-portada__esperamos {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jn-portada {
+    transition: opacity var(--t-fundido) ease;
+  }
+  .jn-portada--cierre {
+    transform: none;
+  }
+  .jn-portada__tocar {
+    animation: none;
+  }
+  /* todo encendido de golpe */
+  .jn-portada *,
+  .jn-portada *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .jn-portada--encendida .jn-luz__brillo {
+    opacity: 0.9;
+  }
+}

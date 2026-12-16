@@ -1,0 +1,35 @@
+.jn-historia__carril {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.jn-historia__carril:focus-visible {
+  outline: 3px solid var(--t-dorado);
+}
+.jn-historia__carril figure {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+.jn-historia__carril img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.jn-historia__carril figcaption {
+  padding-top: 8px;
+  font-family: var(--t-fuente-script);
+  font-size: 24px;
+}
+.jn-historia__control {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+.jn-historia__control .jn-btn {
+  padding: 8px 18px;
+  font-size: 18px;
+}

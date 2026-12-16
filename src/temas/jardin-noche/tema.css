@@ -1,0 +1,45 @@
+[data-tema="jardin-noche"] {
+  --t-noche: #111511;
+  --t-noche-2: #1a221b;
+  --t-papel: #f5f0e4;
+  --t-papel-2: #ebe4d3;
+  --t-tinta: #2b2a25;
+  --t-tinta-suave: #5c584c;
+  --t-luz: #f4efe4;
+  --t-dorado: #c8b07a;
+  --t-linea: #cfc5ae;
+  --t-error: #8f2d22;
+  --t-campo: #fbf8f0;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-noche);
+  --t-fondo-2: var(--t-noche);
+
+  /* Paleta del dress code */
+  --t-paleta-1: #141414;
+  --t-paleta-2: #1f3b2d;
+  --t-paleta-3: #1c2a44;
+  --t-paleta-4: #5a1f2b;
+  --t-paleta-5: #3e2a20;
+
+  --t-fuente-numeros: "Bodoni Moda", "Didot", Georgia, serif;
+  --t-fuente-script: "Alex Brush", cursive;
+  --t-fuente-texto: "Montserrat", system-ui, sans-serif;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 300;
+  color: var(--t-luz);
+}
+
+/* Fondo de la página: una capa fija detrás de todo (background-attachment: fixed falla en iPhone) */
+[data-tema="jardin-noche"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("./assets/fondo.webp") center / cover no-repeat;
+}
+[data-tema="jardin-noche"] .invitacion {
+  position: relative;
+  background: transparent;
+  overflow-x: clip; /* las rosas asoman de las tarjetas sin generar scroll */
+}

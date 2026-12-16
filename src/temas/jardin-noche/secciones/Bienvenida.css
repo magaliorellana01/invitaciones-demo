@@ -1,0 +1,162 @@
+/* en una sola línea, como en la referencia */
+.jn-bienvenida .jn-titulo {
+  font-size: 38px;
+  white-space: nowrap;
+}
+.jn-bienvenida {
+  z-index: 3;
+}
+.jn-heroe {
+  position: relative;
+  height: clamp(580px, 84svh, 720px);
+  color: var(--t-luz);
+  text-shadow: 0 2px 12px var(--t-noche);
+}
+.jn-heroe .jn-foto__capa {
+  --funde-arriba: 0px;
+}
+.jn-heroe .jn-foto__img {
+  object-position: top;
+  filter: brightness(1.35);
+}
+.jn-heroe__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--t-noche) 30%, transparent) 40%,
+    transparent 55%,
+    color-mix(in srgb, var(--t-noche) 82%, transparent) 66%,
+    color-mix(in srgb, var(--t-noche) 70%, transparent)
+  );
+}
+.jn-heroe__nombres {
+  position: absolute;
+  top: 21%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--t-fuente-numeros);
+  font-size: min(68px, 17vw);
+  line-height: 0.94;
+}
+.jn-heroe__nombres > span:nth-child(2) {
+  translate: 9% 0;
+}
+.jn-heroe__nombres > span:nth-child(3) {
+  translate: -7% 0;
+}
+/* "&" grande y tenue detrás de los nombres */
+.jn-heroe__y {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  font-family: var(--t-fuente-script);
+  font-size: 3.4em;
+  opacity: 0.22;
+  translate: -50% -50%;
+}
+.jn-heroe__fecha {
+  position: absolute;
+  right: 0;
+  bottom: 164px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--t-fuente-numeros);
+  font-size: 40px;
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+}
+.jn-heroe__fecha span {
+  text-indent: 0.3em;
+  font-family: var(--t-fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.jn-heroe > .jn-rosas--arriba-der {
+  top: 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.jn-bienvenida__tarjeta > .jn-rosas--arriba-izq {
+  top: -46px;
+  width: 150px;
+}
+.jn-bienvenida__tarjeta {
+  position: relative;
+  margin-top: -90px;
+  padding: 0 12px;
+}
+.jn-bienvenida .jn-marco__contenido {
+  padding-top: 98px;
+}
+.jn-calendario {
+  width: 100%;
+  max-width: 250px;
+  margin: 20px auto 22px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+.jn-calendario caption {
+  margin-bottom: 8px;
+  text-indent: 0.2em;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.jn-calendario th,
+.jn-calendario td {
+  position: relative;
+  height: 30px;
+  padding: 0;
+  text-align: center;
+}
+.jn-calendario th {
+  color: var(--t-tinta-suave);
+  font-weight: 400;
+  font-size: 11px;
+}
+.jn-calendario__boda svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 31px;
+  height: 29px;
+  fill: var(--t-tinta);
+  translate: -50% -50%;
+}
+.jn-calendario__boda > span:first-of-type {
+  position: relative;
+  color: var(--t-papel);
+}
+.jn-bienvenida__acceso {
+  margin: 18px auto 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--t-linea);
+  border-bottom: 1px solid var(--t-linea);
+}
+.jn-bienvenida__acceso p {
+  margin: 0;
+}
+.jn-bienvenida__acceso b {
+  font-weight: 400;
+}
+.jn-bienvenida__lugares {
+  font-family: var(--t-fuente-numeros);
+  font-size: 30px;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+}
+/* las rosas de arriba no llegan hasta los nombres */
+.jn-heroe > .jn-rosas--arriba-der {
+  width: 132px;
+}

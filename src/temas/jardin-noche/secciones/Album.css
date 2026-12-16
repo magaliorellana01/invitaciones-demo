@@ -1,0 +1,21 @@
+.jn-album__qr {
+  display: block;
+  width: 170px;
+  height: 170px;
+  margin: 8px auto 18px;
+  border: 1px solid var(--t-linea);
+}
+.jn-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.jn-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
