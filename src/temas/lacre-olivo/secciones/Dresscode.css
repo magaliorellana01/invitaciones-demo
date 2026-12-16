@@ -1,4 +1,130 @@
-[data-tema="lacre-olivo"] .lo-dresscode {
-  padding: 3rem 1.5rem;
+/* ---- Ajuste a mano de la rama sobre el borde izquierdo del panel ----
+   --rama-x: distancia al borde izquierdo (negativo = sale hacia afuera).
+   --rama-y: altura del centro (50% = mitad del panel). --rama-ancho: tamaño.
+   --rama-giro: rotación en grados. */
+.lo-dresscode {
+  --rama-x: -1.1rem;
+  --rama-y: 50%;
+  --rama-ancho: 5rem;
+  --rama-giro: 0deg;
+  --rama-opacidad: 0.95;
+
+  container-type: inline-size;
+  padding: 3rem 24px 4rem;
   text-align: center;
+}
+
+/* ---- Panel píldora con filete interior ---- */
+.lo-dresscode__panel {
+  position: relative;
+  border: 1px solid var(--t-beige);
+  border-radius: 999px;
+  background: var(--t-fondo-claro);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--t-texto) 10%, transparent);
+}
+.lo-dresscode__panel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--t-dorado) 50%, transparent);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* El texto queda dentro de la parte recta de la píldora */
+.lo-dresscode__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(100cqw * 0.2) 1.75rem calc(100cqw * 0.16);
+}
+.lo-dresscode__contenido p {
+  margin: 0;
+}
+
+.lo-dresscode__titulo {
+  margin: 0;
+  font-family: var(--t-fuente-script);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 10cqw, 3.2rem);
+  line-height: 1.1;
+  color: var(--t-oliva-oscuro);
+}
+.lo-dresscode__nombre {
+  margin-top: 0.6rem !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-texto);
+}
+.lo-dresscode__texto {
+  max-width: 28ch;
+  margin-top: 1rem !important;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--t-texto);
+}
+
+/* ---- Círculos de color, como botones de muestra ---- */
+.lo-dresscode__colores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  list-style: none;
+}
+.lo-dresscode__colores li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+.lo-dresscode__anillo {
+  display: grid;
+  padding: 4px;
+  border: 1px solid var(--t-beige);
+  border-radius: 50%;
+}
+.lo-dresscode__color {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--t-texto) 25%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--t-texto) 10%, transparent);
+}
+.lo-dresscode__color-nombre {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--t-texto);
+}
+
+.lo-dresscode__nota {
+  max-width: 26ch;
+  margin-top: 1.5rem !important;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--t-texto);
+}
+.lo-dresscode__ramita {
+  width: 5rem;
+  height: auto;
+  margin-top: 1.5rem;
+  color: var(--t-oliva);
+}
+
+/* ---- Rama decorativa ---- */
+.lo-dresscode__rama {
+  position: absolute;
+  left: var(--rama-x);
+  top: var(--rama-y);
+  width: var(--rama-ancho);
+  height: auto;
+  max-width: none;
+  opacity: var(--rama-opacidad);
+  transform: translateY(-50%) rotate(var(--rama-giro));
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 2px color-mix(in srgb, var(--t-texto) 18%, transparent));
 }

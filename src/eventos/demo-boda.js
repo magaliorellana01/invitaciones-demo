@@ -19,8 +19,14 @@ const demoBoda = {
   fraseBienvenida: 'Con alegría en el corazón, queremos compartir con ustedes el día en que comenzamos nuestra vida juntos.',
   dressCode: {
     texto: 'Formal en tonos naturales',
-    // Variables CSS definidas en el tema activo
-    colores: ['--t-oliva', '--t-salvia', '--t-beige'],
+    descripcion: 'Nos encantaría que nos acompañes con un look en la paleta de nuestro día.',
+    nota: 'Por favor, evitá el blanco: es para la novia.',
+    // variable: nombre de una variable CSS del tema activo; nombre: cómo se muestra al invitado
+    colores: [
+      { variable: '--t-oliva', nombre: 'Oliva' },
+      { variable: '--t-salvia', nombre: 'Salvia' },
+      { variable: '--t-beige', nombre: 'Arena' },
+    ],
   },
   alias: 'camila.joaquin.boda',
   fechaLimiteConfirmacion: '2027-03-06',
