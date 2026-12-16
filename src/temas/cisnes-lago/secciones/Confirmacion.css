@@ -11,6 +11,10 @@
 .cl-confirmacion__cuerpo form {
   margin-bottom: 14px;
 }
+.cl-confirmacion__accion {
+  max-width: 320px;
+  margin: 0 auto 12px;
+}
 .cl-confirmacion__playlist {
   margin: 0 0 14px;
 }
@@ -25,9 +29,19 @@
 }
 .cl-pie {
   position: relative;
-  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
   background: var(--t-sombra);
   color: var(--t-blanco-texto);
+}
+/* velo parejo sobre toda la franja, para leer el texto centrado sobre las flores */
+.cl-pie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--t-sombra) 48%, transparent);
 }
 .cl-pie img {
   position: absolute;
@@ -36,14 +50,14 @@
   height: 100%;
   object-fit: cover;
 }
-/* el texto va arriba, sobre el agua, con un velo */
 .cl-pie p {
   position: relative;
+  z-index: 1;
   margin: 0;
-  padding: 16px 12px 30px;
-  background: linear-gradient(color-mix(in srgb, var(--t-sombra) 75%, transparent) 60%, transparent);
+  padding: 16px 12px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+  text-shadow: 0 1px 8px var(--t-sombra);
 }

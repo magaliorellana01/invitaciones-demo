@@ -9,6 +9,7 @@ const svg = { width: 56, height: 64, viewBox: '0 0 56 64', fill: 'currentColor',
 const GRUPOS = [
   {
     nombre: 'Para ellos',
+    clave: 'traje',
     icono: (
       <svg {...svg}>
         {/* solapas del saco, moño y botones; la pechera queda en blanco */}
@@ -22,6 +23,7 @@ const GRUPOS = [
   },
   {
     nombre: 'Para ellas',
+    clave: 'vestido',
     icono: (
       <svg {...svg}>
         <path d="M19 2h4c0 6 2 8 5 8s5-2 5-8h4c0 7 4 9 3 14l-5 11c8 9 13 19 15 30-4 3-8 1-11 3-4 2-7 1-11 0-4 1-7 2-11 0-3-2-7 0-11-3 2-11 7-21 15-30l-5-11c-1-5 3-7 3-14z" />
@@ -35,6 +37,9 @@ export default function Dresscode({ evento, tema, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
   const colores = tema.paletaDressCode ?? dressCode.colores
+  const conIconos = Boolean(funciones?.iconosDressCode)
+  // Qué se pone cada grupo, según el evento (solo se usa en la versión sin íconos)
+  const detalle = (icono) => dressCode.vestimenta?.find((v) => v.icono === icono)?.detalle
 
   return (
     <section className={`cl-s cl-dresscode${funciones?.iconosAnimados ? ' cl-iconos-vivos' : ''}`} ref={raiz}>
@@ -45,14 +50,24 @@ export default function Dresscode({ evento, tema, funciones }) {
         </p>
       </div>
 
-      <ul className="cl-dresscode__iconos" data-aparece>
-        {GRUPOS.map((g) => (
-          <li key={g.nombre}>
-            <span className="cl-dresscode__icono">{g.icono}</span>
-            {g.nombre}
-          </li>
-        ))}
-      </ul>
+      {conIconos ? (
+        <ul className="cl-dresscode__iconos" data-aparece>
+          {GRUPOS.map((g) => (
+            <li key={g.nombre}>
+              <span className="cl-dresscode__icono">{g.icono}</span>
+              {g.nombre}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="cl-dresscode__texto" data-aparece>
+          {GRUPOS.map((g) => (
+            <li key={g.nombre}>
+              <b>{g.nombre}:</b> {detalle(g.clave)}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <ul className="cl-dresscode__colores" data-aparece>
         {colores.map((c) => (

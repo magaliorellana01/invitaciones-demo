@@ -139,17 +139,6 @@
   color: var(--t-texto-suave);
   opacity: 1;
 }
-.cl-select {
-  padding-right: 40px;
-  appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%;
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
-}
-.cl-select--vacio {
-  color: var(--t-texto-suave);
-}
 textarea.cl-inp {
   min-height: 96px;
   resize: vertical;
