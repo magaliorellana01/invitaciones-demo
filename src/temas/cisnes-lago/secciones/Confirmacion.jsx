@@ -1,10 +1,10 @@
 import { useRef } from 'react'
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { useAparecer } from '../../../logica/useAparecer.js'
+import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import Ramita from '../Ramita.jsx'
 import Titulo from '../Titulo.jsx'
 import FormularioRsvp from './FormularioRsvp.jsx'
-import FormularioWhatsapp from './FormularioWhatsapp.jsx'
 import './base.css'
 import './Confirmacion.css'
 
@@ -12,6 +12,9 @@ export default function Confirmacion({ evento, tema, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
   const [a, b] = evento.nombres
+  const pareja = `${a} y ${b}`
+  const confirmar = linkWhatsapp(`¡Hola! Confirmo mi asistencia a la boda de ${pareja} (${fechaLarga(evento.fecha)}).`)
+  const rechazar = linkWhatsapp(`¡Hola! Lamentablemente no vamos a poder acompañarlos en la boda de ${pareja}.`)
 
   return (
     <section className="cl-s cl-confirmacion" ref={raiz}>
@@ -22,7 +25,16 @@ export default function Confirmacion({ evento, tema, funciones }) {
         ) : (
           <>
             <p className="cl-p">Por favor, confirmá antes del {fechaDiaMes(evento.fechaLimiteConfirmacion)}.</p>
-            <FormularioWhatsapp pareja={`${a} y ${b}`} fecha={fechaLarga(evento.fecha)} />
+            <p className="cl-confirmacion__accion">
+              <a className="cl-btn cl-btn--ancho" href={confirmar} target="_blank" rel="noopener noreferrer">
+                Confirmar por WhatsApp
+              </a>
+            </p>
+            <p className="cl-confirmacion__accion">
+              <a className="cl-btn cl-btn--borde cl-btn--ancho" href={rechazar} target="_blank" rel="noopener noreferrer">
+                No podemos ir
+              </a>
+            </p>
           </>
         )}
         {funciones?.enlaces && evento.playlist && (

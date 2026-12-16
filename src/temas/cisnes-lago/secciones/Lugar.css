@@ -1,8 +1,11 @@
 /* paisaje.webp apoyado abajo (la villa queda a la vista); arriba sigue el color del cielo */
 .cl-s.cl-lugar {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   min-height: 600px;
-  padding: 0;
+  padding: 40px 0;
   border: 0;
   overflow: hidden;
   background: var(--t-cielo);
@@ -23,9 +26,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    color-mix(in srgb, var(--t-sombra) 62%, transparent),
-    color-mix(in srgb, var(--t-sombra) 56%, transparent) 50%,
-    transparent 72%
+    color-mix(in srgb, var(--t-sombra) 40%, transparent),
+    color-mix(in srgb, var(--t-sombra) 62%, transparent) 22%,
+    color-mix(in srgb, var(--t-sombra) 62%, transparent) 76%,
+    color-mix(in srgb, var(--t-sombra) 24%, transparent)
   );
 }
 .cl-lugar__encima {
@@ -33,7 +37,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 46px 22px 0;
+  padding: 0 22px;
   text-shadow: 0 1px 8px color-mix(in srgb, var(--t-sombra) 80%, transparent);
 }
 .cl-lugar__encima p {
