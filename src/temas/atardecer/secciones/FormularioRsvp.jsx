@@ -23,7 +23,7 @@ export default function FormularioRsvp({ evento }) {
         </div>
         <button
           type="button"
-          className="at-btn at-btn--borde"
+          className="at-btn"
           onClick={cambiar}
         >
           Cambiar mi respuesta

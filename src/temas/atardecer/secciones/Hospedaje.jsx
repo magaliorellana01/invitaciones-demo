@@ -12,7 +12,7 @@ export default function Hospedaje({ evento, funciones }) {
             {h.distancia && <p className="at-eb">{h.distancia}</p>}
             <p className="at-p">{h.texto ?? h.detalle}</p>
             {h.mapsUrl && (
-              <a className="at-btn at-btn--borde" href={h.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${h.nombre}: ver mapa (se abre en una pestaña nueva)`}>
+              <a className="at-btn" href={h.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${h.nombre}: ver mapa (se abre en una pestaña nueva)`}>
                 Ver mapa
               </a>
             )}

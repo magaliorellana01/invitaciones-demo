@@ -31,10 +31,10 @@ export default function Historia({ evento, tema, funciones }) {
         })}
       </div>
       <div className="at-fila">
-        <button type="button" className="at-btn at-btn--borde" onClick={() => mover(-1)} aria-label="Foto anterior">
+        <button type="button" className="at-btn" onClick={() => mover(-1)} aria-label="Foto anterior">
           ‹
         </button>
-        <button type="button" className="at-btn at-btn--borde" onClick={() => mover(1)} aria-label="Foto siguiente">
+        <button type="button" className="at-btn" onClick={() => mover(1)} aria-label="Foto siguiente">
           ›
         </button>
       </div>

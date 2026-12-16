@@ -1,8 +1,18 @@
-import { fechaLarga } from '../../../logica/fechas.js'
+import { fechaCorta, fechaLarga } from '../../../logica/fechas.js'
 import { useInvitado } from '../../../logica/useInvitado.js'
 import { lugaresTexto } from '../../../comun/formato.js'
+import { Corazon } from '../Dibujos.jsx'
+import Rasgado from '../Rasgado.jsx'
 import Titulo from '../Titulo.jsx'
 import Seccion from './Seccion.jsx'
+
+// línea fina con punta, a cada lado de la fecha
+const Linea = () => (
+  <svg width="62" height="8" viewBox="0 0 62 8" aria-hidden="true" focusable="false">
+    <path d="M0 4h56" stroke="currentColor" strokeWidth="0.8" />
+    <path d="M62 4 55 1.500v5z" fill="currentColor" />
+  </svg>
+)
 
 export default function Bienvenida({ evento, tema, funciones }) {
   const invitado = useInvitado(evento)
@@ -14,25 +24,35 @@ export default function Bienvenida({ evento, tema, funciones }) {
     <>
       {/* lo que aparece detrás del lienzo: sin aparición suave, tiene que estar visible al abrir */}
       <header className="at-heroe">
+        <h1 className="at-solo-lector">{`${a} y ${b}`}</h1>
         <img className="at-heroe__foto" src={assets.pareja} alt="La pareja caminando de la mano junto a un lago al atardecer" />
-        <div className="at-heroe__texto">
-          <p className="at-mano">{textos.foto}</p>
-          <Titulo como="h1">{`${a} y ${b}`}</Titulo>
-          <p className="at-eb">{textos.subtitulo}</p>
-        </div>
-        {assets['rasgado-1'] && <img className="at-heroe__rasgado" src={assets['rasgado-1']} alt="" />}
+        <span className="at-heroe__velo" aria-hidden="true" />
+        <p className="at-heroe__frase">
+          {textos.foto.map((linea) => (
+            <span key={linea}>{linea} </span>
+          ))}
+          <Corazon />
+        </p>
+        <Rasgado tema={tema} n={1} lado="abajo" />
       </header>
       <Seccion clase="at-bienvenida" funciones={funciones}>
-        <Titulo>{textos.bienvenida}</Titulo>
+        <Titulo sub={textos.bienvenidaSub}>{textos.bienvenida}</Titulo>
         <p className="at-p">{personal ? evento.fraseBienvenidaGrupal : evento.fraseBienvenida}</p>
-        <p className="at-destacado">{fechaLarga(evento.fecha)}</p>
+        <p className="at-p">{personal ? textos.bienvenidaCierreGrupal : textos.bienvenidaCierre}</p>
         {personal && (
           <p className="at-p">
             Reservamos {lugaresTexto(invitado.lugares)} para <b>{invitado.nombre}</b>.
           </p>
         )}
-        {assets.anillos && <img className="at-foto" src={assets.anillos} alt="Anillos de boda" loading="lazy" decoding="async" />}
-        <p className="at-mano">{personal ? textos.bienvenidaCierreGrupal : textos.bienvenidaCierre}</p>
+        <p className="at-fecha">
+          <Linea />
+          <time dateTime={evento.fecha} aria-label={fechaLarga(evento.fecha)}>
+            {fechaCorta(evento.fecha)}
+          </time>
+          <span className="at-fecha__vuelta">
+            <Linea />
+          </span>
+        </p>
       </Seccion>
     </>
   )

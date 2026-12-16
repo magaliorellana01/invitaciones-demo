@@ -1,6 +1,9 @@
 import { pesos } from '../../../comun/formato.js'
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { useRegaloDinero } from '../../../comun/useRegaloDinero.js'
+import { TARJETA_ANILLOS } from '../composicion.js'
+import { Corazon, Espiga } from '../Dibujos.jsx'
+import Rasgado from '../Rasgado.jsx'
 import Titulo from '../Titulo.jsx'
 import DialogoDemo from './DialogoDemo.jsx'
 import Seccion from './Seccion.jsx'
@@ -19,7 +22,7 @@ function Transferencia({ evento }) {
         <div key={nombre} className="at-regalos__dato">
           <p className="at-eb">{nombre}</p>
           <p className="at-regalos__valor">{valor}</p>
-          <button type="button" className="at-btn at-btn--borde" onClick={() => copiar(nombre, valor)} aria-label={`Copiar ${nombre}`}>
+          <button type="button" className="at-btn" onClick={() => copiar(nombre, valor)} aria-label={`Copiar ${nombre}`}>
             {aviso?.clave === nombre && aviso.ok ? '¡Copiado!' : 'Copiar'}
           </button>
         </div>
@@ -92,7 +95,7 @@ function RegaloDinero({ evento }) {
             <button type="button" className="at-btn" onClick={aprobar}>
               Simular pago aprobado
             </button>
-            <button type="button" className="at-btn at-btn--borde" onClick={cerrar}>
+            <button type="button" className="at-btn" onClick={cerrar}>
               Cancelar
             </button>
           </div>
@@ -112,12 +115,32 @@ function RegaloDinero({ evento }) {
   )
 }
 
-export default function Regalos({ evento, funciones }) {
+export default function Regalos({ evento, tema, funciones }) {
+  const { textos, assets } = tema
+  const { x, y, ancho, giro } = TARJETA_ANILLOS
+
   return (
     <Seccion clase="at-regalos" funciones={funciones}>
-      <Titulo>Regalos</Titulo>
+      <Titulo>{textos.regalos}</Titulo>
       {funciones?.regaloDinero ? <RegaloDinero evento={evento} /> : <p className="at-p">{evento.fraseRegalos}</p>}
       <Transferencia evento={evento} />
+      <div className="at-espiga-nota">
+        <Espiga />
+        <p className="at-nota">{textos.notaRegalos}</p>
+      </div>
+      {assets.anillos && (
+        <div className="at-anillos">
+          <Rasgado tema={tema} n={2} lado="arriba" espejado />
+          {/* la escena conserva la proporción de la foto, así los % de composicion.js caen sobre la tarjeta */}
+          <div className="at-anillos__escena">
+            <img src={assets.anillos} alt="Dos alianzas doradas en un platito, junto a flores blancas" loading="lazy" decoding="async" />
+            <p className="at-anillos__frase" style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}%`, rotate: `${giro}deg` }}>
+              {textos.anillos} <Corazon />
+            </p>
+          </div>
+          <Rasgado tema={tema} n={3} lado="abajo" />
+        </div>
+      )}
     </Seccion>
   )
 }

@@ -1,12 +1,18 @@
-// Título: la inicial grande en manuscrita (con su signo de apertura, si tiene) y el resto en mayúsculas
-export default function Titulo({ children, como: Etiqueta = 'h2', id }) {
+// Título: la inicial grande en manuscrita (con su signo de apertura, si tiene) montada sobre el resto
+// en mayúsculas, y debajo un subtítulo chico opcional.
+export default function Titulo({ children, sub, como: Etiqueta = 'h2', id }) {
   const [, inicial, resto] = /^([¡¿]?.)(.*)$/.exec(children)
   return (
-    <Etiqueta className="at-titulo" id={id} aria-label={children}>
-      <span className="at-titulo__inicial" aria-hidden="true">
-        {inicial}
+    <Etiqueta className="at-titulo" id={id} aria-label={sub ? `${children} ${sub}` : children}>
+      <span aria-hidden="true">
+        <span className="at-titulo__inicial">{inicial}</span>
+        {resto}
       </span>
-      <span aria-hidden="true">{resto}</span>
+      {sub && (
+        <span className="at-titulo__sub" aria-hidden="true">
+          {sub}
+        </span>
+      )}
     </Etiqueta>
   )
 }
