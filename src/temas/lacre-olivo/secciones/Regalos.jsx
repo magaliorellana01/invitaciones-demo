@@ -9,6 +9,35 @@ import DialogoDemo from './DialogoDemo.jsx'
 import './base.css'
 import './Regalos.css'
 
+// Alias y CBU, cada uno con su botón para copiar (los 3 planes)
+function Transferencia({ evento }) {
+  const { aviso, copiar } = useCopiar()
+  // corto: cómo se nombra en el botón ("Copiar alias", "Copiar CBU")
+  const datos = [
+    { nombre: 'Alias', corto: 'alias', valor: evento.alias },
+    { nombre: 'CBU', corto: 'CBU', valor: evento.cbu },
+  ].filter((d) => d.valor)
+
+  return (
+    <>
+      {datos.map(({ nombre, corto, valor }) => (
+        <div key={nombre} className="lo-regalos__dato">
+          <p className="lo-eb">{nombre}</p>
+          <p className="lo-regalos__alias">{valor}</p>
+          <button type="button" className="lo-btn lo-btn--claro" onClick={() => copiar(nombre, valor)}>
+            {aviso?.clave === nombre && aviso.ok ? `¡${nombre} copiado!` : `Copiar ${corto}`} <span aria-hidden="true">⧉</span>
+          </button>
+        </div>
+      ))}
+      <p className="lo-regalos__titular">Titular: {evento.titularAlias}</p>
+      <span className="lo-solo-lector" role="status">
+        {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
+      </span>
+      {aviso && !aviso.ok && <p className="lo-regalos__error">No se pudo copiar: copialo a mano.</p>}
+    </>
+  )
+}
+
 // Regalo en dinero (plan Pro): en la demo no se cobra nada
 function RegaloDinero({ evento }) {
   const {
@@ -94,11 +123,8 @@ function RegaloDinero({ evento }) {
         {pagado && '¡Gracias por tu regalo!'}
       </p>
 
-      <p className="lo-regalos__transferencia">
-        O por transferencia: <b>{evento.alias}</b>
-        <br />
-        Titular: {evento.titularAlias}
-      </p>
+      <p className="lo-regalos__transferencia">O por transferencia:</p>
+      <Transferencia evento={evento} />
 
       {dialogo === 'pago' && (
         <DialogoDemo titulo="Mercado Pago" onCerrar={cerrar}>
@@ -134,11 +160,6 @@ export default function Regalos({ evento, tema, funciones }) {
   useAparecer(raiz, funciones?.animaciones)
   const dinero = Boolean(funciones?.regaloDinero)
   const d = DECORACIONES.regalos
-  const copiado = useCopiar()
-  // null | 'copiado' | 'error'
-  const aviso = copiado.aviso && (copiado.aviso.ok ? 'copiado' : 'error')
-  const copiar = () => copiado.copiar('alias', evento.alias)
-
   return (
     <section className={`lo-s lo-regalos${dinero ? ' lo-regalos--dinero' : ''}`} ref={raiz}>
       <Decoracion tipo="flor" src={tema.assets['flores-esquina']} d={dinero ? DECORACIONES.regalosPro.flores : d.flores} />
@@ -150,16 +171,7 @@ export default function Regalos({ evento, tema, funciones }) {
         ) : (
           <>
             <p className="lo-p lo-regalos__texto">{evento.fraseRegalos}</p>
-            <p className="lo-regalos__alias">{evento.alias}</p>
-            <p className="lo-regalos__titular">Titular: {evento.titularAlias}</p>
-            <button type="button" className="lo-btn lo-btn--claro" onClick={copiar}>
-              {aviso === 'copiado' ? '¡Alias copiado!' : 'Copiar alias'} <span aria-hidden="true">⧉</span>
-            </button>
-            <span className="lo-solo-lector" role="status">
-              {aviso === 'copiado' && 'Alias copiado al portapapeles'}
-              {aviso === 'error' && 'No se pudo copiar. Copialo a mano.'}
-            </span>
-            {aviso === 'error' && <p className="lo-regalos__error">No se pudo copiar: copialo a mano.</p>}
+            <Transferencia evento={evento} />
           </>
         )}
       </div>

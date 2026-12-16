@@ -8,6 +8,36 @@ import Titulo from '../Titulo.jsx'
 import './base.css'
 import './Regalos.css'
 
+// Alias y CBU, cada uno con su botón para copiar (los 3 planes)
+function Transferencia({ evento }) {
+  const { aviso, copiar } = useCopiar()
+  const datos = [
+    ['Alias', evento.alias],
+    ['CBU', evento.cbu],
+  ].filter(([, valor]) => valor)
+
+  return (
+    <>  
+      <div className="cl-regalos__tarjeta">
+        {datos.map(([nombre, valor]) => (
+          <div key={nombre} className="cl-regalos__dato">
+            <p className="cl-eb">{nombre}</p>
+            <p>{valor}</p>
+            <button type="button" className="cl-btn" onClick={() => copiar(nombre, valor)} aria-label={`Copiar ${nombre}`}>
+              {aviso?.clave === nombre && aviso.ok ? '¡Copiado!' : 'Copiar'}
+            </button>
+          </div>
+        ))}
+      </div>
+      <p className="cl-regalos__titular">Titular: {evento.titularAlias}</p>
+      <span className="cl-solo-lector" role="status">
+        {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
+      </span>
+      {aviso && !aviso.ok && <p className="cl-regalos__error">No se pudo copiar: copialo a mano.</p>}
+    </>
+  )
+}
+
 // Regalo en dinero (plan Pro): en la demo no se cobra nada
 function RegaloDinero({ evento }) {
   const {
@@ -93,11 +123,8 @@ function RegaloDinero({ evento }) {
         {pagado && '¡Gracias por tu regalo!'}
       </p>
 
-      <p className="cl-regalos__transferencia">
-        O por transferencia: <b>{evento.alias}</b>
-        <br />
-        Titular: {evento.titularAlias}
-      </p>
+      <p className="cl-regalos__transferencia">O por transferencia:</p>
+      <Transferencia evento={evento} />
 
       {dialogo === 'pago' && (
         <DialogoDemo titulo="Mercado Pago" onCerrar={cerrar}>
@@ -132,12 +159,6 @@ export default function Regalos({ evento, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
   const dinero = Boolean(funciones?.regaloDinero)
-  const { aviso, copiar } = useCopiar()
-  const datos = [
-    ['Alias', evento.alias],
-    ['CBU', evento.cbu],
-  ].filter(([, valor]) => valor)
-
   return (
     <section className="cl-s cl-regalos" ref={raiz}>
       <div data-aparece>
@@ -149,22 +170,7 @@ export default function Regalos({ evento, funciones }) {
         ) : (
           <>
             <p className="cl-p">{evento.fraseRegalos}</p>
-            <div className="cl-regalos__tarjeta">
-              {datos.map(([nombre, valor]) => (
-                <div key={nombre} className="cl-regalos__dato">
-                  <p className="cl-eb">{nombre}</p>
-                  <p>{valor}</p>
-                  <button type="button" className="cl-btn" onClick={() => copiar(nombre, valor)} aria-label={`Copiar ${nombre}`}>
-                    {aviso?.clave === nombre && aviso.ok ? '¡Copiado!' : 'Copiar'}
-                  </button>
-                </div>
-              ))}
-            </div>
-            <p className="cl-regalos__titular">Titular: {evento.titularAlias}</p>
-            <span className="cl-solo-lector" role="status">
-              {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
-            </span>
-            {aviso && !aviso.ok && <p className="cl-regalos__error">No se pudo copiar: copialo a mano.</p>}
+            <Transferencia evento={evento} />
           </>
         )}
       </div>

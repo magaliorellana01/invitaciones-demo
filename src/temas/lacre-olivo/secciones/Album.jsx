@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useAlbum } from '../../../comun/useAlbum.js'
 import { useAparecer } from '../../../logica/useAparecer.js'
 import Decoracion from '../Decoracion.jsx'
 import { DECORACIONES } from '../decoraciones.js'
+import DialogoDemo from './DialogoDemo.jsx'
 import './base.css'
 import './Album.css'
 
@@ -11,6 +12,15 @@ export default function Album({ tema, funciones }) {
   useAparecer(raiz, funciones?.animaciones)
   const d = DECORACIONES.album
   const { entrada, fotos, aviso, elegir, abrirSelector, qr } = useAlbum()
+  const [viendo, setViendo] = useState(false)
+  const botonVer = useRef(null)
+  // demo: el álbum muestra las fotos elegidas y unas de ejemplo
+  const ejemplos = ['pared', 'salon', 'hortensias'].map((p, i) => tema.assets[`historia-${i + 1}`] ?? tema.assets[p]).filter(Boolean)
+  // cierra la ventana y devuelve el foco al botón que la abrió
+  const cerrar = () => {
+    setViendo(false)
+    requestAnimationFrame(() => botonVer.current?.focus())
+  }
 
   return (
     <section className="lo-s lo-album" id="album" ref={raiz}>
@@ -24,9 +34,14 @@ export default function Album({ tema, funciones }) {
           <path d={qr.ruta} fill="var(--t-texto)" shapeRendering="crispEdges" />
         </svg>
         <input ref={entrada} type="file" accept="image/*" multiple hidden onChange={elegir} />
-        <button type="button" className="lo-btn" onClick={abrirSelector}>
-          Subir mis fotos <span aria-hidden="true">↑</span>
-        </button>
+        <div className="lo-album__botones">
+          <button type="button" className="lo-btn" onClick={abrirSelector}>
+            Subir mis fotos <span aria-hidden="true">↑</span>
+          </button>
+          <button ref={botonVer} type="button" className="lo-btn lo-btn--borde" onClick={() => setViendo(true)}>
+            Ver fotos
+          </button>
+        </div>
         <p className="lo-estado lo-album__aviso" role="status">
           {aviso}
         </p>
@@ -40,6 +55,23 @@ export default function Album({ tema, funciones }) {
           </ul>
         )}
       </div>
+      {viendo && (
+        <DialogoDemo titulo="Álbum" onCerrar={cerrar}>
+          <p>Demo: las fotos son de ejemplo.</p>
+          <ul className="lo-album__fotos">
+            {[...fotos.map((f) => f.url), ...ejemplos].map((url, i) => (
+              <li key={url}>
+                <img src={url} alt={`Foto ${i + 1} del álbum`} loading="lazy" />
+              </li>
+            ))}
+          </ul>
+          <div className="lo-dialogo__acciones">
+            <button type="button" className="lo-btn" onClick={cerrar}>
+              Cerrar
+            </button>
+          </div>
+        </DialogoDemo>
+      )}
       <Decoracion src={tema.assets['perla-1']} d={d.perlaGrande} />
       <Decoracion src={tema.assets['perla-3']} d={d.perlaChica} />
     </section>
