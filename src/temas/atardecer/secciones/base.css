@@ -1,0 +1,421 @@
+/* Estilos compartidos por las secciones de Atardecer */
+.at-s {
+  padding: 48px 28px;
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.at-s *,
+.at-s *::before,
+.at-s *::after,
+.at-heroe * {
+  box-sizing: border-box;
+}
+.at-alterna {
+  background: color-mix(in srgb, var(--t-papel-2) 75%, transparent);
+}
+
+/* ---- Textos ---- */
+.at-titulo {
+  margin: 0 0 16px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+}
+.at-titulo__inicial {
+  margin-right: 0.12em;
+  font-family: var(--t-fuente-inicial);
+  font-size: 2.6em;
+  line-height: 0.6;
+  letter-spacing: 0;
+}
+/* el título recibe el foco al abrir la portada (no es un control) */
+.at-titulo:focus {
+  outline: none;
+}
+.at-p {
+  max-width: 34ch;
+  margin: 0 auto 12px;
+}
+.at-eb {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.at-mano {
+  margin: 0 0 12px;
+  font-family: var(--t-fuente-mano);
+  font-size: 24px;
+  line-height: 1.5;
+}
+.at-destacado {
+  margin: 0 0 12px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 20px;
+}
+.at-s a:not(.at-btn) {
+  color: inherit;
+}
+.at-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0 18px;
+  border: 8px solid var(--t-claro);
+}
+
+/* ---- Foto de entrada (primer bloque) ---- */
+.at-heroe {
+  position: relative;
+  height: calc(100dvh - var(--barra-alto, 0px));
+  min-height: 520px;
+  overflow: hidden;
+  text-align: center;
+}
+.at-heroe__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.at-heroe__texto {
+  position: absolute;
+  inset: 5% 20px auto;
+}
+.at-heroe__texto .at-titulo {
+  margin: 22px 0 8px;
+}
+.at-heroe__rasgado {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Botones ---- */
+.at-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--t-acento);
+  background: var(--t-acento);
+  color: var(--t-claro);
+  font: 400 13px var(--t-fuente-texto);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.at-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.at-btn--borde {
+  background: transparent;
+  color: var(--t-tinta);
+}
+.at-btn:focus-visible,
+.at-chip:focus-visible {
+  outline: 3px solid var(--t-tinta);
+  outline-offset: 3px;
+}
+.at-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.at-fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.at-chip {
+  padding: 9px 14px;
+  border: 1px solid var(--t-acento);
+  background: var(--t-claro);
+  color: var(--t-tinta);
+  font: 400 14px var(--t-fuente-texto);
+  cursor: pointer;
+}
+.at-chip[aria-pressed="true"] {
+  background: var(--t-acento);
+  color: var(--t-claro);
+}
+
+/* ---- Campos ---- */
+.at-campo {
+  display: block;
+  max-width: 300px;
+  margin: 0 auto 12px;
+  text-align: left;
+}
+.at-campo > label,
+.at-etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.at-inp {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--t-acento);
+  border-radius: 0;
+  background: var(--t-claro);
+  color: var(--t-tinta);
+  font: 400 16px var(--t-fuente-texto);
+}
+.at-inp::placeholder {
+  color: var(--t-tinta-suave);
+  opacity: 1;
+}
+textarea.at-inp {
+  min-height: 92px;
+  resize: vertical;
+}
+.at-inp:focus-visible,
+.at-opc:focus-within {
+  outline: 3px solid var(--t-tinta);
+  outline-offset: 2px;
+}
+.at-inp[aria-invalid="true"] {
+  border-color: var(--t-error);
+}
+.at-error {
+  margin: 6px 0 0;
+  color: var(--t-error);
+  font-size: 13px;
+}
+.at-estado {
+  margin: 12px 0;
+}
+.at-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Formulario de confirmación (Pro) ---- */
+.at-rsvp__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 300px;
+  margin: 0 auto 12px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.at-opc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--t-acento);
+  background: var(--t-claro);
+}
+.at-cnt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.at-cnt button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--t-acento);
+  background: var(--t-claro);
+  color: var(--t-tinta);
+  font-size: 20px;
+  cursor: pointer;
+}
+.at-cnt button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.at-rsvp__tarjeta {
+  margin: 12px 0 16px;
+  padding: 16px;
+  background: var(--t-claro);
+}
+.at-rsvp__enviar {
+  margin-bottom: 16px;
+}
+
+/* ---- Cuenta regresiva, programa, listas ---- */
+.at-cuenta__unidades {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+.at-cuenta__unidades b {
+  display: block;
+  font-family: var(--t-fuente-titulo);
+  font-size: 34px;
+  font-weight: 400;
+}
+.at-programa__lista,
+.at-hospedaje__lista,
+.at-dresscode__grupos,
+.at-dresscode__colores,
+.at-album__fotos {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.at-programa__lista {
+  max-width: 300px;
+  margin-inline: auto;
+  text-align: left;
+}
+.at-programa__lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.at-programa__punto {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-acento);
+}
+.at-hospedaje__lista li {
+  margin-bottom: 28px;
+}
+.at-hospedaje__lista h3 {
+  margin: 0 0 6px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 19px;
+  font-weight: 400;
+}
+.at-dresscode__grupos {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.at-dresscode__grupos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.at-dresscode__colores {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  overflow-wrap: normal;
+}
+.at-dresscode__colores li {
+  width: 62px;
+}
+.at-dresscode__colores span {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 4px;
+  border: 1px solid var(--t-acento);
+  border-radius: 50%;
+}
+
+/* ---- Historia, regalos, álbum, diálogo, pie ---- */
+.at-historia__carril {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.at-historia__carril figure {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+.at-historia__carril img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 8px solid var(--t-claro);
+}
+.at-regalos__dato {
+  margin-bottom: 16px;
+}
+.at-regalos__valor {
+  margin: 0 0 8px;
+}
+.at-album__qr {
+  display: block;
+  width: 170px;
+  margin: 0 auto 16px;
+}
+.at-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.at-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.at-dialogo {
+  width: min(90vw, 340px);
+  padding: 26px 22px;
+  border: 1px solid var(--t-linea);
+  background: var(--t-papel);
+  color: var(--t-tinta);
+  font: 400 15px/1.6 var(--t-fuente-texto);
+  text-align: center;
+}
+.at-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-tinta) 70%, transparent);
+}
+.at-pie {
+  margin-top: 48px;
+}
+
+/* ---- Aparición suave (Premium y Pro, ver logica/useAparecer.js) ---- */
+.at-s [data-aparece] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    transform 600ms ease var(--aparece-retraso, 0ms);
+}
+.at-s [data-aparece="oculto"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ---- Íconos con movimiento (Pro) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .at-iconos-vivos .at-dresscode__icono,
+  .at-iconos-vivos .at-programa__punto {
+    animation: at-flotar 2.8s ease-in-out calc(var(--orden, 0) * 300ms) infinite;
+  }
+}
+@keyframes at-flotar {
+  50% {
+    translate: 0 -5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-s [data-aparece] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+}
