@@ -16,6 +16,18 @@
   padding-inline: 8px;
   letter-spacing: 0.08em;
 }
+/* en Pro la transferencia va dentro de la tarjeta del regalo: sin segundo marco */
+.cl-regalos__tarjeta--dinero .cl-regalos__tarjeta {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--t-linea);
+}
+.cl-regalos__tarjeta--dinero .cl-regalos__dato .cl-btn {
+  width: auto;
+  padding-inline: 24px;
+  letter-spacing: 0.18em;
+}
 .cl-regalos__dato {
   padding: 16px 0;
 }

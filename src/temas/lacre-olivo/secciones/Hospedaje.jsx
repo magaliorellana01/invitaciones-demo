@@ -19,7 +19,19 @@ export default function Hospedaje({ evento, tema, funciones }) {
         {evento.hospedaje.map((h) => (
           <li key={h.nombre}>
             <b>{h.nombre}</b>
-            <small>{h.detalle}</small>
+            {h.distancia && <small className="lo-hospedaje__distancia">{h.distancia}</small>}
+            <small>{h.texto ?? h.detalle}</small>
+            {h.mapsUrl && (
+              <a
+                className="lo-btn lo-btn--borde"
+                href={h.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${h.nombre}: ver mapa (se abre en una pestaña nueva)`}
+              >
+                Ver mapa
+              </a>
+            )}
           </li>
         ))}
       </ul>
