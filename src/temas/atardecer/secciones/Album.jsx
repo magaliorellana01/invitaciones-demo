@@ -38,7 +38,7 @@ export default function Album({ tema, funciones }) {
         <button type="button" className="at-btn" onClick={abrirSelector}>
           Subir fotos
         </button>
-        <button ref={botonVer} type="button" className="at-btn at-btn--borde" onClick={() => setViendo(true)}>
+        <button ref={botonVer} type="button" className="at-btn" onClick={() => setViendo(true)}>
           Ver fotos
         </button>
       </div>

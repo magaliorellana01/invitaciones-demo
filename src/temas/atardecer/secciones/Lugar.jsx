@@ -1,5 +1,6 @@
 import { linkCalendario } from '../../../logica/calendario.js'
-import Titulo from '../Titulo.jsx'
+import { Pin } from '../Dibujos.jsx'
+import Rasgado from '../Rasgado.jsx'
 import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
@@ -20,30 +21,32 @@ export default function Lugar({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="at-lugar" funciones={funciones}>
-      <Titulo>Lugar</Titulo>
-      {tema.assets.lugar && <img className="at-foto" src={tema.assets.lugar} alt="El lugar de la fiesta" loading="lazy" decoding="async" />}
-      <p className="at-destacado">{recepcion.lugar}</p>
-      <p className="at-p">
-        {recepcion.direccion}, {recepcion.localidad}
-      </p>
-      <p className="at-p">
-        Ceremonia {ceremonia.hora} h en{' '}
-        <a href={ceremonia.mapsUrl} {...externo} aria-label={`${ceremonia.lugar}: ver en Google Maps (se abre en una pestaña nueva)`}>
-          {ceremonia.lugar}
-        </a>
-        <br />
-        Fiesta desde las {recepcion.hora} h
-      </p>
-      <div className="at-botones">
-        <a className="at-btn" href={recepcion.mapsUrl} {...externo} aria-label="Ver mapa de la recepción (se abre en una pestaña nueva)">
-          Ver mapa
+      <Rasgado tema={tema} n={2} lado="arriba" />
+      {tema.assets.lugar && <img className="at-lugar__foto" src={tema.assets.lugar} alt="Mesa servida en una terraza junto al lago" loading="lazy" decoding="async" />}
+      <div className="at-lugar__tarjeta">
+        <h2 className="at-lugar__titulo">Lugar de la celebración</h2>
+        <p>
+          {recepcion.lugar}
+          <br />
+          {recepcion.direccion}, {recepcion.localidad}
+        </p>
+        <p>
+          Ceremonia {ceremonia.hora} h en{' '}
+          <a href={ceremonia.mapsUrl} {...externo} aria-label={`${ceremonia.lugar}: ver en Google Maps (se abre en una pestaña nueva)`}>
+            {ceremonia.lugar}
+          </a>
+          . Fiesta desde las {recepcion.hora} h.
+        </p>
+        <a className="at-btn" href={recepcion.mapsUrl} {...externo} aria-label="Ver en el mapa (se abre en una pestaña nueva)">
+          <Pin /> Ver en el mapa
         </a>
         {calendario && (
-          <a className="at-btn at-btn--borde" href={calendario} {...externo} aria-label="Agendar en el calendario de Google (se abre en una pestaña nueva)">
+          <a className="at-btn" href={calendario} {...externo} aria-label="Agendar en el calendario de Google (se abre en una pestaña nueva)">
             Agendar
           </a>
         )}
       </div>
+      <Rasgado tema={tema} n={3} lado="abajo" espejado />
     </Seccion>
   )
 }

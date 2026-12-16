@@ -1,8 +1,8 @@
 /* Estilos compartidos por las secciones de Atardecer */
 .at-s {
   padding: 48px 28px;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 13.5px;
+  line-height: 1.55;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -18,29 +18,45 @@
 
 /* ---- Textos ---- */
 .at-titulo {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+  padding-top: 16px; /* lugar para el trazo alto de la inicial */
   font-family: var(--t-fuente-titulo);
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 400;
   line-height: 1.2;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   overflow-wrap: normal;
 }
+/* la inicial se monta sobre la primera letra del resto */
 .at-titulo__inicial {
-  margin-right: 0.12em;
+  position: relative;
+  margin-right: 0.04em;
   font-family: var(--t-fuente-inicial);
-  font-size: 2.6em;
-  line-height: 0.6;
+  font-size: 2.5em;
+  line-height: 0;
   letter-spacing: 0;
+  vertical-align: baseline;
+}
+.at-titulo__sub {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 0.2em;
 }
 /* el título recibe el foco al abrir la portada (no es un control) */
 .at-titulo:focus {
   outline: none;
 }
 .at-p {
-  max-width: 34ch;
-  margin: 0 auto 12px;
+  max-width: 36ch;
+  margin: 0 auto 10px;
+  text-wrap: balance;
+}
+.at-chica {
+  max-width: 36ch;
+  margin: 0 auto 10px;
+  font-size: 12px;
 }
 .at-eb {
   margin: 0 0 4px;
@@ -48,11 +64,25 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
-.at-mano {
+.at-mano,
+.at-nota {
   margin: 0 0 12px;
   font-family: var(--t-fuente-mano);
   font-size: 24px;
   line-height: 1.5;
+}
+.at-nota {
+  font-size: 18px;
+  rotate: -4deg;
+}
+.at-corazon {
+  display: block;
+  margin: 8px auto;
+}
+.at-nota .at-corazon {
+  display: inline-block;
+  margin: 0 0 0 8px;
+  vertical-align: middle;
 }
 .at-destacado {
   margin: 0 0 12px;
@@ -70,55 +100,298 @@
   border: 8px solid var(--t-claro);
 }
 
+/* ---- Papel rasgado ---- */
+.at-rasgado {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 170;
+  pointer-events: none;
+}
+.at-rasgado--arriba,
+.at-rasgado--abajo {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+.at-rasgado--arriba {
+  top: -1px;
+  scale: 1 -1;
+}
+.at-rasgado--abajo {
+  bottom: -1px;
+}
+.at-rasgado--espejado {
+  scale: -1 1;
+}
+.at-rasgado--arriba.at-rasgado--espejado {
+  scale: -1 -1;
+}
+
 /* ---- Foto de entrada (primer bloque) ---- */
 .at-heroe {
   position: relative;
-  height: calc(100dvh - var(--barra-alto, 0px));
-  min-height: 520px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  text-align: center;
 }
 .at-heroe__foto {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 100%;
 }
-.at-heroe__texto {
+/* sombra suave arriba a la izquierda: sin ella la frase clara no se lee sobre el cielo */
+.at-heroe__velo {
   position: absolute;
-  inset: 5% 20px auto;
+  inset: 0;
+  background: radial-gradient(
+    92% 46% at 8% 8%,
+    color-mix(in srgb, var(--t-tinta) 83%, transparent) 0 52%,
+    color-mix(in srgb, var(--t-tinta) 54%, transparent) 74%,
+    transparent 100%
+  );
 }
-.at-heroe__texto .at-titulo {
-  margin: 22px 0 8px;
-}
-.at-heroe__rasgado {
+.at-heroe__frase {
   position: absolute;
-  bottom: -1px;
-  left: 0;
+  top: 26px;
+  left: 26px;
+  margin: 0;
+  color: var(--t-claro);
+  font-family: var(--t-fuente-mano);
+  font-size: 24px;
+  line-height: 1.15;
+  text-align: left;
+  rotate: -7deg;
+}
+.at-heroe__frase span {
+  display: block;
+}
+.at-heroe__frase span:nth-child(2) {
+  padding-left: 26px;
+}
+.at-heroe__frase span:nth-child(3) {
+  padding-left: 58px;
+}
+.at-heroe__frase span:nth-child(4) {
+  padding-left: 76px;
+}
+.at-heroe__frase .at-corazon {
+  display: block;
+  margin: 4px 0 0 22px;
+}
+
+/* ---- Bienvenida ---- */
+.at-bienvenida {
+  padding-top: 18px;
+  padding-bottom: 26px;
+}
+.at-fecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 0;
+  font-family: var(--t-fuente-titulo);
+  font-size: 22px;
+}
+.at-fecha__vuelta {
+  display: flex;
+}
+
+/* ---- Lugar: foto a todo el ancho y tarjeta de papel encima ---- */
+.at-lugar {
+  position: relative;
+  padding: 0;
+}
+.at-lugar > div {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 390px;
+  padding-top: 100px;
+  text-align: left;
+}
+.at-lugar__foto {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+.at-lugar__tarjeta {
+  position: relative;
+  z-index: 2;
+  width: 66%;
+  padding: 20px 18px 58px; /* el pie de la tarjeta queda bajo el papel rasgado */
+  background: color-mix(in srgb, var(--t-papel) 88%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.at-lugar__tarjeta p {
+  margin: 0 0 10px;
+}
+.at-lugar__titulo {
+  margin: 0 0 12px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: uppercase;
+  overflow-wrap: normal;
+}
+.at-lugar .at-rasgado--abajo {
+  z-index: 3;
+}
+.at-lugar__titulo:focus {
+  outline: none;
+}
+.at-lugar__tarjeta .at-btn {
+  width: 100%;
+  margin-top: 4px;
+  padding-inline: 8px;
+}
+
+/* ---- Dress code y guirnalda ---- */
+.at-dresscode {
+  padding-top: 34px;
+  padding-bottom: 0;
+}
+.at-dresscode__grupos {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  font-size: 13px;
+}
+.at-dresscode__grupos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.at-dresscode__colores {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  overflow-wrap: normal;
+}
+.at-dresscode__colores li {
+  width: 58px;
+  line-height: 1.3;
+}
+.at-dresscode__colores span {
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+}
+.at-guirnalda {
+  position: relative;
+  margin: 8px -28px 0;
+  padding-bottom: 30px;
+}
+.at-guirnalda__ramo {
+  display: block;
+  width: 112%;
+  max-width: none;
+  margin-left: -6%;
+}
+
+/* ---- Regalos y anillos ---- */
+.at-regalos {
+  padding-top: 26px;
+  padding-bottom: 0;
+}
+.at-espiga-nota {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+.at-espiga-nota .at-espiga {
+  flex: none;
+}
+.at-espiga-nota .at-nota {
+  max-width: 17ch;
+  margin: 0;
+  text-align: left;
+}
+.at-anillos {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  margin: 0 -28px;
+  overflow: hidden;
+}
+.at-anillos__escena {
+  position: relative;
+  translate: 0 -20.5%;
+}
+.at-anillos__escena img {
+  display: block;
+  width: 100%;
+}
+.at-anillos__frase {
+  position: absolute;
+  margin: 0;
+  translate: -50% -50%;
+  font-family: var(--t-fuente-mano);
+  font-size: 16px;
+  line-height: 1.55;
+  text-align: center;
+  overflow-wrap: normal;
+}
+.at-anillos__frase .at-corazon {
+  display: block;
+  margin: 6px auto 0;
+}
+
+/* ---- Confirmación y pie ---- */
+.at-confirmacion {
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+.at-gracias {
+  margin: 8px 0 0;
+  font-family: var(--t-fuente-titulo);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.at-pie {
+  margin: 8px -28px 0;
+}
+.at-pie .at-rasgado {
+  margin-bottom: 6px;
+}
+.at-pie__ramo {
+  display: block;
+  width: 190px;
+  margin-top: -6px;
 }
 
 /* ---- Botones ---- */
 .at-btn {
-  display: inline-block;
-  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 24px;
   border: 1px solid var(--t-acento);
-  background: var(--t-acento);
-  color: var(--t-claro);
+  background: transparent;
+  color: var(--t-tinta);
   font: 400 13px var(--t-fuente-texto);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
 }
 .at-btn:disabled {
   opacity: 0.5;
   cursor: default;
-}
-.at-btn--borde {
-  background: transparent;
-  color: var(--t-tinta);
 }
 .at-btn:focus-visible,
 .at-chip:focus-visible {
@@ -128,8 +401,10 @@
 .at-botones {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 10px;
+  max-width: 340px;
+  margin: 16px auto;
 }
 .at-fila {
   display: flex;
@@ -303,35 +578,6 @@ textarea.at-inp {
   font-size: 19px;
   font-weight: 400;
 }
-.at-dresscode__grupos {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-}
-.at-dresscode__grupos li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.at-dresscode__colores {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  font-size: 11px;
-  overflow-wrap: normal;
-}
-.at-dresscode__colores li {
-  width: 62px;
-}
-.at-dresscode__colores span {
-  display: block;
-  width: 40px;
-  height: 40px;
-  margin: 0 auto 4px;
-  border: 1px solid var(--t-acento);
-  border-radius: 50%;
-}
 
 /* ---- Historia, regalos, álbum, diálogo, pie ---- */
 .at-historia__carril {
@@ -384,9 +630,6 @@ textarea.at-inp {
 }
 .at-dialogo::backdrop {
   background: color-mix(in srgb, var(--t-tinta) 70%, transparent);
-}
-.at-pie {
-  margin-top: 48px;
 }
 
 /* ---- Aparición suave (Premium y Pro, ver logica/useAparecer.js) ---- */

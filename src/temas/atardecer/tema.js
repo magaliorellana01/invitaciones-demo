@@ -26,7 +26,7 @@ const precargarImagenes = (urls) => {
   }
 }
 
-const IMAGENES = ['pareja', 'lugar', 'anillos', 'lienzo-izq', 'lienzo-der', 'rasgado-1']
+const IMAGENES = ['pareja', 'lugar', 'anillos', 'lienzo-izq', 'lienzo-der', 'rasgado-1', 'rasgado-2', 'rasgado-3', 'gipsofila', 'gipsofila-esquina']
 const HISTORIA = [1, 2, 3, 4, 5, 6].map((n) => `historia-${n}`) // fotos propias de Historia (opcionales)
 
 const tema = {
@@ -74,13 +74,18 @@ const tema = {
     tocar: 'Tocá para abrir',
     // Portada, solo Pro con ?i= válido
     para: 'Para {nombre}',
-    foto: 'Juntos hacia el mañana más lindo',
-    subtitulo: 'Nos casamos',
-    bienvenida: 'Bienvenidos',
+    // una entrada por renglón de la frase manuscrita sobre la foto
+    foto: ['Juntos', 'hacia el', 'mañana', 'más lindo'],
+    bienvenida: 'Queridos',
+    bienvenidaSub: 'familia y amigos',
     bienvenidaCierre: 'Nos encantaría que nos acompañes.',
     bienvenidaCierreGrupal: 'Nos encantaría que nos acompañen.',
     historia: 'Algunos momentos que nos trajeron hasta acá.',
-    frase: '¡Los esperamos!',
+    notaDressCode: 'Elegancia en los detalles',
+    regalos: 'Deseos',
+    notaRegalos: 'Lo más lindo es tenerlos con nosotros',
+    anillos: 'Las mejores historias empiezan con amor',
+    gracias: 'Gracias por estar con nosotros',
   },
 }
 

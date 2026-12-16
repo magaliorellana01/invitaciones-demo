@@ -1,5 +1,7 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
+import { Corazon } from '../Dibujos.jsx'
+import Rasgado from '../Rasgado.jsx'
 import Titulo from '../Titulo.jsx'
 import FormularioRsvp from './FormularioRsvp.jsx'
 import Seccion from './Seccion.jsx'
@@ -14,7 +16,7 @@ export default function Confirmacion({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="at-confirmacion" funciones={funciones}>
-      <Titulo>Confirmá tu asistencia</Titulo>
+      <Titulo sub="tu asistencia">Confirmá</Titulo>
       {funciones?.formulario ? (
         <FormularioRsvp evento={evento} />
       ) : (
@@ -24,7 +26,7 @@ export default function Confirmacion({ evento, tema, funciones }) {
             <a className="at-btn" href={confirmar} {...externo}>
               Confirmar
             </a>
-            <a className="at-btn at-btn--borde" href={rechazar} {...externo}>
+            <a className="at-btn" href={rechazar} {...externo}>
               No podemos ir
             </a>
           </div>
@@ -32,17 +34,20 @@ export default function Confirmacion({ evento, tema, funciones }) {
       )}
       {funciones?.enlaces && evento.playlist && (
         <p>
-          <a className="at-btn at-btn--borde" href={evento.playlist} {...externo} aria-label="Playlist de la fiesta (se abre en una pestaña nueva)">
+          <a className="at-btn" href={evento.playlist} {...externo} aria-label="Playlist de la fiesta (se abre en una pestaña nueva)">
             <span aria-hidden="true">♪</span> Playlist
           </a>
         </p>
       )}
+      <Corazon />
+      <p className="at-gracias">{tema.textos.gracias}</p>
       <footer className="at-pie">
-        <p className="at-mano">{tema.textos.frase}</p>
+        <Rasgado tema={tema} n={2} />
+        <p className="at-eb">Invitación hecha por OESTACK</p>
         <p className="at-destacado">
           {a} &amp; {b}
         </p>
-        <p className="at-eb">Invitación hecha por OESTACK</p>
+        {tema.assets['gipsofila-esquina'] && <img className="at-pie__ramo" src={tema.assets['gipsofila-esquina']} alt="" loading="lazy" decoding="async" />}
       </footer>
     </Seccion>
   )
