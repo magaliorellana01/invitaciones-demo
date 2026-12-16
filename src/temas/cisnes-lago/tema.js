@@ -97,6 +97,9 @@ const tema = {
     tocar: 'Tocá para abrir',
     // Portada animada (sobre cerrado)
     tocarSobre: 'Tocá para abrir el sobre',
+    // Sobre la tarjeta (plan Pro), según los lugares del invitado
+    esperamos: 'Te esperamos',
+    esperamosVarios: 'Los esperamos',
     historia: 'Algunos momentos que nos trajeron hasta acá.',
     bienvenida: '¡Queridos invitados!',
     bienvenidaCierre: 'Te esperamos para crear juntos recuerdos que nos acompañen siempre.',

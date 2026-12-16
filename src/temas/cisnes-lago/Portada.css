@@ -1,4 +1,5 @@
 .cl-portada {
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
   position: fixed;
   top: var(--barra-alto, 0px);
   left: 50%;
@@ -272,14 +273,38 @@
   height: auto;
   filter: contrast(1.12) drop-shadow(0 -2px 5px color-mix(in srgb, var(--t-sombra) 26%, transparent));
 }
-.cl-portada .cl-carta__nombre {
+/* Nombre del invitado (plan Pro): invisible con el sobre cerrado. cqi = % del ancho de la tarjeta */
+.cl-portada .cl-carta__hoja {
+  container-type: inline-size;
+}
+.cl-portada .cl-carta__invitado {
   position: absolute;
   top: var(--nombre-arriba);
-  right: 6%;
-  left: 6%;
-  color: var(--t-texto);
+  right: 5%;
+  left: 5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5cqi;
+  color: var(--t-oliva-oscuro);
+  line-height: 1.3;
+  opacity: 0;
+}
+/* los nombres largos achican la letra (--letras = cantidad de caracteres) para entrar en una línea */
+.cl-portada .cl-carta__nombre {
   font-family: var(--t-fuente-script);
-  font-size: 26px;
+  font-size: min(12cqi, calc(200cqi / var(--letras)));
+  white-space: nowrap;
+}
+.cl-portada .cl-carta__esperamos {
+  font-size: max(10px, 4.2cqi);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cl-portada--abriendo .cl-carta__invitado {
+  opacity: 1;
+  transition: opacity 400ms ease calc(var(--t-sello) + var(--t-solapa));
 }
 .cl-sobre__bolsillo {
   z-index: 2;

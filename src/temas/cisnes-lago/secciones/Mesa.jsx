@@ -1,8 +1,6 @@
-import { useRef, useState } from 'react'
-import { useAlmacenDemo } from '../../../logica/almacenDemo.js'
-import { buscarMesa, listaInvitados } from '../../../logica/invitados.js'
+import { useRef } from 'react'
+import { useMesa } from '../../../comun/useMesa.js'
 import { useAparecer } from '../../../logica/useAparecer.js'
-import { useInvitado } from '../../../logica/useInvitado.js'
 import Titulo from '../Titulo.jsx'
 import './base.css'
 import './Mesa.css'
@@ -10,38 +8,35 @@ import './Mesa.css'
 export default function Mesa({ evento, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
-  const invitado = useInvitado(evento)
-  const datos = useAlmacenDemo(evento)
-  // Con código, el campo viene completo; el invitado puede seguir editándolo
-  const [texto, setTexto] = useState(null)
-  const nombre = texto ?? invitado?.nombre ?? ''
+  const { nombre, setNombre, estado, mesa, ubicacion } = useMesa(evento)
 
-  const encontrado = buscarMesa(listaInvitados(evento, datos), nombre)
-  const ubicacion = encontrado?.mesa ? evento.mesas.find((m) => m.nombre === encontrado.mesa)?.ubicacion : null
-  const escribio = nombre.trim().length > 0
+  // "Mesa 4" se muestra como palabra chica + número grande; un nombre propio, entero
+  const numero = mesa?.match(/^Mesa\s+(\S+)$/i)?.[1]
 
   let resultado = null
-  if (escribio && encontrado?.mesa) {
+  if (estado === 'mesa') {
     resultado = (
-      <div className="cl-mesa__tarjeta">
-        <p className="cl-eb">Tu lugar</p>
-        <p className="cl-mesa__mesa">{encontrado.mesa}</p>
+      <>
+        <div className="cl-mesa__circulo">
+          {numero && <span className="cl-eb">Mesa</span>}
+          <span className={numero ? 'cl-mesa__numero' : 'cl-mesa__nombre'}>{numero ?? mesa}</span>
+        </div>
         {ubicacion && <p className="cl-mesa__ubicacion">{ubicacion}</p>}
-      </div>
+      </>
     )
-  } else if (escribio && encontrado) {
+  } else if (estado === 'sin-asignar') {
     resultado = <p className="cl-mesa__aviso">Todavía no te asignamos mesa. ¡Pronto te avisamos!</p>
-  } else if (nombre.trim().length >= 3) {
+  } else if (estado === 'no-encontrado') {
     resultado = <p className="cl-mesa__aviso">No te encontramos, revisá cómo lo escribiste.</p>
   }
 
   return (
     <section className="cl-s cl-mesa" ref={raiz}>
       <div data-aparece>
-        <Titulo>Buscá tu mesa</Titulo>
+        <Titulo>Tu mesa</Titulo>
         <p className="cl-p cl-mesa__texto">Escribí tu nombre y te decimos dónde te sentás.</p>
         <form className="cl-campo" onSubmit={(e) => e.preventDefault()}>
-          <label className="cl-socl-lector" htmlFor="cl-mesa-nombre">
+          <label className="cl-solo-lector" htmlFor="cl-mesa-nombre">
             Tu nombre
           </label>
           <input
@@ -51,7 +46,7 @@ export default function Mesa({ evento, funciones }) {
             autoComplete="off"
             placeholder="Tu nombre"
             value={nombre}
-            onChange={(e) => setTexto(e.target.value)}
+            onChange={(e) => setNombre(e.target.value)}
             aria-describedby="cl-mesa-resultado"
           />
         </form>

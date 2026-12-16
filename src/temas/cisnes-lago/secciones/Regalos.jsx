@@ -1,66 +1,46 @@
-import { useEffect, useRef, useState } from 'react'
-import { agregarRegalo } from '../../../logica/almacenDemo.js'
-import { copiarTexto } from '../../../logica/copiar.js'
+import { useRef } from 'react'
+import { pesos } from '../../../comun/formato.js'
+import { useCopiar } from '../../../comun/useCopiar.js'
+import { useRegaloDinero } from '../../../comun/useRegaloDinero.js'
 import { useAparecer } from '../../../logica/useAparecer.js'
-import { useInvitado } from '../../../logica/useInvitado.js'
 import DialogoDemo from './DialogoDemo.jsx'
 import Titulo from '../Titulo.jsx'
 import './base.css'
 import './Regalos.css'
 
-const MS_AVISO = 2500
-const pesos = (n) => `$${new Intl.NumberFormat('es-AR').format(n)}`
-
 // Regalo en dinero (plan Pro): en la demo no se cobra nada
 function RegaloDinero({ evento }) {
-  const invitado = useInvitado(evento)
-  const [elegido, setElegido] = useState(null) // monto de un chip
-  const [otro, setOtro] = useState('')
-  const [mensaje, setMensaje] = useState('')
-  const [error, setError] = useState('')
-  const [dialogo, setDialogo] = useState(null) // null | 'pago' | 'gracias'
-  const [pagado, setPagado] = useState(false)
-  const campoOtro = useRef(null)
-  const botonPagar = useRef(null)
-
-  const monto = otro.trim() ? Number(otro.replace(/\D/g, '')) : elegido
-
-  const pagar = () => {
-    if (!monto || monto < 1) {
-      setError('Elegí un monto o escribí el tuyo.')
-      campoOtro.current?.focus()
-      return
-    }
-    setError('')
-    setDialogo('pago')
-  }
-  // cierra el diálogo y devuelve el foco al botón que lo abrió
-  const cerrar = () => {
-    setDialogo(null)
-    requestAnimationFrame(() => botonPagar.current?.focus())
-  }
-  const aprobar = () => {
-    agregarRegalo(evento, { monto, mensaje: mensaje.trim(), nombre: invitado?.nombre ?? 'Invitado' })
-    setPagado(true)
-    setDialogo('gracias')
-  }
+  const {
+    campoOtro,
+    botonPagar,
+    montos,
+    monto,
+    otro,
+    mensaje,
+    setMensaje,
+    error,
+    dialogo,
+    pagado,
+    estaElegido,
+    elegirMonto,
+    escribirOtro,
+    pagar,
+    cerrar,
+    aprobar,
+  } = useRegaloDinero(evento)
 
   return (
     <>
       <p className="cl-p cl-regalos__texto">Estamos juntando para la luna de miel. Elegí un monto o escribí el tuyo.</p>
 
       <div className="cl-chips" role="group" aria-label="Montos sugeridos">
-        {evento.montosRegalo.map((m) => (
+        {montos.map((m) => (
           <button
             key={m}
             type="button"
             className="cl-chip"
-            aria-pressed={!otro.trim() && elegido === m}
-            onClick={() => {
-              setElegido(m)
-              setOtro('')
-              setError('')
-            }}
+            aria-pressed={estaElegido(m)}
+            onClick={() => elegirMonto(m)}
           >
             {pesos(m)}
           </button>
@@ -68,7 +48,7 @@ function RegaloDinero({ evento }) {
       </div>
 
       <div className="cl-campo">
-        <label className="cl-socl-lector" htmlFor="cl-otro-monto">
+        <label className="cl-solo-lector" htmlFor="cl-otro-monto">
           Otro monto en pesos
         </label>
         <input
@@ -82,10 +62,7 @@ function RegaloDinero({ evento }) {
           value={otro}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'cl-monto-error' : undefined}
-          onChange={(e) => {
-            setOtro(e.target.value.replace(/[^\d.]/g, ''))
-            setError('')
-          }}
+          onChange={(e) => escribirOtro(e.target.value)}
         />
         {error && (
           <p id="cl-monto-error" className="cl-error" role="alert">
@@ -94,7 +71,7 @@ function RegaloDinero({ evento }) {
         )}
       </div>
       <div className="cl-campo">
-        <label className="cl-socl-lector" htmlFor="cl-mensaje-regalo">
+        <label className="cl-solo-lector" htmlFor="cl-mensaje-regalo">
           Un mensaje para los novios
         </label>
         <input
@@ -155,18 +132,7 @@ export default function Regalos({ evento, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
   const dinero = Boolean(funciones?.regaloDinero)
-  // null | { nombre, ok }
-  const [aviso, setAviso] = useState(null)
-  const timer = useRef(null)
-
-  useEffect(() => () => clearTimeout(timer.current), [])
-
-  const copiar = async (nombre, valor) => {
-    const ok = await copiarTexto(valor)
-    setAviso({ nombre, ok })
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setAviso(null), MS_AVISO)
-  }
+  const { aviso, copiar } = useCopiar()
   const datos = [
     ['Alias', evento.alias],
     ['CBU', evento.cbu],
@@ -177,7 +143,9 @@ export default function Regalos({ evento, funciones }) {
       <div data-aparece>
         <Titulo>Regalos</Titulo>
         {dinero ? (
-          <RegaloDinero evento={evento} />
+          <div className="cl-regalos__tarjeta cl-regalos__tarjeta--dinero">
+            <RegaloDinero evento={evento} />
+          </div>
         ) : (
           <>
             <p className="cl-p">{evento.fraseRegalos}</p>
@@ -187,14 +155,14 @@ export default function Regalos({ evento, funciones }) {
                   <p className="cl-eb">{nombre}</p>
                   <p>{valor}</p>
                   <button type="button" className="cl-btn" onClick={() => copiar(nombre, valor)} aria-label={`Copiar ${nombre}`}>
-                    {aviso?.nombre === nombre && aviso.ok ? '¡Copiado!' : 'Copiar'}
+                    {aviso?.clave === nombre && aviso.ok ? '¡Copiado!' : 'Copiar'}
                   </button>
                 </div>
               ))}
             </div>
             <p className="cl-regalos__titular">Titular: {evento.titularAlias}</p>
             <span className="cl-solo-lector" role="status">
-              {aviso && (aviso.ok ? `${aviso.nombre} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
+              {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
             </span>
             {aviso && !aviso.ok && <p className="cl-regalos__error">No se pudo copiar: copialo a mano.</p>}
           </>

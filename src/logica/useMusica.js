@@ -4,25 +4,42 @@ const VOLUMEN = 0.6
 const FADE_MS = 2000
 const PASO_MS = 50
 
-// Controla un <audio> (ref): reproducir con fade-in, pausar y alternar. El primer play() debe
-// venir de un gesto del usuario (en la demo, levantar el velo de la portada).
+// Controla un <audio> (ref) en dos pasos, porque Safari (iPhone) solo deja sonar lo que arranca
+// dentro del gesto del usuario:
+//   preparar(): llamarlo en el mismo handler del toque. Hace play() en silencio.
+//   aparecer(): cuando termina la apertura. Sube el volumen de a poco.
+// En iOS audio.volume es de solo lectura: por eso el silencio usa además muted (allá no hay fade).
+// Si el play() falla, queda el botón de música para activarla a mano.
 export function useMusica(audioRef) {
   const [sonando, setSonando] = useState(false)
   const fade = useRef(0)
+  const arranque = useRef(null) // promesa: true si el play() salió bien
 
   const cortarFade = () => clearInterval(fade.current)
 
-  const reproducir = useCallback(async () => {
+  const preparar = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
     cortarFade()
     audio.volume = 0
-    try {
-      await audio.play()
-    } catch {
-      setSonando(false) // el navegador lo bloqueó: queda el botón para tocarlo a mano
+    audio.muted = true
+    // play() se llama sincrónicamente, sin ningún await antes
+    arranque.current = audio.play().then(
+      () => true,
+      () => false,
+    )
+  }, [audioRef])
+
+  const aparecer = useCallback(async () => {
+    const audio = audioRef.current
+    if (!audio || !arranque.current) return
+    const ok = await arranque.current
+    if (!ok) {
+      setSonando(false)
       return
     }
+    cortarFade()
+    audio.muted = false
     setSonando(true)
     const pasos = FADE_MS / PASO_MS
     let n = 0
@@ -39,7 +56,15 @@ export function useMusica(audioRef) {
     setSonando(false)
   }, [audioRef])
 
-  const alternar = useCallback(() => (sonando ? pausar() : reproducir()), [sonando, pausar, reproducir])
+  // el botón es un gesto en sí mismo: los dos pasos seguidos
+  const alternar = useCallback(() => {
+    if (sonando) {
+      pausar()
+      return
+    }
+    preparar()
+    aparecer()
+  }, [sonando, pausar, preparar, aparecer])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -49,5 +74,5 @@ export function useMusica(audioRef) {
     }
   }, [audioRef])
 
-  return { sonando, reproducir, pausar, alternar }
+  return { sonando, preparar, aparecer, pausar, alternar }
 }

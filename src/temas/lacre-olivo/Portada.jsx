@@ -46,7 +46,7 @@ export default function Portada(props) {
   return <Portada3DInteractiva {...props} />
 }
 
-function Portada3DInteractiva({ evento, tema, onAbierta }) {
+function Portada3DInteractiva({ evento, tema, onAbierta, onGesto }) {
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
   // 3D directo en equipos capaces. La 2D queda de respaldo: gama baja, sin WebGL, error,
@@ -102,6 +102,7 @@ function Portada3DInteractiva({ evento, tema, onAbierta }) {
   const alTocar = () => {
     if (fase !== 'cerrada' || toquePendiente.current) return
     toquePendiente.current = true
+    onGesto?.() // dentro del gesto: acá arranca la música
     if (sin3d) abrir2d()
     else if (listo3d) abrir3d()
   }

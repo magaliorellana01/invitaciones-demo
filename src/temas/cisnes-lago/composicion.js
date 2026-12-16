@@ -31,7 +31,7 @@ export const APERTURA = {
   sello: 300, // el sello se levanta y se desvanece
   solapa: 700, // la solapa gira hacia arriba (a la mitad pasa detrás de la tarjeta)
   tarjeta: 800, // la tarjeta sube y sale del bolsillo
-  fundido: 600, // fundido de la portada
+  fundido: 600, lectura: 900, // fundido de la portada
 }
 
 // La tarjeta que sale del sobre, en % del alto del sobre (negativo = por encima de su borde)

@@ -2,8 +2,22 @@
   display: block;
   width: 180px;
   height: 180px;
-  margin: 0 auto 16px;
-  border: 1px solid var(--t-linea);
+}
+.cl-album__marco {
+  width: fit-content;
+  margin: 4px auto 20px;
+  padding: 10px;
+  border: 1px solid var(--t-beige);
+  outline: 1px solid var(--t-linea);
+  outline-offset: 5px;
+  background: var(--t-campo);
+}
+.cl-album__botones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 220px;
+  margin: 0 auto;
 }
 .cl-album__fotos {
   display: grid;

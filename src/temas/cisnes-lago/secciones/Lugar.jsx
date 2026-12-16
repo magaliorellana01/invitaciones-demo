@@ -24,12 +24,18 @@ export default function Lugar({ evento, tema, funciones }) {
     : null
 
   return (
-    <section className="cl-s cl-lugar" ref={raiz}>
+    <section className={`cl-s cl-lugar${funciones?.iconosAnimados ? ' cl-iconos-vivos' : ''}`} ref={raiz}>
       {tema.assets.paisaje && <img className="cl-lugar__paisaje" src={tema.assets.paisaje} alt="Villa a orillas del lago" loading="lazy" decoding="async" />}
       <span className="cl-lugar__velo" />
       <div className="cl-lugar__encima" data-aparece>
         <h2 className="cl-titulo">Lugar de la celebración</h2>
         <Ramita />
+        {funciones?.iconosAnimados && (
+          <svg className="cl-lugar__pin" width="30" height="38" viewBox="0 0 24 30" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true" focusable="false">
+            <path d="M12 29C5.500 21 2 16 2 11a10 10 0 0 1 20 0c0 5-3.500 10-10 18z" />
+            <circle cx="12" cy="11" r="3.500" />
+          </svg>
+        )}
         <p className="cl-lugar__nombre">{recepcion.lugar}</p>
         <p>
           {recepcion.direccion}, {recepcion.localidad}

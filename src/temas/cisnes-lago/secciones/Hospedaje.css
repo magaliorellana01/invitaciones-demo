@@ -1,20 +1,35 @@
 .cl-hospedaje__lista {
-  margin: 0;
+  max-width: 300px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 .cl-hospedaje__lista li {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--t-linea);
+  padding: 20px 18px;
+  border: 1px solid var(--t-beige);
+  border-radius: 2px;
+  background: var(--t-campo);
 }
-.cl-hospedaje__lista b,
-.cl-hospedaje__lista small {
-  display: block;
+.cl-hospedaje__lista li + li {
+  margin-top: 14px;
 }
-.cl-hospedaje__lista b {
+.cl-hospedaje__lista h3 {
+  margin: 0;
+  color: var(--t-oliva-oscuro);
+  font-size: 19px;
   font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-.cl-hospedaje__lista small {
-  font-size: 15px;
+.cl-hospedaje__lista p {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+.cl-hospedaje__lista .cl-hospedaje__distancia {
   color: var(--t-texto-suave);
+  font-style: italic;
+}
+.cl-hospedaje__lista .cl-btn {
+  min-width: 160px;
+  margin-top: 14px;
 }

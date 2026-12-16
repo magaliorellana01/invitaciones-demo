@@ -56,9 +56,9 @@ const demoBoda = {
   // ---- Plan Pro (demo) ----
   fraseBienvenidaGrupal: 'Con muchísima alegría queremos compartir con ustedes el día de nuestra boda.',
   hospedaje: [
-    { nombre: 'Hotel Los Aromos', detalle: 'A 5 minutos de la quinta · código CAMIJOACO' },
-    { nombre: 'Posada del Carmen', detalle: 'A 10 minutos · desayuno incluido' },
-    { nombre: 'Traslado', detalle: 'Combi desde la parroquia 19:15 · regreso 04:15' },
+    { nombre: 'Hotel Los Aromos', detalle: 'A 5 minutos de la quinta · código CAMIJOACO', distancia: 'A 5 minutos', texto: 'Descuento para invitados con el código CAMIJOACO.', mapsUrl: 'https://maps.google.com/?q=Hotel+Los+Aromos+Ituzaing%C3%B3' },
+    { nombre: 'Posada del Carmen', detalle: 'A 10 minutos · desayuno incluido', distancia: 'A 10 minutos', texto: 'Habitaciones con desayuno incluido.', mapsUrl: 'https://maps.google.com/?q=Posada+del+Carmen+Ituzaing%C3%B3' },
+    { nombre: 'Traslado', detalle: 'Combi desde la parroquia 19:15 · regreso 04:15', distancia: 'Sale de la parroquia', texto: 'Combi a la quinta 19:15, regreso 04:15.', mapsUrl: 'https://maps.google.com/?q=Parroquia+Nuestra+Se%C3%B1ora+del+Carmen+Ituzaing%C3%B3' },
   ],
   // Ubicación de cada mesa (la que se muestra en "Buscá tu mesa")
   mesas: [

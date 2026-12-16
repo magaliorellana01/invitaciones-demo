@@ -1,36 +1,26 @@
-import { useRef, useState } from 'react'
-import { useAlmacenDemo } from '../../../logica/almacenDemo.js'
-import { buscarMesa, listaInvitados } from '../../../logica/invitados.js'
+import { useRef } from 'react'
+import { useMesa } from '../../../comun/useMesa.js'
 import { useAparecer } from '../../../logica/useAparecer.js'
-import { useInvitado } from '../../../logica/useInvitado.js'
 import './base.css'
 import './Mesa.css'
 
 export default function Mesa({ evento, funciones }) {
   const raiz = useRef(null)
   useAparecer(raiz, funciones?.animaciones)
-  const invitado = useInvitado(evento)
-  const datos = useAlmacenDemo(evento)
-  // Con código, el campo viene completo; el invitado puede seguir editándolo
-  const [texto, setTexto] = useState(null)
-  const nombre = texto ?? invitado?.nombre ?? ''
-
-  const encontrado = buscarMesa(listaInvitados(evento, datos), nombre)
-  const ubicacion = encontrado?.mesa ? evento.mesas.find((m) => m.nombre === encontrado.mesa)?.ubicacion : null
-  const escribio = nombre.trim().length > 0
+  const { nombre, setNombre, estado, mesa, ubicacion } = useMesa(evento)
 
   let resultado = null
-  if (escribio && encontrado?.mesa) {
+  if (estado === 'mesa') {
     resultado = (
       <div className="lo-mesa__tarjeta">
         <p className="lo-eb">Tu lugar</p>
-        <p className="lo-mesa__mesa">{encontrado.mesa}</p>
+        <p className="lo-mesa__mesa">{mesa}</p>
         {ubicacion && <p className="lo-mesa__ubicacion">{ubicacion}</p>}
       </div>
     )
-  } else if (escribio && encontrado) {
+  } else if (estado === 'sin-asignar') {
     resultado = <p className="lo-mesa__aviso">Todavía no te asignamos mesa. ¡Pronto te avisamos!</p>
-  } else if (nombre.trim().length >= 3) {
+  } else if (estado === 'no-encontrado') {
     resultado = <p className="lo-mesa__aviso">No te encontramos, revisá cómo lo escribiste.</p>
   }
 
@@ -50,7 +40,7 @@ export default function Mesa({ evento, funciones }) {
             autoComplete="off"
             placeholder="Tu nombre"
             value={nombre}
-            onChange={(e) => setTexto(e.target.value)}
+            onChange={(e) => setNombre(e.target.value)}
             aria-describedby="lo-mesa-resultado"
           />
         </form>

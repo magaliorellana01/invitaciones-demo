@@ -1,18 +1,36 @@
-.cl-mesa__tarjeta {
-  max-width: 280px;
-  margin: 12px auto 0;
-  padding: 16px;
-  border: 1px solid var(--t-linea);
-  border-radius: 12px;
-  background: var(--t-superficie);
-}
-.cl-mesa__tarjeta p {
-  margin: 0;
-}
-.cl-mesa__mesa {
-  font-size: 30px;
-  font-weight: 600;
+.cl-mesa__circulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 18px auto 10px;
+  padding: 12px;
+  border: 1px solid var(--t-oliva);
+  border-radius: 50%;
   color: var(--t-oliva-oscuro);
+}
+.cl-mesa__circulo .cl-eb {
+  margin: 0;
+  /* compensa el espaciado de la última letra para que quede centrada */
+  text-indent: 0.24em;
+}
+.cl-mesa__numero {
+  font-size: 66px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+.cl-mesa__nombre {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.cl-mesa__ubicacion {
+  margin: 0;
+  font-style: italic;
 }
 .cl-mesa__aviso {
   font-weight: 600;
