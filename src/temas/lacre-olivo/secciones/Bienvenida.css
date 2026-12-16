@@ -18,19 +18,7 @@
   isolation: isolate;
   container-type: inline-size;
   padding: 2.5rem 24px 2rem;
-  background: var(--t-fondo);
   text-align: center;
-}
-
-/* Textura de papel muy sutil */
-.lo-bienvenida::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url("../assets/papel.webp") center / cover;
-  opacity: 0.3;
-  mix-blend-mode: multiply;
 }
 
 /* ---- Panel en forma de arco con dos filetes interiores ---- */

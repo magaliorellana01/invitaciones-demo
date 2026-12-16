@@ -16,3 +16,20 @@
   font-family: var(--t-fuente-texto);
   color: var(--t-texto);
 }
+
+/* Textura de papel compartida por todas las secciones (queda detrás del contenido; las
+   secciones con fondo propio, como Lugar, la tapan) */
+[data-tema="lacre-olivo"] .invitacion {
+  position: relative;
+  isolation: isolate;
+}
+[data-tema="lacre-olivo"] .invitacion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/papel.webp") top center / 100% auto repeat-y;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
