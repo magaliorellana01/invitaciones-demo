@@ -1,36 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { fechaCorta } from '../../logica/fechas.js'
-import { ARCO, ASPECTO_TARJETA, CINTA, CINTA_Y, FLORES, PERLAS, T_ABIERTA, T_CIERRE, TEXTOS, TUL } from './composicion.js'
+import { APERTURA_VELO, ASPECTO_TARJETA, FECHA, FLORES, MONOGRAMA, NOMBRES, PARED, PERLAS, VELO } from './composicion.js'
 import './Portada.css'
 import './PortadaCSS.css'
 
-// Portada por defecto, hecha con capas HTML/CSS e imágenes (sin Three.js).
-// Todas las piezas se posicionan en porcentajes de la tarjeta (ver composicion.js).
+// Portada por defecto: pared, monograma dorado, flores y un velo de tul que se levanta al tocar.
+// Replica docs/referencia/portada-referencia.html; las medidas están en composicion.js.
 
 const prefiereReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const SALTO_DESLIZAR = 40 // px hacia arriba para contar como deslizamiento
 
-const estilo = (p, extra = {}) => ({
-  '--x': p.x,
-  '--y': p.y,
-  '--ancho': p.ancho,
-  '--rot': p.rotacion ?? 0,
-  '--op': p.opacidad ?? 1,
-  '--z': p.z ?? 0,
-  ...extra,
+const posicion = (p) => ({
+  left: p.izq != null ? `${p.izq}%` : undefined,
+  right: p.der != null ? `${p.der}%` : undefined,
+  top: p.arriba != null ? `${p.arriba}%` : undefined,
+  bottom: p.abajo != null ? `${p.abajo}%` : undefined,
 })
 
 export default function PortadaCSS({ evento, tema, onAbierta }) {
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
   const timers = useRef([])
+  const inicioToque = useRef(null)
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const nombres = evento.nombres.join(` ${tema.textos.conector} `)
-  const etiqueta = tema.textos.abrirEtiqueta.replace('{nombres}', nombres)
+  const etiqueta = tema.textos.veloEtiqueta.replace('{nombres}', nombres)
   const [a, b] = evento.nombres.map((n) => n.toLocaleUpperCase('es-AR'))
-  const { papel, sello, cinta, tul } = tema.assets
-  const { monograma, nombres: tn, filete, fecha } = TEXTOS
+  const { pared, tul } = tema.assets
 
   const abrir = () => {
     if (fase !== 'cerrada') return
@@ -39,9 +37,19 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
       timers.current.push(setTimeout(() => setFase('cerrando'), 0))
       timers.current.push(setTimeout(onAbierta, 300))
     } else {
-      timers.current.push(setTimeout(() => setFase('cerrando'), T_CIERRE * 1000))
-      timers.current.push(setTimeout(onAbierta, T_ABIERTA * 1000))
+      timers.current.push(setTimeout(() => setFase('cerrando'), APERTURA_VELO.cierre * 1000))
+      timers.current.push(setTimeout(onAbierta, APERTURA_VELO.fin * 1000))
     }
+  }
+
+  // Deslizar hacia arriba abre igual que un toque (un toque sin movimiento lo resuelve el click)
+  const alEmpezarToque = (e) => {
+    inicioToque.current = e.touches[0].clientY
+  }
+  const alTerminarToque = (e) => {
+    const inicio = inicioToque.current
+    inicioToque.current = null
+    if (inicio != null && inicio - e.changedTouches[0].clientY > SALTO_DESLIZAR) abrir()
   }
 
   const clases = ['lo-portada', 'lc-portada']
@@ -49,116 +57,125 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   if (fase === 'cerrando') clases.push('lo-portada--cierre')
   if (reducido) clases.push('lo-portada--rapido')
 
-  const arco = (r, clase) => {
-    const radio = (r.der - r.izq) / 2
-    return (
-      <path
-        className={clase}
-        d={`M${r.izq} ${r.abajo} V${r.arriba + radio} A${radio} ${radio} 0 0 1 ${r.der} ${r.arriba + radio} V${r.abajo}`}
-      />
-    )
+  const vars = {
+    '--A': ASPECTO_TARJETA,
+    '--mono-top': MONOGRAMA.arriba,
+    '--mono-tam': MONOGRAMA.tamano,
+    '--mono-montaje': MONOGRAMA.montaje,
+    '--mono-baja': MONOGRAMA.bajada,
+    '--nom-top': NOMBRES.arriba,
+    '--nom-tam': NOMBRES.tamano,
+    '--nom-conector': NOMBRES.conector,
+    '--fecha-top': FECHA.arriba,
+    '--fecha-tam': FECHA.tamano,
+    '--fecha-filete': FECHA.filete,
+    '--velo-izq': `${VELO.izq}%`,
+    '--velo-der': `${VELO.der}%`,
+    '--velo-abajo': `${VELO.abajo}%`,
+    '--velo-alto': `${VELO.alto}%`,
+    '--velo-capa': `${VELO.capaAncho}%`,
+    '--velo-texto-top': `${VELO.textoArriba}%`,
+    '--velo-texto-tam': VELO.textoTamano,
+    '--velo-dur': `${APERTURA_VELO.duracion}s`,
+    '--velo-op-ret': `${APERTURA_VELO.opacidadRetraso}s`,
+    '--velo-op-dur': `${APERTURA_VELO.opacidadDuracion}s`,
+    '--velo-sube': `${APERTURA_VELO.subida}%`,
+    '--velo-escala': APERTURA_VELO.escalaY,
+    '--velo-skew': `${APERTURA_VELO.inclinacion}deg`,
   }
 
   return (
-    <button type="button" className={clases.join(' ')} aria-label={etiqueta} onClick={abrir}>
-      <div
-        className="lc-escena"
-        aria-hidden="true"
-        style={{ '--A': ASPECTO_TARJETA, '--cinta-y': CINTA_Y, '--cinta-ancho': CINTA.ancho, '--cinta-alto': CINTA.alto, '--cinta-rot': `${CINTA.rotacion}deg` }}
-      >
-        <div className="lc-par">
-          <div className="lc-tarjeta">
-            <div className="lc-tapa">
-              <div className="lc-cara lc-frente">
-                {papel && <img className="lc-papel" src={papel} alt="" decoding="async" />}
+    <button
+      type="button"
+      className={clases.join(' ')}
+      aria-label={etiqueta}
+      onClick={abrir}
+      onTouchStart={alEmpezarToque}
+      onTouchEnd={alTerminarToque}
+    >
+      <div className="lc-escena" aria-hidden="true" style={vars}>
+        <div className="lc-tarjeta" style={{ '--pared-y': `${PARED.posicionY}%` }}>
+          {pared && <img className="lc-pared" src={pared} alt="" decoding="async" />}
 
-                <svg className="lc-arco" viewBox="0 0 390 844" aria-hidden="true" focusable="false">
-                  <g className="lc-arco__sombra" transform="translate(1.4 1.4)">
-                    {arco(ARCO.exterior)}
-                    {arco(ARCO.interior)}
-                  </g>
-                  <g className="lc-arco__luz">
-                    {arco(ARCO.exterior)}
-                    {arco(ARCO.interior)}
-                  </g>
-                </svg>
+          {FLORES.map((f) => {
+            const src = tema.assets[f.imagen]
+            return (
+              src && (
+                <img
+                  key={f.nombre}
+                  className={`lc-flor lc-flor--${f.nombre}`}
+                  src={src}
+                  alt=""
+                  decoding="async"
+                  style={{
+                    ...posicion(f),
+                    width: f.ancho != null ? `${f.ancho}%` : undefined,
+                    height: f.alto != null ? `${f.alto}%` : undefined,
+                    zIndex: f.z,
+                    '--rot': `${f.rotacion}deg`,
+                    '--sx': f.salida[0],
+                    '--sy': f.salida[1],
+                  }}
+                />
+              )
+            )
+          })}
 
-                <p className="lc-monograma lc-monograma--c" style={{ '--x': monograma.c.x, '--y': monograma.c.y }}>
-                  {evento.iniciales[0]}
-                </p>
-                <p className="lc-monograma lc-monograma--j" style={{ '--x': monograma.j.x, '--y': monograma.j.y }}>
-                  {evento.iniciales[1]}
-                </p>
-
-                <p className="lc-nombre" style={{ '--y': tn.linea1 }}>
-                  {a} <span className="lc-conector">{tema.textos.conector}</span>
-                </p>
-                <p className="lc-nombre" style={{ '--y': tn.linea2 }}>
-                  {b}
-                </p>
-
-                <div className="lc-filete" style={{ '--y': filete.y }}>
-                  <i />
-                  <b />
-                  <i />
-                </div>
-                <p className="lc-fecha" style={{ '--y': fecha.y }}>
-                  {fechaCorta(evento.fecha)}
-                </p>
-              </div>
-              <div className="lc-cara lc-dorso">{papel && <img className="lc-papel" src={papel} alt="" decoding="async" />}</div>
+          <p className="lc-mono">
+            <span className="lc-dor">{evento.iniciales[0]}</span>
+            <span className="lc-dor lc-mono__j">{evento.iniciales[1]}</span>
+          </p>
+          <p className="lc-nom">
+            {a} <i>{tema.textos.conector}</i>
+            <br />
+            {b}
+          </p>
+          <div className="lc-fecha">
+            <div className="lc-fecha__filete">
+              <i />
+              <b />
+              <i />
             </div>
+            {fechaCorta(evento.fecha)}
+          </div>
 
-            {tul && (
-              <div className="lc-pieza lc-tul" style={estilo(TUL)}>
-                <img src={tul} alt="" decoding="async" />
-              </div>
-            )}
-
-            {cinta && (
-              <div className="lc-cinta">
-                <img className="lc-cinta__mitad lc-cinta__mitad--i" src={cinta} alt="" decoding="async" />
-                <img className="lc-cinta__mitad lc-cinta__mitad--d" src={cinta} alt="" decoding="async" />
-              </div>
-            )}
-
-            {PERLAS.map((p, i) => {
-              const src = tema.assets[p.imagen]
-              return (
-                src && (
-                  <div key={i} className="lc-pieza lc-perla" style={estilo(p)}>
-                    <img src={src} alt="" decoding="async" />
-                  </div>
-                )
+          {PERLAS.map((p, i) => {
+            const src = tema.assets[p.imagen]
+            return (
+              src && (
+                <img
+                  key={i}
+                  className="lc-perla"
+                  src={src}
+                  alt=""
+                  decoding="async"
+                  style={{ ...posicion(p), width: `${p.ancho}%` }}
+                />
               )
-            })}
+            )
+          })}
 
-            <div className="lc-sello-sombra" />
-            {sello ? (
-              <img className="lc-sello" src={sello} alt="" decoding="async" />
-            ) : (
-              <div className="lc-sello lc-sello--css">
-                <span>
-                  {evento.iniciales[0]}
-                  {evento.iniciales[1]}
-                </span>
-              </div>
-            )}
-
-            {FLORES.map((f) => {
-              const src = tema.assets[f.imagen]
-              return (
-                src && (
-                  <div key={f.nombre} className="lc-pieza lc-flor" style={estilo(f, { '--sx': f.salida[0], '--sy': f.salida[1] })}>
-                    <img src={src} alt="" decoding="async" />
-                  </div>
-                )
-              )
-            })}
+          <div className="lc-velo">
+            <div className="lc-velo__bruma" />
+            {tul &&
+              VELO.capas.map((c, i) => (
+                <img
+                  key={i}
+                  className="lc-velo__capa"
+                  src={tul}
+                  alt=""
+                  decoding="async"
+                  style={{
+                    left: `${c.izq}%`,
+                    top: `${c.arriba}%`,
+                    transform: `rotate(${c.rotacion}deg)${c.espejada ? ' scaleX(-1)' : ''}`,
+                  }}
+                />
+              ))}
+            <p className="lc-velo__texto">{tema.textos.velo}</p>
           </div>
         </div>
       </div>
-      <span className="lo-portada__ayuda">{tema.textos.abrirAyuda}</span>
     </button>
   )
 }

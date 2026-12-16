@@ -32,54 +32,72 @@ export const RAMAS = [
 ]
 
 // =====================================================================================
-// PORTADA CSS (la de por defecto). Todo en porcentajes de la tarjeta; la tarjeta mide
-// 390×844 (ASPECTO_TARJETA) y escala con la pantalla. Se ajusta a mano acá.
-//   x, y      centro de la pieza: 0 = borde izquierdo/superior, 100 = derecho/inferior
-//             (puede ser menor que 0 o mayor que 100: la pieza sale por fuera de la tarjeta)
-//   ancho     ancho de la pieza, en % del ancho de la tarjeta (el alto sale de la proporción de la imagen)
-//   rotacion  grados, sentido horario (negativo = antihorario)
-//   opacidad  0 a 1
-//   z         separación del papel, en % del alto (más alto = más cerca de quien mira)
-//   salida    [dx, dy] hacia dónde se aleja al abrir, en % del ancho / alto de la tarjeta
+// PORTADA CSS (la de por defecto): pared, monograma dorado, flores, perlas y velo de tul.
+// Replica docs/referencia/portada-referencia.html (tarjeta de 390×844, que escala con la pantalla).
+// Todo en porcentajes de la tarjeta (los px de la referencia están convertidos: 1 px = 0,256 % del ancho).
+//   izq / der / arriba / abajo   distancia al borde de la tarjeta (negativo = sale por fuera)
+//   ancho / alto                 tamaño en % del ancho / del alto de la tarjeta
+//   rotacion                     grados, sentido horario (negativo = antihorario)
+//   z                            orden de apilado (mayor = más arriba)
+//   salida                       [dx, dy] hacia dónde se aleja al abrir, en % del ancho / alto
 // =====================================================================================
 export const ASPECTO_TARJETA = 390 / 844
 
-// Arco con doble filete (línea clara + línea sombra). Unidades del SVG de 390×844.
-export const ARCO = {
-  exterior: { izq: 45, der: 346, arriba: 66, abajo: 612 },
-  interior: { izq: 57.5, der: 332.5, arriba: 82.5, abajo: 612 },
+// Imagen de fondo: cubre la tarjeta; posicion = desplazamiento vertical
+export const PARED = { posicionY: 42 }
+
+// Monograma dorado (tamaños de letra en % del ancho de la tarjeta; 28,72 % = 112 px en 390)
+export const MONOGRAMA = {
+  arriba: 19, // % del alto
+  tamano: 28.72,
+  montaje: -15.9, // la J se corre a la izquierda para montarse sobre la C (% del ancho)
+  bajada: 6.15, // y baja un poco (% del ancho)
 }
 
-// Textos (tamaños en % del ancho de la tarjeta; 1 = 3,9 px en una tarjeta de 390 px)
-export const TEXTOS = {
-  // Monograma: tamaño de letra ~118 px en 390; x, y = centro de cada letra (J más abajo y montada sobre la C)
-  monograma: { tamano: 30.26, c: { x: 39, y: 25.4 }, j: { x: 59, y: 29 } },
-  // Nombres: y = altura del centro de cada línea. "y" (conector) en script al final de la primera línea
-  nombres: { tamano: 5.9, espaciado: 0.14, linea1: 46.5, linea2: 50.5, conector: 8.6 },
-  // Filete dorado con perlita al centro
-  filete: { y: 56.9, largo: 15.8, separacion: 7.1, perla: 1.6 },
-  fecha: { tamano: 4.8, espaciado: 0.22, y: 60.3 },
-}
+// Nombres y fecha (arriba en % del alto; tamaños en % del ancho)
+export const NOMBRES = { arriba: 44, tamano: 6.154, conector: 7.18 }
+export const FECHA = { arriba: 55, tamano: 5.128, filete: 38.46 } // filete = ancho del filete con perlita
 
-// Flores (flores-esquina arriba a la izquierda, flores-vertical en el costado derecho del arco,
-// flores-abajo abajo a la derecha). Se alejan hacia "salida" al abrir.
+// Flores: esquina (arriba izquierda), vertical (costado derecho) y abajo (abajo a la derecha)
 export const FLORES = [
-  { nombre: 'esquina', imagen: 'flores-esquina', x: 24, y: 8.4, ancho: 54, rotacion: 0, opacidad: 1, z: 3, salida: [-30, -12] },
-  { nombre: 'vertical', imagen: 'flores-vertical', x: 89.9, y: 43.4, ancho: 26, rotacion: 4, opacidad: 1, z: 3, salida: [25, 0] },
-  { nombre: 'abajo', imagen: 'flores-abajo', x: 87.2, y: 95.3, ancho: 51, rotacion: 0, opacidad: 1, z: 3, salida: [20, 12] },
+  { nombre: 'esquina', imagen: 'flores-esquina', izq: -10, arriba: -4, ancho: 56, rotacion: 0, z: 6, salida: [-28, -10] },
+  { nombre: 'vertical', imagen: 'flores-vertical', der: -5, arriba: 17, alto: 27, rotacion: 8, z: 5, salida: [25, 0] },
+  { nombre: 'abajo', imagen: 'flores-abajo', der: -22, abajo: -3, ancho: 56, rotacion: -10, z: 7, salida: [20, 14] },
 ]
 
-// Cinta en diagonal: pasa por el centro del sello (x 50 %, y = CINTA_Y). Si cambiás la posición
-// del sello, la cinta la sigue sola; acá se ajusta el ángulo y el largo.
-export const CINTA = { ancho: 118, alto: 9, rotacion: -21.7, opacidad: 1, z: 0.9 } // alto = grosor, en % del ancho de la tarjeta
-
-// Tul translúcido, en el mismo ángulo que la cinta, de la cinta hacia abajo
-export const TUL = { x: 46, y: 86, ancho: 140, rotacion: -21.7, opacidad: 0.9, z: 0.4 }
-
-// Perlas sueltas cerca del tul. imagen = perla-1 (grande), perla-2 (mediana) o perla-3 (chica)
+// Perlas sueltas (imagen: perla-1 grande, perla-2 mediana, perla-3 chica). izq/arriba = esquina de la perla
 export const PERLAS = [
-  { imagen: 'perla-1', x: 16.9, y: 78.8, ancho: 6.8, opacidad: 1, z: 1.4 },
-  { imagen: 'perla-2', x: 28.6, y: 85.3, ancho: 4.7, opacidad: 1, z: 1.4 },
-  { imagen: 'perla-3', x: 9.7, y: 87.7, ancho: 2.9, opacidad: 1, z: 1.4 },
-  { imagen: 'perla-3', x: 42.3, y: 92, ancho: 3.9, opacidad: 1, z: 1.4 },
+  { imagen: 'perla-1', izq: 10, arriba: 82, ancho: 5.64 },
+  { imagen: 'perla-2', izq: 24, arriba: 88, ancho: 4.1 },
+  { imagen: 'perla-3', izq: 6, arriba: 76, ancho: 2.82 },
+  { imagen: 'perla-3', izq: 33, arriba: 93, ancho: 3.08 },
+  { imagen: 'perla-2', izq: 80, arriba: 60, ancho: 3.33 },
 ]
+
+// Velo: bruma clara + tres capas de tul (ancho de cada capa en % del velo) + texto
+export const VELO = {
+  izq: -5,
+  der: -5,
+  abajo: -2,
+  alto: 52, // % del alto de la tarjeta
+  capaAncho: 150,
+  capas: [
+    { izq: -30, arriba: 2, rotacion: -8, espejada: false },
+    { izq: -20, arriba: 28, rotacion: 6, espejada: true },
+    { izq: -25, arriba: 52, rotacion: -4, espejada: false },
+  ],
+  textoArriba: 44, // % del alto del velo
+  textoTamano: 3.077,
+}
+
+// Al levantar el velo (segundos y movimiento final)
+export const APERTURA_VELO = {
+  duracion: 1.6, // sube y se comprime
+  opacidadRetraso: 0.2, // el desvanecimiento arranca un poco después...
+  opacidadDuracion: 1.4, // ...y dura esto
+  subida: -115, // translateY en % de su alto
+  escalaY: 0.6,
+  inclinacion: -6, // skewX en grados
+  cierre: 1.6, // desde el toque hasta que la portada empieza a desvanecerse
+  fin: 2.2, // desde el toque hasta que aparece la invitación
+}

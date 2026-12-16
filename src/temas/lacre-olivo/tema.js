@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import './tema.css'
 
-// Assets opcionales del tema (jpg, webp o png): papel, rama-1..3, sello, cinta, tul, lugar (foto de la recepción), flores-esquina/vertical/abajo, perla-1..3 y miniatura (la usa el catálogo).
+// Assets opcionales del tema (jpg, webp o png): papel, pared, rama-1..3, sello, cinta, tul, lugar (foto de la recepción), flores-esquina/vertical/abajo, perla-1..3 y miniatura (la usa el catálogo).
 // Si un archivo no existe queda en null: la portada genera el papel, la cinta y el sello, y omite ramas y tul.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', {
   eager: true,
@@ -39,7 +39,7 @@ const tema = {
   // Por defecto la de HTML/CSS; con ?portada=3d se usa la versión con Three.js.
   Portada: lazy(() => {
     if (new URLSearchParams(window.location.search).get('portada') === '3d') return import('./Portada.jsx')
-    precargarImagenes([tema.assets.sello, tema.assets['flores-esquina']])
+    precargarImagenes([tema.assets.pared, tema.assets.tul, tema.assets['flores-esquina']])
     return import('./PortadaCSS.jsx')
   }),
   // Una entrada por id de sección usado por cualquiera de los planes.
@@ -61,6 +61,7 @@ const tema = {
     tul: buscar('tul'),
     miniatura: buscar('miniatura'),
     lugar: buscar('lugar'), // foto de la recepción (opcional)
+    pared: buscar('pared'),
     'flores-esquina': buscar('flores-esquina'),
     'flores-vertical': buscar('flores-vertical'),
     'flores-abajo': buscar('flores-abajo'),
@@ -74,6 +75,9 @@ const tema = {
     conector: 'y',
     abrirAyuda: 'Tocá el sello para abrir',
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
+    // Portada con velo (la de por defecto)
+    velo: 'Tocá para levantar el velo',
+    veloEtiqueta: 'Levantar el velo y abrir la invitación de {nombres}',
   },
 }
 

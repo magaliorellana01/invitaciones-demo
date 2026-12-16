@@ -10,6 +10,14 @@
   --t-texto: #3a4130;
   --t-texto-claro: #f6f1e8;
 
+  /* Degradado dorado metálico del monograma de la portada */
+  --t-oro-1: #8a6a35;
+  --t-oro-2: #d9bd7c;
+  --t-oro-3: #f6e6b4;
+  --t-oro-4: #b38b46;
+  --t-oro-5: #e8cf8e;
+  --t-oro-6: #7d5f2e;
+
   --t-fuente-script: "Great Vibes", cursive;
   --t-fuente-texto: "Cormorant Garamond", Georgia, serif;
 
