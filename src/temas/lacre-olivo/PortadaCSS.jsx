@@ -4,10 +4,12 @@ import { APERTURA_VELO, ASPECTO_TARJETA, FECHA, FLORES, MONOGRAMA, NOMBRES, PARE
 import './Portada.css'
 import './PortadaCSS.css'
 
-// Portada por defecto: pared, monograma dorado, flores y un velo de tul que se levanta al tocar.
+// Portada por defecto: pared, monograma dorado, flores y perlas. Con funciones.portadaAnimada lleva
+// un velo de tul que se levanta al tocar; sin ella no hay velo y se abre con un fundido.
 // Replica docs/referencia/portada-referencia.html; las medidas están en composicion.js.
 
 const prefiereReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const FUNDIDO_SIMPLE_MS = 600
 const SALTO_DESLIZAR = 40 // px hacia arriba para contar como deslizamiento
 
 const posicion = (p) => ({
@@ -17,7 +19,8 @@ const posicion = (p) => ({
   bottom: p.abajo != null ? `${p.abajo}%` : undefined,
 })
 
-export default function PortadaCSS({ evento, tema, onAbierta }) {
+export default function PortadaCSS({ evento, tema, funciones, onAbierta }) {
+  const animada = Boolean(funciones?.portadaAnimada)
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
   const timers = useRef([])
@@ -26,7 +29,7 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const nombres = evento.nombres.join(` ${tema.textos.conector} `)
-  const etiqueta = tema.textos.veloEtiqueta.replace('{nombres}', nombres)
+  const etiqueta = (animada ? tema.textos.veloEtiqueta : tema.textos.abrirEtiqueta).replace('{nombres}', nombres)
   const [a, b] = evento.nombres.map((n) => n.toLocaleUpperCase('es-AR'))
   const { pared, tul } = tema.assets
 
@@ -36,6 +39,9 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
     if (reducido) {
       timers.current.push(setTimeout(() => setFase('cerrando'), 0))
       timers.current.push(setTimeout(onAbierta, 300))
+    } else if (!animada) {
+      timers.current.push(setTimeout(() => setFase('cerrando'), 0))
+      timers.current.push(setTimeout(onAbierta, FUNDIDO_SIMPLE_MS))
     } else {
       timers.current.push(setTimeout(() => setFase('cerrando'), APERTURA_VELO.cierre * 1000))
       timers.current.push(setTimeout(onAbierta, APERTURA_VELO.fin * 1000))
@@ -53,7 +59,9 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   }
 
   const clases = ['lo-portada', 'lc-portada']
-  if (fase !== 'cerrada') clases.push('lo-portada--abriendo')
+  if (!animada) clases.push('lc-portada--simple')
+  // --abriendo dispara las animaciones del velo, las flores y las perlas: solo en la animada
+  if (fase !== 'cerrada' && animada) clases.push('lo-portada--abriendo')
   if (fase === 'cerrando') clases.push('lo-portada--cierre')
   if (reducido) clases.push('lo-portada--rapido')
 
@@ -156,8 +164,9 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
           })}
 
           <div className="lc-velo">
-            <div className="lc-velo__bruma" />
-            {tul &&
+            {animada && <div className="lc-velo__bruma" />}
+            {animada &&
+              tul &&
               VELO.capas.map((c, i) => (
                 <img
                   key={i}
@@ -172,7 +181,7 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
                   }}
                 />
               ))}
-            <p className="lc-velo__texto">{tema.textos.velo}</p>
+            <p className="lc-velo__texto">{animada ? tema.textos.velo : tema.textos.tocar}</p>
           </div>
         </div>
       </div>

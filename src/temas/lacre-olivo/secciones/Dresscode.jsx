@@ -32,7 +32,7 @@ export default function Dresscode({ evento, tema, funciones }) {
   useAparecer(raiz, funciones?.animaciones)
 
   return (
-    <section className="lo-s lo-dresscode" ref={raiz}>
+    <section className={`lo-s lo-dresscode${funciones?.iconosAnimados ? ' lo-iconos-vivos' : ''}`} ref={raiz}>
       <Decoracion tipo="flor" src={tema.assets['flores-vertical']} d={DECORACIONES.dresscode.flores} />
 
       <h2 className="lo-titulo" data-aparece>Dress code</h2>

@@ -17,7 +17,7 @@ Rutas (el cliente llega con un plan ya elegido):
 - `/` redirige a `/estandar`.
 - `/:plan` (`estandar`, `premium`, `pro`): las 4 categorías (`casamiento`, `quince`, `infantil`, `cumpleanos`) con la cantidad de diseños.
 - `/:plan/:categoria`: grilla de diseños de la categoría, con selector de plan.
-- `/:plan/:categoria/:tema`: la demo (por ejemplo `/estandar/casamiento/lacre-olivo`), con barra "← Más diseños". `?portada=css` usa la portada HTML/CSS en lugar de la 3D.
+- `/:plan/:categoria/:tema`: la demo (por ejemplo `/estandar/casamiento/lacre-olivo`), con barra "← Más diseños". La portada es HTML/CSS; `?portada=3d` usa la de Three.js (solo en planes con portada animada).
 
 Un plan, categoría o tema inexistente (o un tema de otra categoría) va a la página "no encontrada". El catálogo usa estilos neutros en `src/styles/catalogo.css`; ningún tema los toca.
 
@@ -30,7 +30,7 @@ src/
   temas/<tema>/      diseño propio de cada tarjeta (nada se comparte entre temas)
     tema.js          id, nombre, categoria, fuentes, assets, Portada y mapa secciones
     tema.css         variables --t-* scopeadas a [data-tema="<tema>"] (únicos hex permitidos)
-    Portada.jsx/.css una portada por tema, igual en los 3 planes
+    Portada*.jsx/.css portada del tema: versión simple y versión animada (según el plan)
     secciones/       <Seccion>.jsx/.css, una por id de sección que use cualquier plan
     assets/
   logica/            lógica compartida sin estilos (whatsapp, fechas, useCuentaRegresiva)
@@ -41,15 +41,26 @@ src/
   paginas/           Demo, Categoria, NoEncontrado
 ```
 
-Los planes cambian el contenido de adentro (secciones/funciones), no la portada.
+Los planes comparten el diseño de cada tema; cambian la experiencia: secciones, funciones y la animación de la portada (`funciones.portadaAnimada`).
 
 ## Cómo agregar un tema nuevo
 
 1. Copiá `src/temas/lacre-olivo/` a `src/temas/<id-nuevo>/`.
 2. En `tema.css` cambiá el selector a `[data-tema="<id-nuevo>"]` y los valores de las variables `--t-*`.
 3. En `tema.js` ajustá `id`, `nombre`, `categoria`, `coloresMuestra` (variables CSS para la miniatura del catálogo; opcional `assets/miniatura.webp`), `fuentes`, `assets`, y que `Portada` y `secciones` apunten a los archivos del tema.
-4. Rediseñá `Portada.jsx` y cada `secciones/*.jsx` (y sus `.css`, con clases prefijadas y scopeadas al tema).
+4. Rediseñá la portada (ver el contrato más abajo) y cada `secciones/*.jsx` (y sus `.css`, con clases prefijadas y scopeadas al tema).
 5. Registralo en `src/temas/index.js`.
+
+### Contrato de la portada
+
+Toda portada recibe las props `evento`, `tema`, `funciones` y `onAbierta` (se llama cuando terminó de ocultarse) y **tiene que tener las dos versiones**, según `funciones.portadaAnimada`:
+
+| `portadaAnimada` | Planes | Comportamiento |
+|---|---|---|
+| `false` | Estándar | Versión simple: la misma composición, sin animación propia. Al tocar (o Enter/Espacio), fundido. |
+| `true` | Premium y Pro | Versión animada propia del tema (en Lacre y olivo, el velo que se levanta). |
+
+Además: con `prefers-reduced-motion` las dos hacen un fundido simple; la portada es un control accesible por teclado con `aria-label`; los textos salen de `tema.textos`. Las imágenes a precargar según el plan se piden en `tema.precargarPortada(funciones)` (la versión simple no debe cargar lo que solo usa la animada).
 
 Si un plan pide una sección que el tema no tiene, en desarrollo se ve el aviso "Sección <id> sin diseño en el tema <tema>"; en producción no se muestra nada.
 

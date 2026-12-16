@@ -22,7 +22,7 @@ const musica = Object.values(audios)[0] ?? null
 // Pide las imágenes más pesadas de la portada en paralelo con el JS de la portada
 const precargarImagenes = (urls) => {
   for (const href of urls) {
-    if (!href) continue
+    if (!href || document.head.querySelector(`link[rel="preload"][href="${href}"]`)) continue
     const link = document.createElement('link')
     link.rel = 'preload'
     link.as = 'image'
@@ -40,13 +40,17 @@ const tema = {
   fuentes: [
     'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap',
   ],
-  // Una portada por tema, igual en los 3 planes (props: evento, tema, onAbierta).
-  // Por defecto la de HTML/CSS; con ?portada=3d se usa la versión con Three.js.
+  // Una portada por tema (props: evento, tema, funciones, onAbierta). Con funciones.portadaAnimada
+  // se levanta el velo; sin ella, fundido simple. Por defecto HTML/CSS; ?portada=3d usa Three.js.
   Portada: lazy(() => {
     if (new URLSearchParams(window.location.search).get('portada') === '3d') return import('./Portada.jsx')
-    precargarImagenes([tema.assets.pared, tema.assets.tul, tema.assets['flores-esquina']])
     return import('./PortadaCSS.jsx')
   }),
+  // El tul solo se usa en la portada animada
+  precargarPortada: (funciones) => {
+    if (new URLSearchParams(window.location.search).get('portada') === '3d') return
+    precargarImagenes([tema.assets.pared, funciones?.portadaAnimada ? tema.assets.tul : null, tema.assets['flores-esquina']])
+  },
   // Una entrada por id de sección usado por cualquiera de los planes.
   // Componente fijo fuera de las secciones (botón de música). Props: evento, tema, funciones, abierta.
   Extras,
@@ -92,7 +96,9 @@ const tema = {
     conector: 'y',
     abrirAyuda: 'Tocá el sello para abrir',
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
-    // Portada con velo (la de por defecto)
+    // Portada simple (sin velo)
+    tocar: 'Tocá para abrir',
+    // Portada animada con velo
     velo: 'Tocá para levantar el velo',
     veloEtiqueta: 'Levantar el velo y abrir la invitación de {nombres}',
   },

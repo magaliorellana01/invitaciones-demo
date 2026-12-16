@@ -175,6 +175,13 @@
   font-weight: 500;
 }
 
+.cat__tema-plan {
+  margin-top: -0.45rem;
+  color: var(--c-texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
 .cat__boton {
   padding: 0.5rem;
   border-radius: 8px;

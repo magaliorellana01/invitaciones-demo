@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } f
 import Portada2D from './Portada2D.jsx'
 import { T_ABIERTA, T_CIERRE } from './composicion.js'
 import './Portada.css'
+import PortadaCSS from './PortadaCSS.jsx'
 
 // La escena 3D (three + R3F) va en su propio chunk y solo se pide si hace falta
 const Escena3D = lazy(() => import('./Portada3D.jsx'))
@@ -38,8 +39,14 @@ const esCelular = () => window.matchMedia('(pointer: coarse)').matches || window
 
 const ESPERA_MAX_3D = 4000 // si la 3D tarda más, se pasa directo a la 2D
 
-// Props: evento, tema, onAbierta (se llama cuando la portada terminó de ocultarse)
-export default function Portada({ evento, tema, onAbierta }) {
+// Props: evento, tema, funciones, onAbierta (se llama cuando la portada terminó de ocultarse)
+// La 3D es una experiencia animada: sin funciones.portadaAnimada se usa la portada simple.
+export default function Portada(props) {
+  if (!props.funciones?.portadaAnimada) return <PortadaCSS {...props} />
+  return <Portada3DInteractiva {...props} />
+}
+
+function Portada3DInteractiva({ evento, tema, onAbierta }) {
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
   // 3D directo en equipos capaces. La 2D queda de respaldo: gama baja, sin WebGL, error,

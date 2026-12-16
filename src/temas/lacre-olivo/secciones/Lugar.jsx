@@ -72,7 +72,7 @@ export default function Lugar({ evento, tema, funciones }) {
     : null
 
   return (
-    <section className="lo-s lo-lugar" ref={raiz}>
+    <section className={`lo-s lo-lugar${funciones?.iconosAnimados ? ' lo-iconos-vivos' : ''}`} ref={raiz}>
       <Decoracion tipo="tul" src={tema.assets.tul} d={d.tulArriba} />
 
       <svg className="lo-lugar__ola" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
