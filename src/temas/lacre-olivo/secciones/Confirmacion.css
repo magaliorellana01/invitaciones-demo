@@ -16,6 +16,8 @@
   margin-top: 12px;
 }
 .lo-confirmacion__pie {
+  position: relative;
+  z-index: 2; /* el tul de abajo va detrás del texto */
   padding: 30px 0 70px;
   font-size: 11px;
   letter-spacing: 0.25em;

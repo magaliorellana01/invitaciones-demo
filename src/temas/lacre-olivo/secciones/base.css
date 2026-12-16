@@ -166,6 +166,68 @@
   }
 }
 
+/* ---- Íconos con movimiento (plan Pro) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .lo-iconos-vivos .lo-dresscode__icono {
+    animation: lo-flotar 2.8s ease-in-out infinite;
+  }
+  .lo-iconos-vivos .lo-dresscode__icono svg {
+    transform-origin: 50% 0;
+    animation: lo-balanceo 2.8s ease-in-out infinite;
+  }
+  .lo-iconos-vivos li:nth-child(2) .lo-dresscode__icono,
+  .lo-iconos-vivos li:nth-child(2) .lo-dresscode__icono svg {
+    animation-delay: -1.4s;
+  }
+  .lo-iconos-vivos .lo-lugar__pin {
+    animation: lo-salto 1.8s ease-in-out infinite;
+  }
+  .lo-iconos-vivos .lo-programa__lista li::before {
+    animation: lo-latido 2.4s ease-in-out infinite;
+  }
+  .lo-iconos-vivos .lo-programa__lista li:nth-child(2)::before {
+    animation-delay: 0.3s;
+  }
+  .lo-iconos-vivos .lo-programa__lista li:nth-child(3)::before {
+    animation-delay: 0.6s;
+  }
+  .lo-iconos-vivos .lo-programa__lista li:nth-child(4)::before {
+    animation-delay: 0.9s;
+  }
+  .lo-iconos-vivos .lo-programa__lista li:nth-child(n + 5)::before {
+    animation-delay: 1.2s;
+  }
+}
+@keyframes lo-flotar {
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes lo-balanceo {
+  25% {
+    rotate: 5deg;
+  }
+  75% {
+    rotate: -5deg;
+  }
+}
+@keyframes lo-salto {
+  30% {
+    translate: 0 -4px;
+  }
+  60% {
+    translate: 0 0;
+  }
+}
+@keyframes lo-latido {
+  30% {
+    scale: 1.45;
+  }
+  60% {
+    scale: 1;
+  }
+}
+
 /* ---- Hover de los botones (solo donde hay puntero; el foco visible ya está definido arriba) ---- */
 .lo-btn,
 .lo-historia__flecha,

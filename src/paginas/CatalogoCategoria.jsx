@@ -51,6 +51,7 @@ export default function CatalogoCategoria() {
                   <Miniatura tema={t} />
                   <div className="cat__tema-pie">
                     <strong>{t.nombre}</strong>
+                    <span className="cat__tema-plan">{planes[idPlan].descripcion}</span>
                     <Link className="cat__boton" to={`/${idPlan}/${categoria}/${t.id}`}>
                       Ver demo
                     </Link>

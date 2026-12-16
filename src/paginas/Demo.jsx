@@ -52,6 +52,11 @@ export default function Demo() {
     return () => links.forEach((l) => l.remove())
   }, [tema])
 
+  // Pide las imágenes de la portada en paralelo con su código (cada tema decide cuáles según el plan)
+  useEffect(() => {
+    if (tema && plan) tema.precargarPortada?.(plan.funciones)
+  }, [tema, plan])
+
   if (!tema || !plan || tema.categoria !== categoria) return <NoEncontrado />
 
   const Portada = tema.Portada
@@ -68,7 +73,7 @@ export default function Demo() {
           !abierta && (
             <CapaPortada>
               <Suspense fallback={<Cargando />}>
-                <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />
+                <Portada evento={demoBoda} tema={tema} funciones={plan.funciones} onAbierta={() => setAbierta(true)} />
               </Suspense>
             </CapaPortada>
           )

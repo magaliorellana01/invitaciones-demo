@@ -205,6 +205,22 @@
   transition: translate var(--velo-dur) cubic-bezier(0.5, 0, 0.2, 1), opacity var(--velo-op-dur) ease var(--velo-op-ret);
 }
 
+/* ---- portada simple (sin velo): fundido de 600 ms con una leve escala; nada se mueve adentro ---- */
+.lc-portada--simple.lo-portada--cierre {
+  pointer-events: none;
+  transform: translateX(-50%) scale(1.03);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.lc-portada--simple.lo-portada--rapido.lo-portada--cierre {
+  transform: translateX(-50%);
+  transition-duration: 300ms;
+}
+/* la invitación se ve a través mientras la portada se desvanece */
+.capa-portada:has(.lc-portada--simple.lo-portada--cierre) {
+  background: transparent;
+  pointer-events: none;
+}
+
 /* movimiento reducido: sin desplazamientos, solo el fundido de la portada */
 @media (prefers-reduced-motion: reduce) {
   .lc-velo,
