@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { temas } from '../temas/index.js'
 import { planes } from '../planes/planes.js'
 import demoBoda from '../eventos/demo-boda.js'
+import ContenedorCelular from '../comun/ContenedorCelular.jsx'
+import CapaPortada from '../comun/CapaPortada.jsx'
+import SeccionFaltante from '../comun/SeccionFaltante.jsx'
+import Portada2D from '../comun/Portada2D.jsx'
+import Cargando from '../comun/Cargando.jsx'
 import NoEncontrado from './NoEncontrado.jsx'
 
-// Se completa a medida que se crean los componentes en src/secciones/
-const componentes = {}
-
 export default function Demo() {
-  const { tema: idTema, plan: idPlan } = useParams()
+  const { categoria, tema: idTema, plan: idPlan } = useParams()
   const tema = Object.hasOwn(temas, idTema) ? temas[idTema] : undefined
   const plan = Object.hasOwn(planes, idPlan) ? planes[idPlan] : undefined
+  const [abierta, setAbierta] = useState(false)
 
   const [abierta, setAbierta] = useState(() => !tema?.portada)
   const principal = useRef(null)
@@ -39,25 +42,34 @@ export default function Demo() {
     return () => links.forEach((l) => l.remove())
   }, [tema])
 
-  if (!tema || !plan) return <NoEncontrado />
+  if (!tema || !plan || tema.categoria !== categoria) return <NoEncontrado />
+
+  const Portada = tema.Portada ?? Portada2D
 
   const Portada = tema.portada
 
   return (
+    <ContenedorCelular tema={tema}>
+      {!abierta && (
+        <CapaPortada>
+          <Suspense fallback={<Cargando />}>
+            <Portada evento={demoBoda} onAbrir={() => setAbierta(true)} />
+          </Suspense>
+        </CapaPortada>
+      )}
+      <Suspense fallback={<Cargando />}>
     <div className="marco" data-tema={tema.id}>
       {Portada && !abierta && <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />}
       <main className="invitacion" ref={principal} inert={!abierta}>
         {plan.secciones.map((id) => {
-          const Seccion = componentes[id]
+          const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
           return Seccion ? (
             <Seccion key={id} evento={demoBoda} tema={tema} />
           ) : (
-            <section key={id} className="seccion-pendiente">
-              Sección pendiente: {id}
-            </section>
+            <SeccionFaltante key={id} id={id} tema={tema} />
           )
         })}
-      </main>
-    </div>
+      </Suspense>
+    </ContenedorCelular>
   )
 }

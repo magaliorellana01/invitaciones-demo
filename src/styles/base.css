@@ -54,26 +54,6 @@ select {
   }
 }
 
-/* Columna de celular centrada; el fondo exterior lo da el tema */
-.marco {
-  min-height: 100vh;
-  background: var(--t-fondo-2);
-}
-
-.invitacion {
-  max-width: 460px;
-  min-height: 100vh;
-  margin: 0 auto;
-  background: var(--t-fondo);
-}
-
-.seccion-pendiente {
-  padding: 3rem 1.5rem;
-  text-align: center;
-  font-size: 1.25rem;
-  border-bottom: 1px dashed var(--t-salvia);
-}
-
 .no-encontrado {
   max-width: 460px;
   margin: 0 auto;
