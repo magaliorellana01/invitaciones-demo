@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { fechaCorta } from '../../logica/fechas.js'
 import { CINTA_ROT_GRADOS, CINTA_Y, RAMAS, T_ABIERTA, T_CIERRE } from './composicion.js'
+import { ALTO_BARRA } from '../../comun/BarraDemo.jsx'
 import './Portada.css'
 import './PortadaCSS.css'
 
@@ -9,7 +10,7 @@ import './PortadaCSS.css'
 // PortadaCSS.css y la rama ?portada=css de tema.js.
 
 const prefiereReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const proporcion = () => Math.min(0.8, Math.max(0.4, Math.min(window.innerWidth, 460) / window.innerHeight))
+const proporcion = () => Math.min(0.8, Math.max(0.4, Math.min(window.innerWidth, 460) / (window.innerHeight - ALTO_BARRA)))
 
 export default function PortadaCSS({ evento, tema, onAbierta }) {
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando

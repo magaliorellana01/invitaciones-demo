@@ -1,0 +1,25 @@
+.demo-barra {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: var(--barra-alto);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  background: var(--c-superficie);
+  border-bottom: 1px solid var(--c-borde);
+  color: var(--c-texto);
+  font-family: var(--c-fuente);
+  font-size: 0.9rem;
+}
+
+.demo-barra a {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.demo-barra span {
+  color: var(--c-texto-suave);
+}

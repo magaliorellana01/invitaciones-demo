@@ -2,7 +2,7 @@ import lacreOlivo from './lacre-olivo/tema.js'
 
 export const categorias = {
   casamiento: 'Casamiento',
-  quince: 'Quince',
+  quince: '15 años',
   infantil: 'Infantil',
   cumpleanos: 'Cumpleaños',
 }

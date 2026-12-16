@@ -6,6 +6,7 @@
 .invitacion {
   max-width: 460px;
   min-height: 100vh;
+  padding-top: var(--barra-alto, 0px);
   margin: 0 auto;
   background: var(--t-fondo);
 }

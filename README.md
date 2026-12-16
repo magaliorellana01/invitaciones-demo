@@ -1,4 +1,4 @@
-# invitaciones-demos (OESTACK)
+# invitaciones-demo (OESTACK)
 
 Invitaciones digitales con 10 temáticas × 3 planes (Estándar, Premium, Pro). Hoy: tema **Lacre y olivo**, plan **Estándar**.
 
@@ -12,9 +12,16 @@ npm run build
 npm run lint
 ```
 
-URL de la demo: `/:categoria/:tema/:plan` (por ejemplo `/casamiento/lacre-olivo/estandar`). La raíz `/` redirige ahí. `/:categoria` lista los temas de esa categoría con links a sus 3 planes. Categorías: `casamiento`, `quince`, `infantil`, `cumpleanos`.
+Rutas (el cliente llega con un plan ya elegido):
 
-Repo: `invitaciones-demos` (OESTACK). URL prevista: **demos.oestack.com** (un único proyecto de Vercel).
+- `/` redirige a `/estandar`.
+- `/:plan` (`estandar`, `premium`, `pro`): las 4 categorías (`casamiento`, `quince`, `infantil`, `cumpleanos`) con la cantidad de diseños.
+- `/:plan/:categoria`: grilla de diseños de la categoría, con selector de plan.
+- `/:plan/:categoria/:tema`: la demo (por ejemplo `/estandar/casamiento/lacre-olivo`), con barra "← Más diseños". `?portada=css` usa la portada HTML/CSS en lugar de la 3D.
+
+Un plan, categoría o tema inexistente (o un tema de otra categoría) va a la página "no encontrada". El catálogo usa estilos neutros en `src/styles/catalogo.css`; ningún tema los toca.
+
+Repo: `invitaciones-demo` (OESTACK). URL prevista: **demos.oestack.com** (un único proyecto de Vercel).
 
 ## Convención de carpetas
 
@@ -40,7 +47,7 @@ Los planes cambian el contenido de adentro (secciones/funciones), no la portada.
 
 1. Copiá `src/temas/lacre-olivo/` a `src/temas/<id-nuevo>/`.
 2. En `tema.css` cambiá el selector a `[data-tema="<id-nuevo>"]` y los valores de las variables `--t-*`.
-3. En `tema.js` ajustá `id`, `nombre`, `categoria`, `fuentes`, `assets`, y que `Portada` y `secciones` apunten a los archivos del tema.
+3. En `tema.js` ajustá `id`, `nombre`, `categoria`, `coloresMuestra` (variables CSS para la miniatura del catálogo; opcional `assets/miniatura.webp`), `fuentes`, `assets`, y que `Portada` y `secciones` apunten a los archivos del tema.
 4. Rediseñá `Portada.jsx` y cada `secciones/*.jsx` (y sus `.css`, con clases prefijadas y scopeadas al tema).
 5. Registralo en `src/temas/index.js`.
 

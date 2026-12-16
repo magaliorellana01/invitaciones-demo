@@ -1,0 +1,192 @@
+/* Catálogo y barra de la demo: neutros, no pertenecen a ningún tema */
+:root {
+  --c-fondo: #f6f5f2;
+  --c-superficie: #ffffff;
+  --c-texto: #23262b;
+  --c-texto-suave: #6a6f78;
+  --c-borde: #e1dfda;
+  --c-acento: #2b2f36;
+  --c-acento-texto: #ffffff;
+  --c-muestra-borde: #d4d1ca;
+  --c-fuente: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cat {
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--c-fondo);
+  color: var(--c-texto);
+  font-family: var(--c-fuente);
+}
+
+.cat__contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cat h1 {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.cat a {
+  color: inherit;
+}
+
+.cat__volver {
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--c-texto-suave);
+}
+
+.cat__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cat__planes {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--c-borde);
+  border-radius: 999px;
+  background: var(--c-superficie);
+}
+
+.cat__planes a {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.cat__planes a[aria-current="page"] {
+  background: var(--c-acento);
+  color: var(--c-acento-texto);
+}
+
+.cat__grilla {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .cat__grilla {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .cat__grilla {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Categorías: tarjetas grandes */
+.cat__categoria {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  min-height: 11rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--c-borde);
+  border-radius: 14px;
+  background: var(--c-superficie);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cat__categoria strong {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.cat__categoria span {
+  color: var(--c-texto-suave);
+  font-size: 0.95rem;
+}
+
+.cat__categoria:hover,
+.cat__tema:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 8%);
+}
+
+/* Temas: tarjeta con proporción de celular */
+.cat__tema {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--c-borde);
+  border-radius: 14px;
+  background: var(--c-superficie);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cat__miniatura {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  object-fit: cover;
+}
+
+.cat__muestra {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  aspect-ratio: 9 / 16;
+  background: var(--c-fondo);
+}
+
+.cat__muestra i {
+  flex: 1;
+  width: 100%;
+}
+
+.cat__muestra b {
+  font-family: var(--c-fuente);
+  color: var(--c-texto);
+  padding: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  background: var(--c-superficie);
+  width: 100%;
+}
+
+.cat__tema-pie {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+.cat__tema-pie strong {
+  font-weight: 500;
+}
+
+.cat__boton {
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: var(--c-acento);
+  color: var(--c-acento-texto) !important;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.cat__vacio {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--c-texto-suave);
+}

@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { temas } from '../temas/index.js'
 import { planes } from '../planes/planes.js'
 import demoBoda from '../eventos/demo-boda.js'
+import BarraDemo, { ALTO_BARRA } from '../comun/BarraDemo.jsx'
 import ContenedorCelular from '../comun/ContenedorCelular.jsx'
 import CapaPortada from '../comun/CapaPortada.jsx'
 import SeccionFaltante from '../comun/SeccionFaltante.jsx'
@@ -10,7 +11,7 @@ import Cargando from '../comun/Cargando.jsx'
 import NoEncontrado from './NoEncontrado.jsx'
 
 export default function Demo() {
-  const { categoria, tema: idTema, plan: idPlan } = useParams()
+  const { plan: idPlan, categoria, tema: idTema } = useParams()
   const tema = Object.hasOwn(temas, idTema) ? temas[idTema] : undefined
   const plan = Object.hasOwn(planes, idPlan) ? planes[idPlan] : undefined
   // Un tema sin portada arranca abierto
@@ -56,31 +57,34 @@ export default function Demo() {
   const Portada = tema.Portada
 
   return (
-    <ContenedorCelular
-      tema={tema}
-      principalRef={principal}
-      inert={!abierta}
-      portada={
-        Portada &&
-        !abierta && (
-          <CapaPortada>
-            <Suspense fallback={<Cargando />}>
-              <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />
-            </Suspense>
-          </CapaPortada>
-        )
-      }
-    >
-      <Suspense fallback={<Cargando />}>
-        {plan.secciones.map((id) => {
-          const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
-          return Seccion ? (
-            <Seccion key={id} evento={demoBoda} tema={tema} />
-          ) : (
-            <SeccionFaltante key={id} id={id} tema={tema} />
+    <div className="demo" style={{ '--barra-alto': `${ALTO_BARRA}px` }}>
+      <BarraDemo plan={plan} idPlan={idPlan} categoria={categoria} />
+      <ContenedorCelular
+        tema={tema}
+        principalRef={principal}
+        inert={!abierta}
+        portada={
+          Portada &&
+          !abierta && (
+            <CapaPortada>
+              <Suspense fallback={<Cargando />}>
+                <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />
+              </Suspense>
+            </CapaPortada>
           )
-        })}
-      </Suspense>
-    </ContenedorCelular>
+        }
+      >
+        <Suspense fallback={<Cargando />}>
+          {plan.secciones.map((id) => {
+            const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
+            return Seccion ? (
+              <Seccion key={id} evento={demoBoda} tema={tema} />
+            ) : (
+              <SeccionFaltante key={id} id={id} tema={tema} />
+            )
+          })}
+        </Suspense>
+      </ContenedorCelular>
+    </div>
   )
 }

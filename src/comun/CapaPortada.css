@@ -1,6 +1,6 @@
 .capa-portada {
   position: fixed;
-  inset: 0;
+  inset: var(--barra-alto, 0px) 0 0;
   z-index: 10;
   overflow: hidden auto;
   background: var(--t-fondo-2);

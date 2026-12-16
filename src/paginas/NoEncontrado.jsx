@@ -4,8 +4,8 @@ export default function NoEncontrado() {
   return (
     <main className="no-encontrado">
       <h1>Página no encontrada</h1>
-      <p>El tema o el plan que buscás no existe.</p>
-      <Link to="/">Volver al inicio</Link>
+      <p>La página que buscás no existe.</p>
+      <Link to="/estandar">Volver al catálogo</Link>
     </main>
   )
 }
