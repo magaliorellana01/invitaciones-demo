@@ -1,0 +1,33 @@
+.lo-mesa {
+  padding: 20px 0 30px;
+  text-align: center;
+  color: var(--t-texto);
+}
+.lo-mesa__texto {
+  margin-top: 8px;
+}
+.lo-mesa__tarjeta {
+  max-width: 280px;
+  margin: 14px auto 0;
+  padding: 16px;
+  border: 1px solid var(--t-beige);
+  border-radius: 18px;
+  background: var(--t-crema-2);
+  text-align: center;
+}
+.lo-mesa__tarjeta p {
+  margin: 0;
+}
+.lo-mesa__mesa {
+  font-family: var(--t-fuente-script);
+  font-size: 40px;
+  color: var(--t-oliva-oscuro);
+}
+.lo-mesa__ubicacion {
+  font-size: 14px;
+}
+.lo-mesa__aviso {
+  max-width: 280px;
+  margin: 14px auto 0;
+  font-style: italic;
+}

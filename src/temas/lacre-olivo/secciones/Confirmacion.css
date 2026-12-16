@@ -31,3 +31,120 @@
   justify-content: center;
   margin-bottom: 18px;
 }
+
+/* ---- Formulario (plan Pro) ---- */
+.lo-confirmacion--formulario {
+  padding-top: 20px;
+}
+.lo-confirmacion__oval {
+  padding-top: 90px;
+}
+.lo-rsvp__aviso {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.lo-rsvp__opciones {
+  max-width: 280px;
+  margin: 0 auto 12px;
+  padding: 0;
+  border: 0;
+}
+.lo-opc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--t-crema-2);
+  color: var(--t-texto);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, black 10%, transparent);
+}
+.lo-opc input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid var(--t-oliva-oscuro);
+  border-radius: 50%;
+  appearance: none;
+}
+.lo-opc input:checked {
+  background: var(--t-oliva-oscuro);
+  box-shadow: inset 0 0 0 3px var(--t-crema-2);
+}
+.lo-opc:focus-within {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .lo-opc:hover {
+    background: var(--t-fondo);
+  }
+}
+.lo-rsvp__cuantos {
+  margin-top: 12px;
+}
+.lo-cnt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--t-crema-2);
+  color: var(--t-texto);
+}
+.lo-cnt output {
+  font-size: 20px;
+}
+.lo-cnt button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--t-oliva-oscuro);
+  color: var(--t-texto-claro);
+  font: 500 20px/1 var(--t-fuente-texto);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.lo-cnt button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lo-cnt button:focus-visible {
+  outline: 3px solid var(--t-texto-claro);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .lo-cnt button:not(:disabled):hover {
+    background: var(--t-texto);
+  }
+}
+.lo-rsvp__enviar {
+  margin-top: 6px;
+}
+.lo-rsvp__tarjeta {
+  max-width: 280px;
+  margin: 12px auto 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--t-crema-2);
+  color: var(--t-texto);
+}
+.lo-rsvp__tarjeta p {
+  max-width: none;
+  margin: 0;
+}
+.lo-rsvp__decision {
+  font-family: var(--t-fuente-script);
+  font-size: 30px;
+  line-height: 1.2;
+  color: var(--t-oliva-oscuro);
+}

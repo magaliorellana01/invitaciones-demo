@@ -1,0 +1,35 @@
+.lo-album {
+  padding: 40px 0 20px;
+  text-align: center;
+  color: var(--t-texto);
+}
+.lo-album__texto {
+  margin-top: 8px;
+}
+.lo-album__qr {
+  width: 150px;
+  height: 150px;
+  margin: 14px auto 18px;
+  padding: 10px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--t-sombra) 40%, transparent);
+}
+.lo-album__aviso:empty {
+  display: none;
+}
+.lo-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 320px;
+  margin: 12px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.lo-album__fotos img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  object-fit: cover;
+}

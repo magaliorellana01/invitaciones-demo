@@ -1,0 +1,30 @@
+.lo-hospedaje {
+  padding: 40px 0 20px;
+  text-align: center;
+  color: var(--t-texto);
+}
+.lo-hospedaje__sub {
+  margin-top: 6px;
+}
+.lo-hospedaje__lista {
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.lo-hospedaje__lista li {
+  padding: 12px 4px;
+  border-top: 1px solid var(--t-beige);
+}
+.lo-hospedaje__lista li:last-child {
+  border-bottom: 1px solid var(--t-beige);
+}
+.lo-hospedaje__lista b {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.lo-hospedaje__lista small {
+  display: block;
+  font-size: 14px;
+}

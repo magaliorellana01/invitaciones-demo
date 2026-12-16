@@ -14,6 +14,7 @@
   --t-fondo-3: #efe8db; /* fondo de fotos que no llenan el marco */
   --t-perla-1: #ece3d2; /* puntos perla de la línea de tiempo */
   --t-perla-2: #c9b89a;
+  --t-error: #8f2d22; /* mensajes de error (4,5:1 o más sobre --t-crema-2) */
   --t-sombra: #282d1e; /* base de todas las sombras (se mezcla con transparencia) */
 
   /* Degradado dorado metálico del monograma de la portada */

@@ -38,3 +38,25 @@
   font-size: 13px;
   letter-spacing: 0.06em;
 }
+
+/* ---- Tarjeta personal (plan Pro, con ?i=CODIGO) ---- */
+.lo-bienvenida--personal {
+  padding-top: 30px;
+}
+.lo-bienvenida--personal .lo-bienvenida__arco {
+  padding-top: 110px;
+}
+.lo-bienvenida--personal .lo-bienvenida__frase {
+  margin-top: 10px;
+}
+.lo-bienvenida__para {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.lo-bienvenida__invitado {
+  margin-top: 2px !important;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: normal;
+}

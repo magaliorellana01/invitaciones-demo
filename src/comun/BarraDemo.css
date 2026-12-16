@@ -23,3 +23,14 @@
 .demo-barra span {
   color: var(--c-texto-suave);
 }
+
+.demo-barra .demo-barra__panel {
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  .demo-barra .demo-barra__panel {
+    font-size: 0.75rem;
+  }
+}

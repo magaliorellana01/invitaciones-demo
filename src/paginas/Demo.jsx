@@ -58,7 +58,7 @@ export default function Demo() {
 
   return (
     <div className="demo" style={{ '--barra-alto': `${ALTO_BARRA}px` }}>
-      <BarraDemo plan={plan} idPlan={idPlan} categoria={categoria} />
+      <BarraDemo plan={plan} idPlan={idPlan} categoria={categoria} idTema={idTema} />
       <ContenedorCelular
         tema={tema}
         principalRef={principal}

@@ -22,6 +22,15 @@ export const DECORACIONES = {
     tulAbajo: { der: -120, abajo: 10, ancho: 420, giro: -10, opacidad: 0.75 },
     hortensias: { izq: -36, abajo: -24, ancho: 220, z: 2 },
   },
+  // ---- Plan Pro ----
+  bienvenidaPersonal: { flores: { izq: -60, arriba: -20, ancho: 190, z: 3 } },
+  hospedaje: { flores: { der: -22, arriba: 10, alto: 170, giro: 16 } },
+  regalosPro: { flores: { izq: -40, arriba: -10, ancho: 160, giro: -8, z: 3 } },
+  album: {
+    perlaGrande: { izq: 50, arriba: 200, ancho: 18 },
+    perlaChica: { der: 60, arriba: 250, ancho: 11 },
+  },
+  confirmacionPro: { flores: { der: -50, arriba: -10, ancho: 170, giro: -30, z: 3 } },
   cuentaRegresiva: {
     perlaGrande: { der: 46, arriba: 30, ancho: 14 },
     perlaChica: { izq: 40, arriba: 120, ancho: 11 },

@@ -25,3 +25,54 @@
   margin: 10px 0 0;
   font-size: 13px;
 }
+
+/* ---- Regalo en dinero (plan Pro) ---- */
+.lo-regalos--dinero {
+  padding-top: 10px;
+}
+.lo-regalos--dinero .lo-regalos__texto {
+  margin-top: 8px;
+}
+.lo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+.lo-chip {
+  padding: 9px 14px;
+  border: 1px solid var(--t-texto-claro);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-texto-claro);
+  font: 500 15px/normal var(--t-fuente-texto);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.lo-chip[aria-pressed="true"] {
+  background: var(--t-texto-claro);
+  color: var(--t-oliva-oscuro);
+}
+@media (hover: hover) {
+  .lo-chip:hover {
+    background: var(--t-texto-claro);
+    color: var(--t-oliva-oscuro);
+  }
+}
+.lo-chip:focus-visible {
+  outline: 3px solid var(--t-texto-claro);
+  outline-offset: 3px;
+}
+.lo-regalos__ok {
+  margin-top: 8px;
+}
+.lo-regalos__ok:empty {
+  display: none;
+}
+.lo-regalos__transferencia {
+  margin: 4px 0 0;
+  font-size: 14px;
+}

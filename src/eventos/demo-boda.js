@@ -53,6 +53,43 @@ const demoBoda = {
     { src: 'pared', alt: 'Nicho con flores donde se dieron el sí', texto: 'El sí' },
   ],
   playlist: 'https://open.spotify.com/playlist/demo-camila-y-joaquin',
+  // ---- Plan Pro (demo) ----
+  fraseBienvenidaGrupal: 'Con muchísima alegría queremos compartir con ustedes el día de nuestra boda.',
+  hospedaje: [
+    { nombre: 'Hotel Los Aromos', detalle: 'A 5 minutos de la quinta · código CAMIJOACO' },
+    { nombre: 'Posada del Carmen', detalle: 'A 10 minutos · desayuno incluido' },
+    { nombre: 'Traslado', detalle: 'Combi desde la parroquia 19:15 · regreso 04:15' },
+  ],
+  // Ubicación de cada mesa (la que se muestra en "Buscá tu mesa")
+  mesas: [
+    { nombre: 'Mesa 2', ubicacion: 'cerca del jardín' },
+    { nombre: 'Mesa 4', ubicacion: 'junto a la pista' },
+    { nombre: 'Mesa 7', ubicacion: 'al lado del ventanal' },
+  ],
+  // Invitados de demo. codigo: 8 caracteres al azar (se usa como ?i=CODIGO). respuesta: respuesta ya enviada (opcional).
+  invitados: [
+    { codigo: 'TSJXLCHV', nombre: 'Familia Pérez', lugares: 2, mesa: 'Mesa 4' },
+    {
+      codigo: 'TK5Y4KW3',
+      nombre: 'Mateo Gómez',
+      lugares: 1,
+      mesa: 'Mesa 2',
+      respuesta: { asiste: true, cuantos: 1, menu: 'Vegetariano', cancion: 'Shut up and dance – Walk the Moon', mensaje: '¡No veo la hora de bailar con ustedes!' },
+    },
+    { codigo: '66PYYVSL', nombre: 'Sofía Ruiz y Tomás', lugares: 2, mesa: 'Mesa 2' },
+    { codigo: '9HJHJ95J', nombre: 'Familia Benítez', lugares: 4, mesa: '', respuesta: { asiste: false, cuantos: 0, menu: '', cancion: '', mensaje: 'Los vamos a extrañar, les mandamos un abrazo enorme.' } },
+    {
+      codigo: 'W76MD7VS',
+      nombre: 'Lucía Fernández',
+      lugares: 1,
+      mesa: 'Mesa 7',
+      respuesta: { asiste: true, cuantos: 1, menu: 'Sin TACC', cancion: 'September – Earth, Wind & Fire', mensaje: '' },
+    },
+  ],
+  menusEspeciales: ['Ninguno', 'Vegetariano', 'Vegano', 'Sin TACC', 'Otro'],
+  montosRegalo: [20000, 50000, 100000],
+  // Regalos simulados que ya "llegaron" (opcional)
+  regalosIniciales: [{ monto: 50000, nombre: 'Lucía Fernández', mensaje: '¡Para la luna de miel!' }],
   alias: 'camila.joaquin.boda',
   titularAlias: 'Camila Fernández',
   fechaLimiteConfirmacion: '2027-03-06',
