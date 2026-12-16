@@ -15,8 +15,8 @@ const buscar = (nombre) => {
   return hallado ? hallado[1] : null
 }
 
-// Música de fondo opcional (plan Premium): assets/musica.mp3 (o .m4a/.ogg). Si no existe, no hay botón de música.
-const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg}', { eager: true, query: '?url', import: 'default' })
+// Música de fondo opcional (plan Premium): assets/musica.mp3 (o .m4a/.ogg/.wav). Si no existe, no hay botón de música.
+const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' })
 const musica = Object.values(audios)[0] ?? null
 
 // Pide las imágenes más pesadas de la portada en paralelo con el JS de la portada

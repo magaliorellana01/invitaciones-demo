@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet"><style>
+
+
+
+
+:root{--crema:#f6f1e8;--crema2:#fbf8f2;--oliva:#5e6e4b;--oliva-o:#45532f;--salvia:#a3ae8f;--beige:#ddd0bd;--dorado:#b39a64;--texto:#3a4130;--claro:#f6f1e8}
+*{box-sizing:border-box}body{margin:0;background:#ccc}
+.col{width:390px;margin:0 auto;background:var(--crema) url(papel.webp) center/600px repeat;font-family:"Cormorant Garamond";color:var(--texto);overflow:hidden;position:relative}
+.s{position:relative;padding:0 0 10px}
+.dec{position:absolute;pointer-events:none}
+.sh{filter:drop-shadow(3px 7px 6px rgba(40,45,30,.28))}
+.gv{font-family:"Great Vibes";font-weight:400}
+.t{font-size:46px;line-height:1.05;color:var(--oliva-o);text-align:center;margin:0}
+.eb{font-size:12px;letter-spacing:.32em;text-transform:uppercase;text-align:center;font-weight:600;margin:0 0 6px}
+p{font-size:17px;line-height:1.5;text-align:center;margin:0 auto 12px;max-width:29ch}
+.ram{display:block;margin:14px auto;width:74px;height:22px}
+/* panel en arco con moldura */
+.arcpan{position:relative;margin:0 22px;background:var(--crema2);border-radius:173px 173px 18px 18px;padding:120px 28px 40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 9px var(--crema2),inset 0 0 0 10px rgba(179,154,100,.45),inset 0 2px 6px 9px rgba(120,100,70,.10),0 18px 30px -18px rgba(60,55,40,.35)}
+.acc{margin:18px auto 0;max-width:250px;border:1px solid var(--beige);background:#fff8;padding:14px 12px 12px;text-align:center}
+.acc .a{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}.acc .b{font-family:"Great Vibes";font-size:34px;color:var(--oliva-o);line-height:1.1}
+.acc hr{border:0;border-top:1px solid var(--beige);margin:8px 18px}.acc .c{font-size:13px;letter-spacing:.06em}
+.ola{display:block;width:100%;height:70px}
+.oliva{background:var(--oliva);color:var(--claro)}
+.oliva .t{color:var(--claro)}.oliva p{color:var(--claro)}
+.foto{display:block;margin:6px auto 0;width:300px;height:370px;border-radius:150px 150px 10px 10px;object-fit:cover;border:6px solid var(--crema2);box-shadow:0 14px 26px -12px rgba(0,0,0,.45);position:relative;z-index:2}
+.ficha{background:transparent;text-align:center;padding:22px 26px 10px}
+.lug{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:4px 0 6px}
+.dir{font-size:15px;display:flex;gap:6px;justify-content:center;align-items:flex-start;margin:0 auto 14px;max-width:26ch;text-align:left}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--oliva-o);color:#f6f1e8;border-radius:999px;padding:13px 26px;font:600 14px "Cormorant Garamond";letter-spacing:.06em;box-shadow:0 8px 16px -8px rgba(40,45,30,.6)}
+.btn.claro{background:var(--crema2);color:var(--oliva-o)}
+.btn.borde{background:transparent;color:var(--oliva-o);border:1px solid var(--oliva-o);box-shadow:none}
+.sep{display:flex;align-items:center;gap:10px;justify-content:center;margin:20px auto;width:200px;color:var(--dorado)}.sep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a964,transparent)}
+.cir{display:flex;gap:16px;justify-content:center;margin:16px 0 8px}
+.cir div{text-align:center;font-style:italic;font-size:14px}
+.cir b{display:block;width:52px;height:52px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 0 4px var(--crema2),0 0 0 5px var(--beige),0 6px 10px -4px rgba(40,45,30,.35)}
+.oval{position:relative;margin:0 22px;background:var(--oliva);color:var(--claro);border-radius:170px 170px 26px 26px;padding:96px 26px 36px;text-align:center;box-shadow:inset 0 0 0 8px var(--oliva),inset 0 0 0 9px rgba(246,241,232,.35),0 18px 30px -16px rgba(40,45,30,.45)}
+.oval .t{color:var(--claro)}
+.pill{display:block;margin:12px auto 10px;max-width:260px;background:var(--crema2);color:var(--oliva-o);border-radius:999px;padding:12px 18px;font-size:19px;letter-spacing:.05em;text-align:center;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.pie{text-align:center;padding:30px 0 70px;font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.tulf{-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-composite:intersect}
+.cd{display:flex;gap:10px;justify-content:center;margin:18px 0 6px}
+.cd div{width:66px;padding:12px 0 8px;background:var(--crema2);border:1px solid var(--beige);border-radius:14px;text-align:center;box-shadow:0 10px 18px -12px rgba(40,45,30,.35)}
+.cd b{display:block;font-size:30px;font-weight:500;line-height:1}.cd span{font-size:11px;letter-spacing:.12em}
+.prog{list-style:none;margin:16px auto 0;padding:0;max-width:240px;text-align:left;position:relative}
+.prog:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:rgba(246,241,232,.55)}
+.prog li{position:relative;padding:0 0 20px 34px;display:flex;gap:16px;align-items:baseline;font-size:17px}
+.prog li:before{content:"";position:absolute;left:2px;top:6px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#ece3d2 60%,#c9b89a)}
+.prog b{font-weight:500;min-width:48px;letter-spacing:.04em}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 40px 20px;scrollbar-width:none}
+.gal figure{flex:0 0 240px;margin:0;scroll-snap-align:center;text-align:center}
+.gal img{width:240px;height:300px;border-radius:120px 120px 10px 10px;object-fit:cover;border:6px solid var(--crema2);box-shadow:0 14px 24px -12px rgba(40,45,30,.45);display:block}
+.gal figcaption{font-family:"Great Vibes";font-size:24px;color:var(--oliva-o);margin-top:8px}
+.dots{display:flex;gap:8px;justify-content:center}.dots i{width:7px;height:7px;border-radius:50%;background:var(--beige)}.dots i.on{background:var(--oliva-o)}
+.musica{position:absolute;right:16px;top:760px;width:52px;height:52px;border-radius:50%;background:var(--crema2);border:1px solid var(--beige);display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(40,45,30,.5);z-index:50}
+.links{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.iconos{display:flex;gap:34px;justify-content:center;margin:16px 0 4px}
+.iconos div{text-align:center;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.iconos .ic{width:86px;height:86px;border-radius:50%;margin:0 auto 8px;background:var(--crema2);border:1px solid var(--beige);display:grid;place-items:center;box-shadow:0 10px 18px -12px rgba(40,45,30,.35)}
+.campo{display:block;margin:0 auto 12px;max-width:280px;text-align:left}
+.campo label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin:0 0 6px 14px;opacity:.95}
+.inp{display:block;width:100%;background:var(--crema2);color:var(--texto);border-radius:999px;padding:12px 18px;font:500 16px CG;border:0;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.opc{display:flex;align-items:center;gap:10px;background:var(--crema2);color:var(--texto);border-radius:999px;padding:11px 18px;font-size:16px;margin:0 auto 10px;max-width:280px;box-shadow:inset 0 1px 3px rgba(0,0,0,.1)}
+.opc i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--oliva-o);display:grid;place-items:center}.opc i.on:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--oliva-o)}
+.cnt{display:flex;align-items:center;justify-content:space-between;background:var(--crema2);color:var(--texto);border-radius:999px;padding:6px 8px;max-width:280px;margin:0 auto}
+.cnt b{width:34px;height:34px;border-radius:50%;background:var(--oliva-o);color:#f6f1e8;display:grid;place-items:center;font-size:20px;font-weight:500}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--oliva-o);color:var(--oliva-o);border-radius:999px;padding:9px 14px;font-size:15px}.chip.on{background:var(--oliva-o);color:#f6f1e8}
+.mesa{margin:14px auto 0;max-width:280px;background:var(--crema2);border:1px solid var(--beige);border-radius:18px;padding:16px;text-align:center}
+.qr{display:block;width:150px;height:150px;margin:14px auto 18px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 10px 18px -12px rgba(40,45,30,.4)}
+.hot{max-width:300px;margin:0 auto;text-align:left}.hot div{border-top:1px solid var(--beige);padding:12px 4px}.hot div:last-child{border-bottom:1px solid var(--beige)}
+.hot b{font-weight:600;letter-spacing:.06em}.hot small{display:block;font-size:14px;opacity:.85}
+</style></head><body><div class="col">
+<!-- TARJETA PERSONAL (Bienvenida Pro) -->
+<section class="s" style="padding-top:30px">
+  <img class="dec sh" src="flores-esquina.webp" style="left:-60px;top:-20px;width:190px;z-index:3">
+  <div class="arcpan" style="padding-top:110px">
+    <h2 class="t gv">Queridos<br>invitados</h2>
+    <p style="margin-top:10px">Con muchísima alegría queremos compartir con ustedes el día de nuestra boda.</p>
+    <div class="acc"><div class="a">Hemos reservado</div><div class="b">2 lugares</div><div class="a" style="letter-spacing:.1em;text-transform:none;font-size:14px">para</div><div style="font-size:22px;font-weight:600;letter-spacing:.06em;margin-top:2px">Familia Pérez</div><hr><div class="c">sábado 20 de marzo de 2027 · 18:00 h</div></div>
+  </div>
+</section>
+<!-- HOSPEDAJE -->
+<section class="s" style="padding:40px 0 20px;text-align:center">
+  <h2 class="t gv">Hospedaje</h2><div class="eb" style="margin-top:6px">y traslados</div>
+  <div class="hot"><div><b>Hotel Los Aromos</b><small>A 5 minutos de la quinta · código CAMIJOACO</small></div><div><b>Posada del Carmen</b><small>A 10 minutos · desayuno incluido</small></div><div><b>Traslado</b><small>Combi desde la parroquia 19:15 · regreso 04:15</small></div></div>
+  <img class="dec sh" src="flores-vertical.webp" style="right:-22px;top:10px;height:170px;transform:rotate(16deg)">
+</section>
+<!-- BUSCADOR DE MESA -->
+<section class="s" style="padding:20px 0 30px;text-align:center">
+  <h2 class="t gv">Buscá tu mesa</h2>
+  <p style="margin-top:8px">Escribí tu nombre y te decimos dónde te sentás.</p>
+  <div class="campo"><input class="inp" value="Familia Pérez"></div>
+  <div class="mesa"><div class="eb">Tu lugar</div><div class="gv" style="font-size:40px;color:var(--oliva-o)">Mesa 4</div><div style="font-size:14px">junto a la pista</div></div>
+</section>
+<!-- REGALOS PRO -->
+<section class="s" style="padding-top:10px">
+  <img class="dec sh" src="flores-esquina.webp" style="left:-40px;top:-10px;width:160px;transform:rotate(-8deg);z-index:3">
+  <div class="oval">
+    <h2 class="t gv">Nuestro regalo</h2>
+    <p style="margin-top:8px">Estamos juntando para la luna de miel. Elegí un monto o escribí el tuyo.</p>
+    <div class="chips"><span class="chip" style="border-color:#f6f1e8;color:#f6f1e8">$20.000</span><span class="chip on" style="background:#f6f1e8;color:#45532f;border-color:#f6f1e8">$50.000</span><span class="chip" style="border-color:#f6f1e8;color:#f6f1e8">$100.000</span></div>
+    <div class="campo"><input class="inp" placeholder="Otro monto"></div>
+    <div class="campo"><input class="inp" placeholder="Un mensaje para los novios"></div>
+    <span class="btn claro">Regalar con Mercado Pago <span>→</span></span>
+    <div style="font-size:13px;opacity:.85;margin-top:12px">O por transferencia: <b>camila.joaquin.boda</b></div>
+  </div>
+</section>
+<!-- ALBUM QR -->
+<section class="s" style="padding:40px 0 20px;text-align:center">
+  <h2 class="t gv">Álbum compartido</h2>
+  <p style="margin-top:8px">Escaneá el código en la fiesta o tocá el botón y subí tus fotos. Solo las ven los novios.</p>
+  <svg class="qr" viewBox="0 0 25 25" fill="#2f3527"><rect x="8" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="11" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="19" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="16" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="22" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="2" y="12" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="16" y="13" width="1" height="1"/><rect x="19" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="23" y="13" width="1" height="1"/><rect x="0" y="14" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="18" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="23" y="14" width="1" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="0" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="6" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="19" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="1" y="16" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="11" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="11" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="17" y="17" width="1" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="8" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="10" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="22" y="20" width="1" height="1"/><rect x="24" y="20" width="1" height="1"/><rect x="8" y="21" width="1" height="1"/><rect x="11" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="16" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="22" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="23" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="12" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="0" y="0" width="7" height="7"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3"/><rect x="18" y="0" width="7" height="7"/><rect x="19" y="1" width="5" height="5" fill="#fff"/><rect x="20" y="2" width="3" height="3"/><rect x="0" y="18" width="7" height="7"/><rect x="1" y="19" width="5" height="5" fill="#fff"/><rect x="2" y="20" width="3" height="3"/></svg>
+  <span class="btn">Subir mis fotos <span>↑</span></span>
+  <img class="dec" src="perla-1.webp" style="left:50px;top:200px;width:18px"><img class="dec" src="perla-3.webp" style="right:60px;top:250px;width:11px">
+</section>
+<!-- CONFIRMACION PRO (formulario) -->
+<section class="s" style="padding-top:20px">
+  <img class="dec sh" src="flores-abajo.webp" style="right:-50px;top:-10px;width:170px;transform:rotate(-30deg);z-index:3">
+  <div class="oval" style="padding-top:90px">
+    <h2 class="t gv">Confirmá tu<br>asistencia</h2>
+    <p style="margin-top:8px;font-size:15px">Tenés 2 lugares reservados. Respondé antes del 6 de marzo.</p>
+    <div class="campo"><label>Nombre</label><input class="inp" value="Familia Pérez"></div>
+    <div class="opc"><i class="on"></i>¡Sí, vamos!</div><div class="opc"><i></i>Lamentablemente no podemos</div>
+    <div class="campo" style="margin-top:12px"><label>¿Cuántos van?</label><div class="cnt"><b>−</b><span style="font-size:20px">2</span><b>+</b></div></div>
+    <div class="campo"><label>Menú especial</label><input class="inp" value="Ninguno"></div>
+    <div class="campo"><label>Una canción para bailar</label><input class="inp" placeholder="Artista – tema"></div>
+    <div class="campo"><label>Mensaje para los novios</label><input class="inp" placeholder="Opcional"></div>
+    <span class="btn claro" style="margin-top:6px">Enviar respuesta <span>→</span></span>
+  </div>
+  <div class="pie">Camila &amp; Joaquín · 20.03.2027<br><span style="opacity:.85">Invitación hecha por OESTACK</span></div>
+</section>
+</div></body></html>

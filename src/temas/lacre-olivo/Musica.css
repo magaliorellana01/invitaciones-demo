@@ -20,3 +20,17 @@
   outline: 3px solid var(--t-dorado);
   outline-offset: 3px;
 }
+
+@media (hover: hover) {
+  [data-tema="lacre-olivo"] .lo-musica:hover {
+    border-color: var(--t-oliva-oscuro);
+    background: var(--t-oliva-oscuro);
+    color: var(--t-texto-claro);
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tema="lacre-olivo"] .lo-musica:hover {
+    transform: none;
+  }
+}
