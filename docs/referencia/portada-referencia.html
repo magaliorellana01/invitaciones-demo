@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet"><style>
+
+
+
+:root{--oliva:#45532f;--texto:#3a4130}
+body{margin:0;background:#ccc}
+.p{position:relative;width:390px;height:844px;overflow:hidden;background:#efe6d8 url(pared.webp) center 42%/cover;font-family:"Cormorant Garamond"}
+.p>*{position:absolute}
+.dor{background:linear-gradient(160deg,#8a6a35 0%,#d9bd7c 22%,#f6e6b4 38%,#b38b46 55%,#e8cf8e 72%,#7d5f2e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(1px 1.5px 0 rgba(255,255,255,.7)) drop-shadow(0 1px 1.5px rgba(80,60,25,.45))}
+.mono{left:0;right:0;top:19%;text-align:center;font-family:"Great Vibes";font-size:112px;line-height:1;z-index:3}
+.mono span{display:inline-block;padding:.12em .22em .28em}
+.mono .b{margin-left:-62px;transform:translateY(24px)}
+.nom{left:0;right:0;top:44%;text-align:center;color:var(--texto);font-weight:600;font-size:24px;letter-spacing:.14em;line-height:1.25;z-index:3}
+.nom i{font-family:"Great Vibes";font-style:normal;font-weight:400;letter-spacing:0;font-size:28px;color:var(--oliva)}
+.fecha{left:0;right:0;top:55%;text-align:center;z-index:3;color:var(--texto);font-weight:500;font-size:20px;letter-spacing:.22em}
+.fecha .l{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 9px;width:150px}
+.fecha .l i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a964,transparent)}.fecha .l b{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#e9dfcf 60%,#c9b89a)}
+.rel{z-index:2;opacity:.9}
+.esq{left:-10%;top:-4%;width:56%;z-index:6;filter:drop-shadow(5px 9px 8px rgba(40,45,30,.3))}
+.vert{right:-5%;top:17%;height:27%;transform:rotate(8deg);z-index:5;filter:drop-shadow(3px 6px 5px rgba(40,45,30,.25))}
+.tul{left:-38%;top:70%;width:165%;transform:rotate(-20deg);z-index:6;filter:drop-shadow(0 6px 6px rgba(90,75,50,.22)) contrast(1.05)}
+.moño{left:20%;top:64.8%;width:60%;z-index:8;filter:drop-shadow(2px 6px 6px rgba(40,45,30,.28))}
+.sello{left:36%;top:63.5%;width:28%;z-index:9;filter:drop-shadow(3px 7px 6px rgba(30,35,20,.4))}
+.abajo{right:-22%;bottom:-3%;width:56%;transform:rotate(-10deg);z-index:7;filter:drop-shadow(4px 8px 7px rgba(40,45,30,.3))}
+.perla{z-index:9;filter:drop-shadow(1px 3px 2px rgba(40,45,30,.3))}
+.toca{left:0;right:0;bottom:3%;text-align:center;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--texto);z-index:10;font-weight:600;text-shadow:0 0 6px rgba(246,241,232,.9)}
+.velo{left:-5%;right:-5%;bottom:-2%;height:52%;z-index:8;transition:transform 1.6s cubic-bezier(.5,0,.2,1),opacity 1.4s ease .2s;transform-origin:50% 0}
+.velo .bruma{position:absolute;inset:18% 0 0 0;background:linear-gradient(to top,rgba(250,247,242,.78),rgba(250,247,242,.45) 55%,rgba(250,247,242,0));filter:blur(2px)}
+.velo img{position:absolute;width:150%;filter:drop-shadow(0 6px 6px rgba(90,75,50,.2))}
+.velo .t1{left:-30%;top:2%;transform:rotate(-8deg)}
+.velo .t2{left:-20%;top:28%;transform:rotate(6deg) scaleX(-1)}
+.velo .t3{left:-25%;top:52%;transform:rotate(-4deg)}
+.velo .toca{position:absolute;left:0;right:0;top:44%;bottom:auto}
+.abierto .velo{transform:translateY(-115%) scaleY(.6) skewX(-6deg);opacity:0}
+</style></head><body><div class="p">
+<img class="esq" src="flores-esquina.webp"><img class="vert" src="flores-vertical.webp">
+<div class="mono"><span class="dor">C</span><span class="dor b">J</span></div>
+<div class="nom">CAMILA <i>y</i><br>JOAQUÍN</div>
+<div class="fecha"><div class="l"><i></i><b></b><i></i></div>20.03.2027</div>
+
+<img class="perla" src="perla-1.webp" style="left:10%;top:82%;width:22px"><img class="perla" src="perla-2.webp" style="left:24%;top:88%;width:16px"><img class="perla" src="perla-3.webp" style="left:6%;top:76%;width:11px"><img class="perla" src="perla-3.webp" style="left:33%;top:93%;width:12px"><img class="perla" src="perla-2.webp" style="left:80%;top:60%;width:13px">
+
+<img class="abajo" src="flores-abajo.webp">
+<div class="velo"><div class="bruma"></div><img class="t1" src="tul.webp"><img class="t2" src="tul.webp"><img class="t3" src="tul.webp">
+<div class="toca">Tocá para levantar el velo</div></div>
+</div></body></html>

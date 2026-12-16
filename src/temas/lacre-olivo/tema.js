@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import './tema.css'
 
-// Assets opcionales del tema (jpg, webp o png): papel, rama-1..3, sello, cinta, tul, lugar (foto de la recepción) y miniatura (la usa el catálogo).
+// Assets opcionales del tema (jpg, webp o png): papel, rama-1..3, sello, cinta, tul, lugar (foto de la recepción), flores-esquina/vertical/abajo, perla-1..3 y miniatura (la usa el catálogo).
 // Si un archivo no existe queda en null: la portada genera el papel, la cinta y el sello, y omite ramas y tul.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', {
   eager: true,
@@ -14,6 +14,18 @@ const buscar = (nombre) => {
   return hallado ? hallado[1] : null
 }
 
+// Pide las imágenes más pesadas de la portada en paralelo con el JS de la portada
+const precargarImagenes = (urls) => {
+  for (const href of urls) {
+    if (!href) continue
+    const link = document.createElement('link')
+    link.rel = 'preload'
+    link.as = 'image'
+    link.href = href
+    document.head.appendChild(link)
+  }
+}
+
 const tema = {
   id: 'lacre-olivo',
   nombre: 'Lacre y olivo',
@@ -23,13 +35,13 @@ const tema = {
   fuentes: [
     'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap',
   ],
-  // Una portada por tema, igual en los 3 planes (props: evento, tema, onAbierta)
-  // Con ?portada=css se usa la versión HTML/CSS para comparar (borrar esta línea y PortadaCSS.* cuando se decida)
-  Portada: lazy(() =>
-    new URLSearchParams(window.location.search).get('portada') === 'css'
-      ? import('./PortadaCSS.jsx')
-      : import('./Portada.jsx'),
-  ),
+  // Una portada por tema, igual en los 3 planes (props: evento, tema, onAbierta).
+  // Por defecto la de HTML/CSS; con ?portada=3d se usa la versión con Three.js.
+  Portada: lazy(() => {
+    if (new URLSearchParams(window.location.search).get('portada') === '3d') return import('./Portada.jsx')
+    precargarImagenes([tema.assets.sello, tema.assets['flores-esquina']])
+    return import('./PortadaCSS.jsx')
+  }),
   // Una entrada por id de sección usado por cualquiera de los planes.
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
@@ -49,6 +61,12 @@ const tema = {
     tul: buscar('tul'),
     miniatura: buscar('miniatura'),
     lugar: buscar('lugar'), // foto de la recepción (opcional)
+    'flores-esquina': buscar('flores-esquina'),
+    'flores-vertical': buscar('flores-vertical'),
+    'flores-abajo': buscar('flores-abajo'),
+    'perla-1': buscar('perla-1'),
+    'perla-2': buscar('perla-2'),
+    'perla-3': buscar('perla-3'),
   },
   // Sello de la portada 3D: 'imagen' (assets/sello.*) o 'procedural' (lacre dibujado con relieve)
   sello3D: 'imagen',

@@ -1,21 +1,27 @@
 import { useEffect, useRef, useState } from 'react'
 import { fechaCorta } from '../../logica/fechas.js'
-import { CINTA_ROT_GRADOS, CINTA_Y, RAMAS, T_ABIERTA, T_CIERRE } from './composicion.js'
-import { ALTO_BARRA } from '../../comun/BarraDemo.jsx'
+import { ARCO, ASPECTO_TARJETA, CINTA, CINTA_Y, FLORES, PERLAS, T_ABIERTA, T_CIERRE, TEXTOS, TUL } from './composicion.js'
 import './Portada.css'
 import './PortadaCSS.css'
 
-// Versión HTML/CSS de la portada, para comparar con la 3D (se elige con ?portada=css).
-// Misma composición y mismos tiempos; sin Three.js. Para descartarla: borrar este archivo,
-// PortadaCSS.css y la rama ?portada=css de tema.js.
+// Portada por defecto, hecha con capas HTML/CSS e imágenes (sin Three.js).
+// Todas las piezas se posicionan en porcentajes de la tarjeta (ver composicion.js).
 
 const prefiereReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const proporcion = () => Math.min(0.8, Math.max(0.4, Math.min(window.innerWidth, 460) / (window.innerHeight - ALTO_BARRA)))
+
+const estilo = (p, extra = {}) => ({
+  '--x': p.x,
+  '--y': p.y,
+  '--ancho': p.ancho,
+  '--rot': p.rotacion ?? 0,
+  '--op': p.opacidad ?? 1,
+  '--z': p.z ?? 0,
+  ...extra,
+})
 
 export default function PortadaCSS({ evento, tema, onAbierta }) {
   const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
-  const [A] = useState(proporcion)
   const timers = useRef([])
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
@@ -23,7 +29,8 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   const nombres = evento.nombres.join(` ${tema.textos.conector} `)
   const etiqueta = tema.textos.abrirEtiqueta.replace('{nombres}', nombres)
   const [a, b] = evento.nombres.map((n) => n.toLocaleUpperCase('es-AR'))
-  const { papel, sello } = tema.assets
+  const { papel, sello, cinta, tul } = tema.assets
+  const { monograma, nombres: tn, filete, fecha } = TEXTOS
 
   const abrir = () => {
     if (fase !== 'cerrada') return
@@ -42,37 +49,93 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
   if (fase === 'cerrando') clases.push('lo-portada--cierre')
   if (reducido) clases.push('lo-portada--rapido')
 
+  const arco = (r, clase) => {
+    const radio = (r.der - r.izq) / 2
+    return (
+      <path
+        className={clase}
+        d={`M${r.izq} ${r.abajo} V${r.arriba + radio} A${radio} ${radio} 0 0 1 ${r.der} ${r.arriba + radio} V${r.abajo}`}
+      />
+    )
+  }
+
   return (
     <button type="button" className={clases.join(' ')} aria-label={etiqueta} onClick={abrir}>
-      <div className="lc-escena" aria-hidden="true" style={{ '--A': A, '--cinta-y': CINTA_Y, '--cinta-rot': `${-CINTA_ROT_GRADOS}deg` }}>
+      <div
+        className="lc-escena"
+        aria-hidden="true"
+        style={{ '--A': ASPECTO_TARJETA, '--cinta-y': CINTA_Y, '--cinta-ancho': CINTA.ancho, '--cinta-alto': CINTA.alto, '--cinta-rot': `${CINTA.rotacion}deg` }}
+      >
         <div className="lc-par">
           <div className="lc-tarjeta">
             <div className="lc-tapa">
               <div className="lc-cara lc-frente">
-                {papel && <img className="lc-papel" src={papel} alt="" />}
-                <div className="lc-arco" />
-                <p className="lc-monograma">
-                  <span>{evento.iniciales[0]}</span>
-                  <span>{evento.iniciales[1]}</span>
+                {papel && <img className="lc-papel" src={papel} alt="" decoding="async" />}
+
+                <svg className="lc-arco" viewBox="0 0 390 844" aria-hidden="true" focusable="false">
+                  <g className="lc-arco__sombra" transform="translate(1.4 1.4)">
+                    {arco(ARCO.exterior)}
+                    {arco(ARCO.interior)}
+                  </g>
+                  <g className="lc-arco__luz">
+                    {arco(ARCO.exterior)}
+                    {arco(ARCO.interior)}
+                  </g>
+                </svg>
+
+                <p className="lc-monograma lc-monograma--c" style={{ '--x': monograma.c.x, '--y': monograma.c.y }}>
+                  {evento.iniciales[0]}
                 </p>
-                <p className="lc-nombre lc-nombre--1">{a}</p>
-                <p className="lc-conector">{tema.textos.conector}</p>
-                <p className="lc-nombre lc-nombre--2">{b}</p>
-                <p className="lc-fecha">
-                  <i /> <span>{fechaCorta(evento.fecha)}</span> <i />
+                <p className="lc-monograma lc-monograma--j" style={{ '--x': monograma.j.x, '--y': monograma.j.y }}>
+                  {evento.iniciales[1]}
+                </p>
+
+                <p className="lc-nombre" style={{ '--y': tn.linea1 }}>
+                  {a} <span className="lc-conector">{tema.textos.conector}</span>
+                </p>
+                <p className="lc-nombre" style={{ '--y': tn.linea2 }}>
+                  {b}
+                </p>
+
+                <div className="lc-filete" style={{ '--y': filete.y }}>
+                  <i />
+                  <b />
+                  <i />
+                </div>
+                <p className="lc-fecha" style={{ '--y': fecha.y }}>
+                  {fechaCorta(evento.fecha)}
                 </p>
               </div>
-              <div className="lc-cara lc-dorso">{papel && <img className="lc-papel" src={papel} alt="" />}</div>
+              <div className="lc-cara lc-dorso">{papel && <img className="lc-papel" src={papel} alt="" decoding="async" />}</div>
             </div>
 
-            <div className="lc-cinta">
-              <div className="lc-cinta__mitad lc-cinta__mitad--i" />
-              <div className="lc-cinta__mitad lc-cinta__mitad--d" />
-            </div>
+            {tul && (
+              <div className="lc-pieza lc-tul" style={estilo(TUL)}>
+                <img src={tul} alt="" decoding="async" />
+              </div>
+            )}
+
+            {cinta && (
+              <div className="lc-cinta">
+                <img className="lc-cinta__mitad lc-cinta__mitad--i" src={cinta} alt="" decoding="async" />
+                <img className="lc-cinta__mitad lc-cinta__mitad--d" src={cinta} alt="" decoding="async" />
+              </div>
+            )}
+
+            {PERLAS.map((p, i) => {
+              const src = tema.assets[p.imagen]
+              return (
+                src && (
+                  <div key={i} className="lc-pieza lc-perla" style={estilo(p)}>
+                    <img src={src} alt="" decoding="async" />
+                  </div>
+                )
+              )
+            })}
 
             <div className="lc-sello-sombra" />
             {sello ? (
-              <img className="lc-sello" src={sello} alt="" />
+              <img className="lc-sello" src={sello} alt="" decoding="async" />
             ) : (
               <div className="lc-sello lc-sello--css">
                 <span>
@@ -82,23 +145,14 @@ export default function PortadaCSS({ evento, tema, onAbierta }) {
               </div>
             )}
 
-            {RAMAS.map((r) => {
-              const src = tema.assets[r.nombre]
-              if (!src) return null
-              // La rama se ancla por su centro (x, y de composicion.js)
-              const pos = {
-                left: `${r.x * 100}%`,
-                top: `${r.y * 100}%`,
-                '--dx': r.x < 0.5 ? -0.7 : 0.7,
-                '--z': r.z,
-                '--ancho': r.ancho,
-                '--opacidad': r.opacidad,
-                '--giro': `rotate(${r.rotacion}deg) scaleX(${r.espejada ? -1 : 1})`,
-              }
+            {FLORES.map((f) => {
+              const src = tema.assets[f.imagen]
               return (
-                <div key={r.nombre} className="lc-rama" style={pos}>
-                  <img src={src} alt="" />
-                </div>
+                src && (
+                  <div key={f.nombre} className="lc-pieza lc-flor" style={estilo(f, { '--sx': f.salida[0], '--sy': f.salida[1] })}>
+                    <img src={src} alt="" decoding="async" />
+                  </div>
+                )
               )
             })}
           </div>

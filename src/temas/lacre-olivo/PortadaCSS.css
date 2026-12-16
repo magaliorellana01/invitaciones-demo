@@ -1,8 +1,11 @@
-/* Portada en HTML/CSS (comparación con la 3D). Medidas en múltiplos del alto de la tarjeta (--h).
-   Tiempos de la apertura = composicion.js: sello 0–0,7 s, cinta 0,3–1 s, tapa 0,8–2 s. */
+/* Portada por defecto (HTML/CSS). --h = alto de la tarjeta, --w = ancho, --u = 1 % del ancho.
+   Posiciones y tamaños de las piezas: composicion.js. Tiempos de la apertura: sello 0–0,7 s,
+   cinta/tul/perlas 0,3–1 s, tapa y flores 0,8–2 s. */
 
 .lc-escena {
-  --h: min(94cqh, calc(94cqw / var(--A)));
+  --h: min(100cqh, calc(100cqw / var(--A)));
+  --w: calc(var(--h) * var(--A));
+  --u: calc(var(--w) / 100);
   position: absolute;
   inset: 0;
   container-type: size;
@@ -54,125 +57,135 @@
 /* ---- frente: arco, monograma, nombres y fecha ---- */
 .lc-arco {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 6%;
-  bottom: 6.5%;
-  border: 2px solid color-mix(in srgb, var(--t-texto) 14%, transparent);
-  border-radius: 999px 999px 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.lc-arco::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--h) * 0.0101);
-  border: 1px solid color-mix(in srgb, var(--t-texto) 14%, transparent);
-  border-radius: 999px 999px 0 0;
+.lc-arco path {
+  fill: none;
+  stroke-width: 1.5;
 }
+.lc-arco__luz path {
+  stroke: white;
+  stroke-opacity: 0.95;
+}
+.lc-arco__sombra path {
+  stroke: var(--t-texto);
+  stroke-opacity: 0.16;
+}
+
 .lc-frente p {
+  position: absolute;
+  left: calc(var(--x, 50) * 1%);
+  top: calc(var(--y) * 1%);
+  margin: 0;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  line-height: 1;
+}
+.lc-monograma {
+  font-family: var(--t-fuente-script);
+  font-size: calc(var(--u) * 30.26);
+  color: var(--t-oliva-oscuro);
+  text-shadow: calc(var(--u) * 0.385) calc(var(--u) * 0.385) 0 var(--t-dorado);
+}
+.lc-nombre {
+  font-family: var(--t-fuente-texto);
+  font-weight: 600;
+  font-size: calc(var(--u) * 5.9);
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  text-transform: uppercase;
+  color: var(--t-texto);
+}
+.lc-conector {
+  font-family: var(--t-fuente-script);
+  font-weight: 400;
+  font-size: calc(var(--u) * 8.6);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--t-oliva);
+}
+.lc-fecha {
+  font-family: var(--t-fuente-texto);
+  font-weight: 600;
+  font-size: calc(var(--u) * 4.8);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: var(--t-texto);
+}
+
+/* Filete dorado con una perlita al centro */
+.lc-filete {
   position: absolute;
   left: 0;
   right: 0;
-  margin: 0;
-  text-align: center;
-  transform: translateY(-50%);
-  line-height: 1;
-  color: var(--t-texto);
-}
-.lc-monograma {
-  top: 27%;
-  display: flex;
-  justify-content: center;
-  font-family: var(--t-fuente-script);
-  font-size: calc(var(--h) * 0.135);
-  color: var(--t-dorado) !important;
-}
-.lc-monograma span + span {
-  margin-left: -0.12em;
-}
-.lc-nombre {
-  font-weight: 500;
-  font-size: calc(var(--h) * 0.03);
-  letter-spacing: calc(var(--h) * 0.012);
-  padding-left: calc(var(--h) * 0.012);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.lc-nombre--1 {
-  top: 43.5%;
-}
-.lc-nombre--2 {
-  top: 51.7%;
-}
-.lc-conector {
-  top: 47.5%;
-  font-style: italic;
-  font-weight: 500;
-  font-size: calc(var(--h) * 0.032);
-}
-.lc-fecha {
-  top: 57.8%;
+  top: calc(var(--y) * 1%);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--h) * 0.016);
-  font-weight: 500;
-  font-size: calc(var(--h) * 0.022);
-  letter-spacing: calc(var(--h) * 0.006);
+  gap: calc(var(--u) * 7.1);
+  transform: translateY(-50%);
 }
-.lc-fecha i {
-  position: relative;
-  width: calc(var(--h) * 0.046);
+.lc-filete i {
+  width: calc(var(--u) * 15.8);
   height: 1px;
   background: var(--t-dorado);
 }
-.lc-fecha i::after {
-  content: "";
+.lc-filete b {
   position: absolute;
-  top: -2px;
-  width: 5px;
-  height: 5px;
+  width: calc(var(--u) * 1.6);
+  height: calc(var(--u) * 1.6);
   border-radius: 50%;
-  background: var(--t-dorado);
-}
-.lc-fecha i:first-child::after {
-  left: calc(var(--h) * -0.014);
-}
-.lc-fecha i:last-child::after {
-  right: calc(var(--h) * -0.014);
+  background: radial-gradient(circle at 35% 30%, white, var(--t-beige) 80%);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--t-texto) 30%, transparent);
 }
 
-/* ---- cinta, en dos mitades que se tocan en el centro ---- */
+/* ---- piezas sueltas: flores, tul y perlas (posición en composicion.js) ---- */
+.lc-pieza {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--ancho) * 1%);
+  opacity: var(--op);
+  pointer-events: none;
+  transform: translateZ(calc(var(--h) * var(--z) / 100)) translate(-50%, -50%) rotate(calc(var(--rot) * 1deg));
+}
+.lc-pieza img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.lc-flor img {
+  filter: drop-shadow(0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) color-mix(in srgb, var(--t-texto) 30%, transparent));
+}
+.lc-perla img {
+  filter: drop-shadow(0 calc(var(--u) * 0.5) calc(var(--u) * 0.8) color-mix(in srgb, var(--t-texto) 30%, transparent));
+}
+
+/* ---- cinta en diagonal, por el centro del sello; dos mitades que se separan ---- */
 .lc-cinta {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--cinta-y) * 100% - 3.75%);
-  height: 7.5%;
-  transform: translateZ(calc(var(--h) * 0.009)) rotate(var(--cinta-rot));
+  left: 50%;
+  top: calc(var(--cinta-y) * 100%);
+  width: calc(var(--cinta-ancho) * 1%);
+  height: calc(var(--cinta-alto) * var(--u));
+  transform: translateZ(calc(var(--h) * 0.009)) translate(-50%, -50%) rotate(var(--cinta-rot));
 }
 .lc-cinta__mitad {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 54.3%;
-  background: linear-gradient(
-    to bottom,
-    var(--t-beige),
-    var(--t-fondo) 8%,
-    var(--t-texto-claro) 30%,
-    var(--t-fondo) 50%,
-    var(--t-texto-claro) 72%,
-    var(--t-fondo) 92%,
-    var(--t-beige)
-  );
-  border-block: 1px solid var(--t-beige);
-  box-shadow: 0 calc(var(--h) * 0.004) calc(var(--h) * 0.01) color-mix(in srgb, var(--t-texto) 30%, transparent);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: drop-shadow(0 calc(var(--u) * 0.7) calc(var(--u) * 1.2) color-mix(in srgb, var(--t-texto) 28%, transparent));
 }
 .lc-cinta__mitad--i {
-  left: -4.3%;
+  clip-path: inset(-40% 50% -40% 0);
 }
 .lc-cinta__mitad--d {
-  right: -4.3%;
+  clip-path: inset(-40% 0 -40% 50%);
 }
 
 /* ---- sello ---- */
@@ -183,8 +196,9 @@
   top: calc(var(--cinta-y) * 100%);
 }
 .lc-sello {
-  width: calc(var(--h) * 0.24);
-  height: calc(var(--h) * 0.24);
+  /* mismo tamaño que antes (la tarjeta ahora es un 6 % más grande) */
+  width: calc(var(--h) * 0.2256);
+  height: calc(var(--h) * 0.2256);
   transform: translate(-50%, -50%) translateZ(calc(var(--h) * 0.02));
   filter: drop-shadow(0 calc(var(--h) * 0.008) calc(var(--h) * 0.012) color-mix(in srgb, var(--t-texto) 45%, transparent));
 }
@@ -200,31 +214,12 @@
   height: calc(var(--h) * 0.18);
 }
 .lc-sello-sombra {
-  width: calc(var(--h) * 0.18);
-  height: calc(var(--h) * 0.18);
+  width: calc(var(--h) * 0.169);
+  height: calc(var(--h) * 0.169);
   border-radius: 50%;
   background: color-mix(in srgb, var(--t-texto) 35%, transparent);
   filter: blur(calc(var(--h) * 0.014));
   transform: translate(calc(-50% + var(--h) * 0.012), calc(-50% + var(--h) * 0.016)) translateZ(calc(var(--h) * 0.011));
-}
-
-/* ---- ramas ---- */
-.lc-rama {
-  position: absolute;
-  width: 0;
-  height: 0;
-  transform: translateZ(calc(var(--z) * var(--h)));
-}
-.lc-rama img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(var(--ancho) * var(--h));
-  max-width: none;
-  opacity: var(--opacidad);
-  transform: translate(-50%, -50%) var(--giro);
-  /* sombra muy leve: apoyada en el papel, sin flotar */
-  filter: drop-shadow(calc(var(--h) * 0.003) calc(var(--h) * 0.004) calc(var(--h) * 0.003) color-mix(in srgb, var(--t-texto) 16%, transparent));
 }
 
 /* ---- apertura ---- */
@@ -240,11 +235,15 @@
 .lo-portada--abriendo .lc-cinta__mitad--d {
   animation: lc-cinta-d 0.7s 0.3s cubic-bezier(0.45, 0, 0.55, 1) both;
 }
+.lo-portada--abriendo .lc-tul,
+.lo-portada--abriendo .lc-perla {
+  animation: lc-desvanecer 0.7s 0.3s cubic-bezier(0.45, 0, 0.55, 1) both;
+}
 .lo-portada--abriendo .lc-tapa {
   animation: lc-tapa 1.2s 0.8s cubic-bezier(0.45, 0, 0.55, 1) both;
 }
-.lo-portada--abriendo .lc-rama {
-  animation: lc-rama 1.2s 0.8s cubic-bezier(0.45, 0, 0.55, 1) both;
+.lo-portada--abriendo .lc-flor {
+  animation: lc-flor 1.2s 0.8s cubic-bezier(0.45, 0, 0.55, 1) both;
 }
 
 @keyframes lc-sello {
@@ -261,13 +260,18 @@
 }
 @keyframes lc-cinta-i {
   to {
-    transform: translateX(calc(var(--A) * var(--h) * -0.75));
+    transform: translateX(calc(var(--w) * -0.75));
     opacity: 0;
   }
 }
 @keyframes lc-cinta-d {
   to {
-    transform: translateX(calc(var(--A) * var(--h) * 0.75));
+    transform: translateX(calc(var(--w) * 0.75));
+    opacity: 0;
+  }
+}
+@keyframes lc-desvanecer {
+  to {
     opacity: 0;
   }
 }
@@ -276,9 +280,9 @@
     transform: rotateY(-110deg);
   }
 }
-@keyframes lc-rama {
+@keyframes lc-flor {
   to {
-    translate: calc(var(--dx) * var(--h)) 0;
+    translate: calc(var(--sx) * var(--w) / 100) calc(var(--sy) * var(--h) / 100);
     opacity: 0;
   }
 }
@@ -287,8 +291,10 @@
   .lc-sello,
   .lc-sello-sombra,
   .lc-cinta__mitad,
+  .lc-tul,
+  .lc-perla,
   .lc-tapa,
-  .lc-rama {
+  .lc-flor {
     animation: none !important;
   }
 }
