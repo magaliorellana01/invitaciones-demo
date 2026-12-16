@@ -95,6 +95,9 @@ const tema = {
     subtitulo: 'Nos casamos',
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
+    // Portada animada (sobre cerrado)
+    tocarSobre: 'Tocá para abrir el sobre',
+    historia: 'Algunos momentos que nos trajeron hasta acá.',
     bienvenida: '¡Queridos invitados!',
     bienvenidaCierre: 'Te esperamos para crear juntos recuerdos que nos acompañen siempre.',
     bienvenidaCierreGrupal: 'Los esperamos para crear juntos recuerdos que nos acompañen siempre.',

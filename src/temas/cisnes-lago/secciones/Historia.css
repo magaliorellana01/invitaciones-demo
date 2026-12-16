@@ -11,13 +11,16 @@
 .cl-historia__carril figure {
   flex: 0 0 100%;
   margin: 0;
+  /* marco fino */
+  padding: 10px 10px 12px;
+  border: 1px solid var(--t-beige);
+  background: var(--t-campo);
   scroll-snap-align: center;
 }
 .cl-historia__carril img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  border-radius: 8px;
   object-fit: cover;
   background: var(--t-superficie);
 }
@@ -30,4 +33,8 @@
   justify-content: center;
   gap: 14px;
   margin-top: 12px;
+}
+.cl-historia__aviso {
+  font-size: 11px;
+  color: var(--t-texto-suave);
 }

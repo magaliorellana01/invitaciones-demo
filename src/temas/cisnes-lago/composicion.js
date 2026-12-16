@@ -23,3 +23,27 @@ export const SOBRE = {
   tarjeta: { izq: 10, ancho: 80 },
   sello: { izq: 39.7, arriba: 24, ancho: 33 },
 }
+
+// ---- Portada animada (Premium y Pro) ----
+
+// Apertura, en milisegundos. Los pasos van uno detrás de otro.
+export const APERTURA = {
+  sello: 300, // el sello se levanta y se desvanece
+  solapa: 700, // la solapa gira hacia arriba (a la mitad pasa detrás de la tarjeta)
+  tarjeta: 800, // la tarjeta sube y sale del bolsillo
+  fundido: 600, // fundido de la portada
+}
+
+// La tarjeta que sale del sobre, en % del alto del sobre (negativo = por encima de su borde)
+export const TARJETA_ANIMADA = {
+  adentro: 5, // cerrado: borde superior de la tarjeta, escondida en el bolsillo
+  afuera: -112, // al final: casi entera a la vista
+  nombreArriba: 58, // dónde va el nombre del invitado (% del alto de la tarjeta), plan Pro
+}
+
+// Movimiento mientras espera: recorrido en px y duración de un ciclo en segundos
+export const AMBIENTE = {
+  cisnes: { x: 5, y: 3, ciclo: 8 },
+  nenufares: { x: 3, giro: 0.8, ciclo: 7, desfasaje: 2.6 },
+  agua: { opacidad: 0.16, ciclo: 14 },
+}

@@ -22,7 +22,8 @@ export default function Historia({ evento, tema, funciones }) {
     <section className="cl-s cl-historia" ref={raiz}>
       <div data-aparece>
         <Titulo>Nuestra historia</Titulo>
-        {evento.fotosDeEjemplo && <p className="cl-eb">Fotos de ejemplo</p>}
+        <p className="cl-p">{tema.textos.historia}</p>
+        {evento.fotosDeEjemplo && <p className="cl-eb cl-historia__aviso">Fotos de ejemplo</p>}
         <div className="cl-historia__carril" ref={carril} role="group" aria-roledescription="carrusel" aria-label="Fotos de nuestra historia" tabIndex={0}>
           {evento.galeria.map((f, i) => {
             const propia = tema.assets[`historia-${i + 1}`]

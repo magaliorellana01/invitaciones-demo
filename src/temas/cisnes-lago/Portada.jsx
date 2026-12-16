@@ -1,32 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { fechaCorta } from '../../logica/fechas.js'
-import { ALTO_ESCENA, CISNES, NENUFARES, SOBRE } from './composicion.js'
+import { ALTO_ESCENA, AMBIENTE, APERTURA, CISNES, NENUFARES, SOBRE, TARJETA_ANIMADA } from './composicion.js'
 import './Portada.css'
 
-// Portada: lago, texto, cisnes y sobre abierto. Contrato (ver README): con funciones.portadaAnimada
-// va la apertura propia del tema (todavía no diseñada); mientras tanto los 3 planes abren con fundido.
-const FUNDIDO_MS = 600
+// Portada: lago, texto, cisnes y sobre. Contrato (ver README):
+//   sin funciones.portadaAnimada: sobre abierto y fundido al tocar
+//   con funciones.portadaAnimada: ambiente, sobre cerrado y apertura (sello, solapa, tarjeta, fundido)
+// Con prefers-reduced-motion no hay ambiente ni apertura: solo el fundido.
+// nombreInvitado (opcional, plan Pro): texto escrito sobre la tarjeta que sale del sobre.
 const SALTO_DESLIZAR = 40 // px hacia arriba para contar como deslizamiento
 
 const prefiereReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function Portada({ evento, tema, funciones, onAbierta }) {
+export default function Portada({ evento, tema, funciones, onAbierta, nombreInvitado }) {
   const animada = Boolean(funciones?.portadaAnimada)
-  const [cerrando, setCerrando] = useState(false)
+  const [fase, setFase] = useState('cerrada') // cerrada | abriendo | cerrando
   const [reducido] = useState(prefiereReducido)
-  const timer = useRef(null)
+  const timers = useRef([])
   const inicioToque = useRef(null)
   const { assets, textos } = tema
   const [a, b] = evento.nombres
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const abrir = () => {
-    if (cerrando) return
-    // PREMIUM Y PRO (animada && !reducido): acá va la apertura del sobre antes del fundido
-    // (la tarjeta, .cl-sobre__tarjeta, sale del sobre).
-    setCerrando(true)
-    timer.current = setTimeout(onAbierta, FUNDIDO_MS)
+    if (fase !== 'cerrada') return // sin dobles toques
+    const antes = animada && !reducido ? APERTURA.sello + APERTURA.solapa + APERTURA.tarjeta : 0
+    setFase(antes ? 'abriendo' : 'cerrando')
+    if (antes) timers.current.push(setTimeout(() => setFase('cerrando'), antes))
+    timers.current.push(setTimeout(onAbierta, antes + APERTURA.fundido))
   }
 
   // Deslizar hacia arriba abre igual que un toque (Enter y Espacio los da el botón)
@@ -40,7 +42,10 @@ export default function Portada({ evento, tema, funciones, onAbierta }) {
   }
 
   const clases = ['cl-portada', animada ? 'cl-portada--animada' : 'cl-portada--simple']
-  if (cerrando) clases.push('cl-portada--cierre')
+  if (fase === 'abriendo') clases.push('cl-portada--abriendo')
+  if (fase === 'cerrando') clases.push('cl-portada--cierre')
+  // con la apertura completa, el sobre queda abierto mientras dura el fundido
+  if (fase === 'cerrando' && animada && !reducido) clases.push('cl-portada--abriendo')
   if (reducido) clases.push('cl-portada--rapido')
 
   const vars = {
@@ -51,7 +56,27 @@ export default function Portada({ evento, tema, funciones, onAbierta }) {
     '--sobre-ancho': SOBRE.ancho / 100,
     '--asoma': SOBRE.asoma / 100,
     '--solapa': SOBRE.solapa,
+    '--t-sello': `${APERTURA.sello}ms`,
+    '--t-solapa': `${APERTURA.solapa}ms`,
+    '--t-tarjeta': `${APERTURA.tarjeta}ms`,
+    '--t-fundido': `${APERTURA.fundido}ms`,
+    '--tarjeta-adentro': TARJETA_ANIMADA.adentro / 100,
+    '--tarjeta-afuera': TARJETA_ANIMADA.afuera / 100,
+    '--nombre-arriba': `${TARJETA_ANIMADA.nombreArriba}%`,
+    '--cisnes-x': `${AMBIENTE.cisnes.x}px`,
+    '--cisnes-y': `${AMBIENTE.cisnes.y}px`,
+    '--cisnes-ciclo': `${AMBIENTE.cisnes.ciclo}s`,
+    '--nenu-x': `${AMBIENTE.nenufares.x}px`,
+    '--nenu-giro': `${AMBIENTE.nenufares.giro}deg`,
+    '--nenu-ciclo': `${AMBIENTE.nenufares.ciclo}s`,
+    '--nenu-desfasaje': `${-AMBIENTE.nenufares.desfasaje}s`,
+    '--agua-opacidad': AMBIENTE.agua.opacidad,
+    '--agua-ciclo': `${AMBIENTE.agua.ciclo}s`,
   }
+
+  const sello = assets.sello && (
+    <img className="cl-sobre__sello" src={assets.sello} alt="" style={{ left: `${SOBRE.sello.izq}%`, top: `${SOBRE.sello.arriba}%`, width: `${SOBRE.sello.ancho}%` }} />
+  )
 
   return (
     <button
@@ -65,6 +90,7 @@ export default function Portada({ evento, tema, funciones, onAbierta }) {
     >
       {assets.lago && <img className="cl-portada__lago" src={assets.lago} alt="" decoding="async" />}
       <span className="cl-portada__velo" />
+      {animada && <span className="cl-portada__agua" />}
 
       <span className="cl-portada__texto" aria-hidden="true">
         <span className="cl-portada__titulo">{textos.titulo}</span>
@@ -102,17 +128,33 @@ export default function Portada({ evento, tema, funciones, onAbierta }) {
         </span>
 
         <span className="cl-sobre">
-          <span className="cl-sobre__cuerpo">
-            {assets['sobre-solapa'] && <img className="cl-sobre__solapa" src={assets['sobre-solapa']} alt="" />}
-            {assets['sobre-fondo'] && <img className="cl-sobre__pieza" src={assets['sobre-fondo']} alt="" />}
-            {assets.tarjeta && (
-              <img className="cl-sobre__tarjeta" src={assets.tarjeta} alt="" style={{ left: `${SOBRE.tarjeta.izq}%`, width: `${SOBRE.tarjeta.ancho}%` }} />
-            )}
-            {assets['sobre-bolsillo'] && <img className="cl-sobre__pieza" src={assets['sobre-bolsillo']} alt="" />}
-            {assets.sello && (
-              <img className="cl-sobre__sello" src={assets.sello} alt="" style={{ left: `${SOBRE.sello.izq}%`, top: `${SOBRE.sello.arriba}%`, width: `${SOBRE.sello.ancho}%` }} />
-            )}
-          </span>
+          {animada ? (
+            <span className="cl-sobre__cuerpo">
+              {assets['sobre-fondo'] && <img className="cl-sobre__pieza" src={assets['sobre-fondo']} alt="" />}
+              {/* la ventana recorta la tarjeta por debajo del sobre */}
+              <span className="cl-sobre__ventana">
+                <span className="cl-carta" style={{ left: `${SOBRE.tarjeta.izq}%`, width: `${SOBRE.tarjeta.ancho}%` }}>
+                  <span className="cl-carta__hoja">
+                    {assets.tarjeta && <img src={assets.tarjeta} alt="" />}
+                    {nombreInvitado && <span className="cl-carta__nombre">{nombreInvitado}</span>}
+                  </span>
+                </span>
+              </span>
+              {assets['sobre-bolsillo'] && <img className="cl-sobre__pieza cl-sobre__bolsillo" src={assets['sobre-bolsillo']} alt="" />}
+              {assets['sobre-solapa'] && <img className="cl-sobre__tapa" src={assets['sobre-solapa']} alt="" />}
+              {sello}
+            </span>
+          ) : (
+            <span className="cl-sobre__cuerpo">
+              {assets['sobre-solapa'] && <img className="cl-sobre__solapa" src={assets['sobre-solapa']} alt="" />}
+              {assets['sobre-fondo'] && <img className="cl-sobre__pieza" src={assets['sobre-fondo']} alt="" />}
+              {assets.tarjeta && (
+                <img className="cl-sobre__tarjeta" src={assets.tarjeta} alt="" style={{ left: `${SOBRE.tarjeta.izq}%`, width: `${SOBRE.tarjeta.ancho}%` }} />
+              )}
+              {assets['sobre-bolsillo'] && <img className="cl-sobre__pieza" src={assets['sobre-bolsillo']} alt="" />}
+              {sello}
+            </span>
+          )}
         </span>
       </span>
 
@@ -120,7 +162,7 @@ export default function Portada({ evento, tema, funciones, onAbierta }) {
         <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.2">
           <path d="M1 1l10 8 10-8" />
         </svg>
-        {textos.tocar}
+        {animada ? textos.tocarSobre : textos.tocar}
       </span>
     </button>
   )

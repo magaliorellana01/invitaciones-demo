@@ -17,8 +17,8 @@ export default function CuentaRegresiva({ evento, funciones }) {
   const unidades = [
     ['días', dias],
     ['horas', horas],
-    ['min', minutos],
-    ['seg', segundos],
+    ['minutos', minutos],
+    ['segundos', segundos],
   ]
 
   return (

@@ -1,18 +1,41 @@
 .cl-programa__lista {
-  max-width: 260px;
-  margin: 0 auto;
+  width: fit-content;
+  min-width: 220px;
+  margin: 6px auto 0;
   padding: 0;
   list-style: none;
   text-align: left;
 }
 .cl-programa__lista li {
   display: flex;
+  align-items: center;
   gap: 18px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--t-linea);
 }
-.cl-programa__lista b {
-  min-width: 48px;
-  font-weight: 600;
+.cl-programa__lista li + li {
+  margin-top: 18px;
+}
+.cl-programa__lista .cl-programa__ramita {
+  flex: none;
+  width: 36px;
+  height: 18px;
+  margin: 0;
+}
+.cl-programa__dato {
+  display: block;
+  padding: 2px 0 2px 20px;
+  border-left: 1px solid var(--t-beige);
+}
+.cl-programa__dato b {
+  display: block;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums;
   color: var(--t-oliva-oscuro);
+}
+.cl-programa__dato span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
