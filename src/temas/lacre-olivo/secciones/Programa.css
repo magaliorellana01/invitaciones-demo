@@ -1,0 +1,49 @@
+.lo-programa {
+  padding-top: 20px;
+}
+.lo-programa__oval {
+  padding-top: 90px;
+}
+/* Línea de tiempo vertical con puntos perla */
+.lo-programa__lista {
+  position: relative;
+  max-width: 240px;
+  margin: 16px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.lo-programa__lista::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 1px;
+  background: color-mix(in srgb, var(--t-texto-claro) 55%, transparent);
+}
+.lo-programa__lista li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0 0 20px 34px;
+}
+.lo-programa__lista li:last-child {
+  padding-bottom: 0;
+}
+.lo-programa__lista li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, white, var(--t-perla-1) 60%, var(--t-perla-2));
+}
+.lo-programa__lista b {
+  min-width: 48px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}

@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import Extras from './Extras.jsx'
 import './tema.css'
 
 // Assets opcionales del tema (jpg, webp o png): papel, pared, rama-1..3, sello, cinta, tul, lugar (foto de la recepción), flores-esquina/vertical/abajo, perla-1..3 y miniatura (la usa el catálogo).
@@ -13,6 +14,10 @@ const buscar = (nombre) => {
   const hallado = Object.entries(archivos).find(([ruta]) => re.test(ruta))
   return hallado ? hallado[1] : null
 }
+
+// Música de fondo opcional (plan Premium): assets/musica.mp3 (o .m4a/.ogg). Si no existe, no hay botón de música.
+const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg}', { eager: true, query: '?url', import: 'default' })
+const musica = Object.values(audios)[0] ?? null
 
 // Pide las imágenes más pesadas de la portada en paralelo con el JS de la portada
 const precargarImagenes = (urls) => {
@@ -43,8 +48,13 @@ const tema = {
     return import('./PortadaCSS.jsx')
   }),
   // Una entrada por id de sección usado por cualquiera de los planes.
+  // Componente fijo fuera de las secciones (botón de música). Props: evento, tema, funciones, abierta.
+  Extras,
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
@@ -60,6 +70,8 @@ const tema = {
     cinta: buscar('cinta'),
     tul: buscar('tul'),
     miniatura: buscar('miniatura'),
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6].map((n) => [`historia-${n}`, buscar(`historia-${n}`)])), // fotos de Historia (opcionales)
+    musica,
     lugar: buscar('lugar'), // foto de la recepción (opcional; si no está se usa salon)
     salon: buscar('salon'),
     hortensias: buscar('hortensias'),

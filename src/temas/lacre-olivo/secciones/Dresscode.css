@@ -36,3 +36,39 @@
 .lo-dresscode__ramita {
   color: var(--t-oliva);
 }
+
+/* ---- Íconos de vestimenta (plan Premium) ---- */
+.lo-dresscode__iconos {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin: 16px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.lo-dresscode__iconos li {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.lo-dresscode__icono {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 8px;
+  border: 1px solid var(--t-beige);
+  border-radius: 50%;
+  background: var(--t-crema-2);
+  color: var(--t-oliva-oscuro);
+  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--t-sombra) 35%, transparent);
+}
+.lo-dresscode__detalle {
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}

@@ -22,6 +22,13 @@ export const DECORACIONES = {
     tulAbajo: { der: -120, abajo: 10, ancho: 420, giro: -10, opacidad: 0.75 },
     hortensias: { izq: -36, abajo: -24, ancho: 220, z: 2 },
   },
+  cuentaRegresiva: {
+    perlaGrande: { der: 46, arriba: 30, ancho: 14 },
+    perlaChica: { izq: 40, arriba: 120, ancho: 11 },
+  },
+  programa: {
+    flores: { der: -20, arriba: -20, alto: 190, giro: -20, z: 3 },
+  },
   dresscode: {
     flores: { der: -24, arriba: 10, alto: 200, giro: 14, z: 3 },
   },

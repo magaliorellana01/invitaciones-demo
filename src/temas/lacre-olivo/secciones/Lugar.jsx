@@ -1,5 +1,8 @@
+import { linkCalendario } from '../../../logica/calendario.js'
+import { useAparecer } from '../../../logica/useAparecer.js'
 import Decoracion from '../Decoracion.jsx'
 import { DECORACIONES } from '../decoraciones.js'
+import { useRef } from 'react'
 import Ramita from '../Ramita.jsx'
 import './base.css'
 import './Lugar.css'
@@ -13,9 +16,9 @@ function IconoUbicacion() {
   )
 }
 
-function Ficha({ etiqueta, hora, nombre, direccion, mapsUrl, de, borde }) {
+function Ficha({ etiqueta, hora, nombre, direccion, mapsUrl, de, borde, calendario }) {
   return (
-    <>
+    <div data-aparece>
       <p className="lo-eb">
         {etiqueta} · {hora} h
       </p>
@@ -33,17 +36,43 @@ function Ficha({ etiqueta, hora, nombre, direccion, mapsUrl, de, borde }) {
       >
         Cómo llegar <span aria-hidden="true">→</span>
       </a>
-    </>
+      {calendario && (
+        <div className="lo-lugar__agendar">
+          <a
+            className="lo-btn lo-btn--borde"
+            href={calendario}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Agendar en el calendario de Google (se abre en una pestaña nueva)"
+          >
+            Agendar en el calendario <span aria-hidden="true">＋</span>
+          </a>
+        </div>
+      )}
+    </div>
   )
 }
 
-export default function Lugar({ evento, tema }) {
+export default function Lugar({ evento, tema, funciones }) {
   const { ceremonia, recepcion } = evento
   const d = DECORACIONES.lugar
   const foto = tema.assets.lugar ?? tema.assets.salon
+  const raiz = useRef(null)
+  useAparecer(raiz, funciones?.animaciones)
+  const [a, b] = evento.nombres
+  const calendario = funciones?.calendario
+    ? linkCalendario({
+        titulo: `Boda de ${a} ${tema.textos.conector} ${b}`,
+        fecha: evento.fecha,
+        horaInicio: evento.ceremonia.hora,
+        horaFin: evento.finFiesta,
+        lugar: `${recepcion.lugar}, ${recepcion.direccion}, ${recepcion.localidad}`,
+        detalles: `Ceremonia: ${evento.ceremonia.lugar} (${evento.ceremonia.hora} h). Recepción: ${recepcion.lugar} (${recepcion.hora} h).`,
+      })
+    : null
 
   return (
-    <section className="lo-s lo-lugar">
+    <section className="lo-s lo-lugar" ref={raiz}>
       <Decoracion tipo="tul" src={tema.assets.tul} d={d.tulArriba} />
 
       <svg className="lo-lugar__ola" viewBox="0 0 390 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -52,7 +81,7 @@ export default function Lugar({ evento, tema }) {
 
       <div className="lo-oliva">
         <Ramita corta className="lo-lugar__ramita" />
-        <h2 className="lo-lugar__titulo">
+        <h2 className="lo-lugar__titulo" data-aparece>
           <span className="lo-lugar__donde">Dónde</span>
           <span className="lo-titulo lo-lugar__nos">nos encontramos</span>
         </h2>
@@ -79,6 +108,7 @@ export default function Lugar({ evento, tema }) {
           direccion={`${recepcion.direccion}, ${recepcion.localidad}`}
           mapsUrl={recepcion.mapsUrl}
           de="a la recepción"
+          calendario={calendario}
         />
         <div className="lo-lugar__sep" aria-hidden="true">
           <i />❦<i />

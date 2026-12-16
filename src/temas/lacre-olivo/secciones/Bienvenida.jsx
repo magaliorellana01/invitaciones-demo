@@ -1,19 +1,23 @@
 import { fechaLarga } from '../../../logica/fechas.js'
+import { useRef } from 'react'
+import { useAparecer } from '../../../logica/useAparecer.js'
 import Decoracion from '../Decoracion.jsx'
 import { DECORACIONES } from '../decoraciones.js'
 import Ramita from '../Ramita.jsx'
 import './base.css'
 import './Bienvenida.css'
 
-export default function Bienvenida({ evento, tema }) {
+export default function Bienvenida({ evento, tema, funciones }) {
+  const raiz = useRef(null)
+  useAparecer(raiz, funciones?.animaciones)
   const d = DECORACIONES.bienvenida
 
   return (
-    <section className="lo-s lo-bienvenida">
+    <section className="lo-s lo-bienvenida" ref={raiz}>
       <Decoracion tipo="flor" src={tema.assets['flores-esquina']} d={d.flores} />
       <Decoracion tipo="tul" src={tema.assets.tul} d={d.tul} />
 
-      <div className="lo-arco">
+      <div className="lo-arco" data-aparece>
         <h2 className="lo-titulo">
           Queridos
           <br />

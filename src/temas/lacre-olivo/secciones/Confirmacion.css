@@ -25,3 +25,9 @@
 .lo-confirmacion__pie span {
   opacity: 0.85;
 }
+
+.lo-confirmacion__enlaces {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}

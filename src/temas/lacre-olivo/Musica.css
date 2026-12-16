@@ -1,0 +1,22 @@
+/* Fijo abajo a la derecha de la columna (la columna mide hasta 460 px y está centrada) */
+[data-tema="lacre-olivo"] .lo-musica {
+  position: fixed;
+  right: max(16px, calc(50vw - 230px + 16px));
+  bottom: 20px;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--t-beige);
+  border-radius: 50%;
+  background: var(--t-crema-2);
+  color: var(--t-oliva-oscuro);
+  cursor: pointer;
+  box-shadow: 0 10px 20px -8px color-mix(in srgb, var(--t-sombra) 50%, transparent);
+}
+[data-tema="lacre-olivo"] .lo-musica:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}

@@ -74,11 +74,12 @@ export default function Demo() {
           )
         }
       >
+        {tema.Extras && <tema.Extras evento={demoBoda} tema={tema} funciones={plan.funciones} abierta={abierta} />}
         <Suspense fallback={<Cargando />}>
           {plan.secciones.map((id) => {
             const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
             return Seccion ? (
-              <Seccion key={id} evento={demoBoda} tema={tema} />
+              <Seccion key={id} evento={demoBoda} tema={tema} funciones={plan.funciones} />
             ) : (
               <SeccionFaltante key={id} id={id} tema={tema} />
             )

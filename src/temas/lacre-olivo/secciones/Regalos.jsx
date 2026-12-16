@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { copiarTexto } from '../../../logica/copiar.js'
+import { useAparecer } from '../../../logica/useAparecer.js'
 import Decoracion from '../Decoracion.jsx'
 import { DECORACIONES } from '../decoraciones.js'
 import './base.css'
@@ -7,7 +8,9 @@ import './Regalos.css'
 
 const MS_AVISO = 2500
 
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
+  const raiz = useRef(null)
+  useAparecer(raiz, funciones?.animaciones)
   const d = DECORACIONES.regalos
   // null | 'copiado' | 'error'
   const [aviso, setAviso] = useState(null)
@@ -23,10 +26,10 @@ export default function Regalos({ evento, tema }) {
   }
 
   return (
-    <section className="lo-s lo-regalos">
+    <section className="lo-s lo-regalos" ref={raiz}>
       <Decoracion tipo="flor" src={tema.assets['flores-esquina']} d={d.flores} />
 
-      <div className="lo-oval">
+      <div className="lo-oval" data-aparece>
         <h2 className="lo-titulo">Nuestro regalo</h2>
         <p className="lo-p lo-regalos__texto">{evento.fraseRegalos}</p>
         <p className="lo-regalos__alias">{evento.alias}</p>

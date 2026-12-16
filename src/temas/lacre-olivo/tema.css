@@ -11,6 +11,9 @@
   --t-texto-claro: #f6f1e8;
   --t-crema-2: #fbf8f2; /* paneles de las secciones (un poco más claro que --t-fondo) */
   --t-filete: #c9a964; /* filete dorado de los separadores */
+  --t-fondo-3: #efe8db; /* fondo de fotos que no llenan el marco */
+  --t-perla-1: #ece3d2; /* puntos perla de la línea de tiempo */
+  --t-perla-2: #c9b89a;
   --t-sombra: #282d1e; /* base de todas las sombras (se mezcla con transparencia) */
 
   /* Degradado dorado metálico del monograma de la portada */

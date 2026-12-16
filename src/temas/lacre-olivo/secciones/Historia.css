@@ -1,0 +1,94 @@
+.lo-historia {
+  padding-top: 34px;
+  text-align: center;
+  color: var(--t-texto);
+}
+.lo-historia__aviso {
+  margin: 6px auto 12px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lo-historia__carril {
+  display: flex;
+  gap: 16px;
+  padding: 10px 40px 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lo-historia__carril::-webkit-scrollbar {
+  display: none;
+}
+.lo-historia__carril:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: -3px;
+}
+.lo-historia__carril figure {
+  flex: 0 0 240px;
+  margin: 0;
+  scroll-snap-align: center;
+  text-align: center;
+}
+.lo-historia__carril img {
+  display: block;
+  width: 240px;
+  height: 300px;
+  border: 6px solid var(--t-crema-2);
+  border-radius: 120px 120px 10px 10px;
+  object-fit: cover;
+  box-shadow: 0 14px 24px -12px color-mix(in srgb, var(--t-sombra) 45%, transparent);
+}
+.lo-historia__carril .lo-historia__foto--contener {
+  object-fit: contain;
+  background: var(--t-fondo-3);
+}
+.lo-historia__carril figcaption {
+  margin-top: 8px;
+  font-family: var(--t-fuente-script);
+  font-size: 24px;
+  color: var(--t-oliva-oscuro);
+}
+
+/* Flechas y puntitos */
+.lo-historia__control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: -10px 0; /* las flechas miden 36 px: se compensa para no estirar la sección */
+}
+.lo-historia__puntos {
+  display: flex;
+  gap: 8px;
+}
+.lo-historia__puntos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-beige);
+}
+.lo-historia__puntos i.on {
+  background: var(--t-oliva-oscuro);
+}
+.lo-historia__flecha {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 0 3px;
+  border: 1px solid var(--t-beige);
+  border-radius: 50%;
+  background: var(--t-crema-2);
+  color: var(--t-oliva-oscuro);
+  font: 500 24px/1 var(--t-fuente-texto);
+  cursor: pointer;
+}
+.lo-historia__flecha:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.lo-historia__flecha:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}

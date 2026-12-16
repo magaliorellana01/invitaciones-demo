@@ -1,0 +1,47 @@
+.lo-cuenta {
+  padding: 34px 0 20px;
+  text-align: center;
+  color: var(--t-texto);
+}
+.lo-cuenta__titulo {
+  margin: 0;
+  font-weight: 500;
+}
+.lo-cuenta__pre {
+  display: block;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.lo-cuenta__faltan {
+  display: block;
+  font-size: 40px;
+}
+.lo-cuenta__tarjetas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+.lo-cuenta__tarjeta {
+  width: 66px;
+  padding: 12px 0 8px;
+  border: 1px solid var(--t-beige);
+  border-radius: 14px;
+  background: var(--t-crema-2);
+  text-align: center;
+  box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--t-sombra) 35%, transparent);
+}
+.lo-cuenta__tarjeta b {
+  display: block;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums; /* las cifras no saltan al cambiar */
+}
+.lo-cuenta__tarjeta span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.lo-cuenta__ramita {
+  color: var(--t-oliva);
+}
