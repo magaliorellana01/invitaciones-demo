@@ -51,6 +51,8 @@ Los planes comparten el diseño de cada tema; cambian la experiencia: secciones,
 4. Rediseñá la portada (ver el contrato más abajo) y cada `secciones/*.jsx` (y sus `.css`, con clases prefijadas y scopeadas al tema).
 5. Registralo en `src/temas/index.js`.
 
+**Hoja base:** si las secciones del tema comparten estilos (`secciones/base.css`), importala desde `tema.js`, después de `tema.css` (como `lacre-olivo`). Así se carga siempre antes que los estilos de cada sección y el resultado no depende del orden en que el build arma las hojas cuando hay varios temas.
+
 ### Contrato de la portada
 
 Toda portada recibe las props `evento`, `tema`, `funciones` y `onAbierta` (se llama cuando terminó de ocultarse) y **tiene que tener las dos versiones**, según `funciones.portadaAnimada`:

@@ -1,20 +1,27 @@
-.cl-bienvenida__cisnes {
-  display: block;
-  width: 78%;
-  height: auto;
-  aspect-ratio: 1100 / 471;
-  margin: 0 auto 8px;
+.cl-s.cl-bienvenida {
+  padding-top: 52px;
+}
+.cl-bienvenida .cl-script {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 10.4vw, 43px);
+  white-space: nowrap;
+}
+.cl-bienvenida .cl-p {
+  margin-bottom: 20px;
+}
+.cl-bienvenida .cl-ramita--filete {
+  margin: 30px auto 0;
 }
 .cl-bienvenida__acceso {
-  margin-top: 22px;
-  padding: 20px;
-  border-block: 1px solid var(--t-linea);
+  margin-top: 8px;
+  padding: 18px;
+  border: 1px solid var(--t-linea);
 }
 .cl-bienvenida__acceso p {
   margin: 0;
 }
 .cl-bienvenida__lugar {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -26,8 +33,4 @@
 .cl-bienvenida__invitado {
   font-size: 22px;
   font-weight: 600;
-}
-.cl-bienvenida__acceso .cl-bienvenida__fecha {
-  margin-top: 10px;
-  color: var(--t-texto-suave);
 }

@@ -25,9 +25,11 @@
   outline: 3px solid var(--t-dorado-claro);
   outline-offset: -6px;
 }
+.cl-portada span {
+  display: block;
+}
 .cl-portada > span {
   position: relative;
-  display: block;
 }
 .cl-portada__lago,
 .cl-portada > .cl-portada__velo {
@@ -39,107 +41,173 @@
 .cl-portada__lago {
   object-fit: cover;
 }
-/* Velo oscuro: más cargado detrás del texto, suave abajo para que se vea el agua */
+/* Velo verde: detrás del texto (arriba y centro); el agua de abajo queda casi limpia */
 .cl-portada > .cl-portada__velo {
   background: linear-gradient(
-    color-mix(in srgb, var(--t-sombra) 58%, transparent),
-    color-mix(in srgb, var(--t-sombra) 66%, transparent) 30%,
-    color-mix(in srgb, var(--t-sombra) 64%, transparent) 60%,
-    color-mix(in srgb, var(--t-sombra) 34%, transparent)
+    color-mix(in srgb, var(--t-sombra) 56%, transparent),
+    color-mix(in srgb, var(--t-sombra) 68%, transparent) 26%,
+    color-mix(in srgb, var(--t-sombra) 56%, transparent) 46%,
+    color-mix(in srgb, var(--t-sombra) 14%, transparent) 62%,
+    color-mix(in srgb, var(--t-sombra) 46%, transparent)
   );
 }
 
 .cl-portada > .cl-portada__texto {
   display: flex;
+  flex: none;
   flex-direction: column;
   align-items: center;
-  margin-top: 5cqh;
+  width: 100%;
+  margin-top: 4.5cqh;
   padding: 0 16px;
-  text-shadow: 0 1px 8px color-mix(in srgb, var(--t-sombra) 70%, transparent);
+  text-shadow:
+    0 1px 2px color-mix(in srgb, var(--t-sombra) 55%, transparent),
+    0 0 18px color-mix(in srgb, var(--t-sombra) 55%, transparent);
 }
 .cl-portada__titulo {
   font-family: var(--t-fuente-script);
-  font-size: min(15cqw, 8.6cqh);
+  font-size: min(15cqw, 8cqh);
   line-height: 1.15;
+  white-space: nowrap;
 }
 .cl-portada__sub {
-  margin-top: 1cqh;
-  font-size: min(4cqw, 2.2cqh);
+  margin-top: 1.2cqh;
+  font-size: min(3.8cqw, 2.1cqh);
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
 }
 .cl-portada__linea {
-  width: 64px;
+  width: 44px;
   height: 1px;
-  margin: 1.8cqh 0;
-  background: var(--t-dorado-claro);
+  margin: 1.4cqh 0;
+  background: var(--t-blanco-texto);
 }
 .cl-portada__nombres {
-  display: flex;
-  flex-direction: column;
-  font-size: min(8cqw, 4.2cqh);
+  font-size: min(9cqw, 4.6cqh);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: 0.18em;
+  line-height: 1.02;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .cl-portada__y {
   font-family: var(--t-fuente-script);
-  font-size: 1.35em;
-  line-height: 1;
+  font-size: 1.1em;
   letter-spacing: 0;
   text-transform: none;
   color: var(--t-dorado-claro);
 }
 .cl-portada__fecha {
-  margin-top: 1.8cqh;
-  font-size: min(4.8cqw, 2.6cqh);
+  margin-top: 1.4cqh;
+  font-size: min(4.8cqw, 2.5cqh);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
 }
 .cl-portada__lugar {
-  margin-top: 0.4cqh;
-  font-size: min(4.2cqw, 2.3cqh);
-  font-style: italic;
-  font-weight: 500;
+  margin-top: 0.3cqh;
+  font-size: min(3.5cqw, 1.9cqh);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-/* ---- Sobre cerrado (piezas de 900 x 600; la solapa, 900 x 371 con el pliegue en y=367) ---- */
-.cl-portada > .cl-sobre {
+/* ---- Escena: cisnes, nenúfares y sobre ---- */
+.cl-portada > .cl-escena {
+  container-type: size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+.cl-escena > .cl-estanque {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 0;
+}
+.cl-nenufares {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+}
+.cl-nenufares--espejado {
+  transform: scaleX(-1);
+}
+.cl-estanque > .cl-cisnes {
+  position: relative;
+  z-index: 2;
+  width: calc(min(100cqw, 100cqh / var(--alto-escena)) * var(--cisnes-ancho));
+  margin-bottom: calc(min(100cqw, 100cqh / var(--alto-escena)) * var(--separacion));
+}
+.cl-cisnes img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1100 / 471;
+}
+.cl-cisnes__reflejo {
+  position: absolute;
+  top: 93%;
+  left: 0;
+  transform: scaleY(-1);
+  opacity: var(--reflejo);
+  filter: blur(2px);
+  /* la máscara se espeja con la imagen: se desvanece hacia abajo */
+  -webkit-mask-image: linear-gradient(transparent 35%, black);
+  mask-image: linear-gradient(transparent 35%, black);
+}
+
+.cl-escena > .cl-sobre {
+  --ancho: calc(min(100cqw, 100cqh / var(--alto-escena)) * var(--sobre-ancho));
+  position: relative;
+  z-index: 3;
   flex: none;
-  width: min(82cqw, 45cqh);
+  align-self: center;
+  width: var(--ancho);
+  padding-top: calc(var(--ancho) * var(--asoma));
+}
+.cl-sobre > .cl-sobre__cuerpo {
+  position: relative;
   aspect-ratio: 3 / 2;
-  margin-top: auto;
-  filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--t-sombra) 55%, transparent));
+  filter: drop-shadow(0 14px 14px color-mix(in srgb, var(--t-sombra) 60%, transparent));
 }
 .cl-sobre img {
   position: absolute;
-  left: 0;
   display: block;
+  max-width: none;
+}
+.cl-sobre__pieza {
+  inset: 0;
   width: 100%;
 }
-.cl-sobre__fondo,
-.cl-sobre__bolsillo {
-  top: 0;
-}
-/* Cerrada: espejada hacia abajo sobre el pliegue (y=367 de la solapa = borde superior del sobre) */
+/* Solapa abierta: su pliegue (y=367) queda sobre el borde superior del sobre */
 .cl-sobre__solapa {
-  top: calc(-367 / 600 * 100%);
-  transform-origin: 50% calc(367 / 371 * 100%);
-  transform: scaleY(-1);
-  filter: drop-shadow(0 -3px 4px color-mix(in srgb, var(--t-sombra) 26%, transparent));
+  bottom: calc(100% - 1.5px);
+  left: 0;
+  width: 100%;
+  transform: scaleY(var(--solapa));
+  transform-origin: bottom;
+  filter: brightness(0.96);
 }
-/* El disco del sello (centro en 31% / 70% de su imagen) cae sobre la punta de la solapa */
-.cl-sobre img.cl-sobre__sello {
-  left: 38.5%;
-  top: 30%;
-  width: 37%;
+/* La tarjeta asoma por arriba; se recorta para que no sobresalga por debajo del sobre */
+.cl-sobre__tarjeta {
+  top: calc(var(--asoma) * -150%);
+  height: 120%;
+  object-fit: cover;
+  object-position: top;
+  filter: contrast(1.12) drop-shadow(0 -2px 4px color-mix(in srgb, var(--t-sombra) 18%, transparent));
 }
 
 .cl-portada > .cl-portada__tocar {
-  margin: 2.6cqh 0 3cqh;
-  font-size: min(4.8cqw, 2.6cqh);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8cqh;
+  margin: 2cqh 0 2.2cqh;
+  font-size: min(4.6cqw, 2.4cqh);
   font-style: italic;
   font-weight: 600;
   text-shadow: 0 1px 8px var(--t-sombra);
@@ -147,18 +215,22 @@
 }
 @keyframes cl-pulso {
   50% {
-    opacity: 0.6;
+    opacity: 0.75;
+    translate: 0 3px;
   }
 }
 
 /* ---- Fundido al abrir ---- */
 .cl-portada--cierre {
+  transform: translateX(-50%) scale(1.03);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 600ms ease;
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
 }
 .cl-portada--rapido.cl-portada--cierre {
-  transition-duration: 300ms;
+  transform: translateX(-50%);
 }
 /* la invitación se ve por debajo durante el fundido */
 .capa-portada:has(.cl-portada--cierre) {

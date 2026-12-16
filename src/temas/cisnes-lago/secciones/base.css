@@ -18,9 +18,9 @@
   color: var(--t-oliva-oscuro);
 }
 .cl-titulo {
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .cl-script {
@@ -36,10 +36,16 @@
 }
 .cl-ramita {
   display: block;
-  width: 96px;
-  height: 28px;
-  margin: 8px auto 18px;
+  margin: 6px auto 16px;
   color: var(--t-oliva);
+}
+.cl-ramita--ramo {
+  width: 52px;
+  height: 24px;
+}
+.cl-ramita--filete {
+  width: 108px;
+  height: 16px;
 }
 .cl-eb {
   margin: 0 0 6px;
@@ -57,9 +63,9 @@
 .cl-btn {
   display: inline-block;
   padding: 12px 24px;
-  border: 1px solid var(--t-oliva-oscuro);
-  border-radius: 4px;
-  background: var(--t-oliva-oscuro);
+  border: 1px solid var(--t-boton);
+  border-radius: 2px;
+  background: var(--t-boton);
   color: var(--t-blanco-texto);
   font: 600 13px var(--t-fuente-texto);
   letter-spacing: 0.18em;
@@ -79,6 +85,19 @@
   background: var(--t-blanco-texto);
   color: var(--t-oliva-oscuro);
 }
+.cl-btn--ancho {
+  display: block;
+  width: 100%;
+  padding-block: 15px;
+}
+/* botón sobre una pintura */
+.cl-btn--pildora {
+  min-width: 190px;
+  border-color: color-mix(in srgb, var(--t-blanco-texto) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t-boton) 82%, transparent);
+  text-shadow: none;
+}
 .cl-btn:focus-visible {
   outline: 3px solid var(--t-dorado);
   outline-offset: 3px;
@@ -93,7 +112,7 @@
 /* ---- Campos de formulario ---- */
 .cl-campo {
   display: block;
-  max-width: 280px;
+  max-width: 320px;
   margin: 0 auto 12px;
   text-align: left;
 }
@@ -111,8 +130,8 @@
   width: 100%;
   padding: 11px 14px;
   border: 1px solid var(--t-beige);
-  border-radius: 6px;
-  background: var(--t-fondo);
+  border-radius: 2px;
+  background: var(--t-campo);
   color: var(--t-texto);
   font: 500 16px var(--t-fuente-texto);
 }
@@ -120,8 +139,19 @@
   color: var(--t-texto-suave);
   opacity: 1;
 }
+.cl-select {
+  padding-right: 40px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.cl-select--vacio {
+  color: var(--t-texto-suave);
+}
 textarea.cl-inp {
-  min-height: 74px;
+  min-height: 96px;
   resize: vertical;
 }
 .cl-inp:focus-visible,
@@ -230,9 +260,6 @@ textarea.cl-inp {
   }
   .cl-iconos-vivos li:nth-child(2) .cl-dresscode__icono {
     animation-delay: -1.4s;
-  }
-  .cl-iconos-vivos .cl-lugar__pin {
-    animation: cl-flotar 1.8s ease-in-out infinite;
   }
 }
 @keyframes cl-flotar {

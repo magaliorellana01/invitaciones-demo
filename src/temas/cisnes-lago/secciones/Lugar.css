@@ -1,53 +1,69 @@
+/* paisaje.webp apoyado abajo (la villa queda a la vista); arriba sigue el color del cielo */
 .cl-s.cl-lugar {
-  padding: 0 0 36px;
-}
-.cl-lugar__portal {
   position: relative;
-  aspect-ratio: 1000 / 1249;
-  background: var(--t-sombra);
+  min-height: 600px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--t-cielo);
+  color: var(--t-blanco-texto);
 }
-.cl-lugar__portal img {
+.cl-lugar__paisaje {
+  position: absolute;
+  bottom: 0;
+  left: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1000 / 1249;
   object-fit: cover;
+  -webkit-mask-image: linear-gradient(transparent, black 18%);
+  mask-image: linear-gradient(transparent, black 18%);
 }
-/* velo oscuro arriba, detrás del título y el botón */
-.cl-lugar__encima {
+.cl-lugar__velo {
   position: absolute;
-  inset: 0 0 auto;
-  padding: 36px 24px 60px;
+  inset: 0;
   background: linear-gradient(
-    color-mix(in srgb, var(--t-sombra) 72%, transparent),
-    color-mix(in srgb, var(--t-sombra) 60%, transparent) 70%,
-    transparent
+    color-mix(in srgb, var(--t-sombra) 62%, transparent),
+    color-mix(in srgb, var(--t-sombra) 56%, transparent) 50%,
+    transparent 72%
   );
+}
+.cl-lugar__encima {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 46px 22px 0;
+  text-shadow: 0 1px 8px color-mix(in srgb, var(--t-sombra) 80%, transparent);
+}
+.cl-lugar__encima p {
+  margin: 0;
+}
+.cl-lugar .cl-titulo {
+  font-size: 21px;
+  letter-spacing: 0.1em;
   color: var(--t-blanco-texto);
 }
-.cl-lugar__encima .cl-titulo,
-.cl-lugar__encima .cl-ramita {
+.cl-lugar .cl-ramita {
   color: var(--t-blanco-texto);
-}
-.cl-lugar__ficha {
-  padding: 28px 28px 0;
 }
 .cl-lugar__nombre {
-  margin: 4px 0 6px;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
-.cl-lugar__direccion {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 0 0 14px;
+.cl-lugar__encima .cl-lugar__horarios {
+  max-width: 34ch;
+  margin: 10px 0 18px;
+  font-size: 15px;
+  font-style: italic;
 }
-.cl-lugar__pin {
-  flex: none;
-  color: var(--t-oliva-oscuro);
+.cl-lugar__horarios a {
+  color: inherit;
+  text-underline-offset: 3px;
 }
-.cl-lugar__agendar {
+.cl-lugar__horarios a:focus-visible {
+  outline: 3px solid var(--t-dorado-claro);
+}
+.cl-lugar .cl-btn--pildora + .cl-btn--pildora {
   margin-top: 10px;
 }

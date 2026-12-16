@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import Extras from './Extras.jsx'
 import './tema.css'
+import './secciones/base.css'
 
 // Imágenes del tema (ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -38,7 +39,16 @@ const tema = {
   // Por ahora los 3 planes usan las mismas imágenes. Las que solo use la apertura animada van según funciones.portadaAnimada.
   precargarPortada: () => {
     const { assets } = tema
-    precargarImagenes([assets.lago, assets['sobre-fondo'], assets['sobre-bolsillo'], assets['sobre-solapa'], assets.sello])
+    precargarImagenes([
+      assets.lago,
+      assets.cisnes,
+      assets.nenufares,
+      assets['sobre-fondo'],
+      assets['sobre-bolsillo'],
+      assets['sobre-solapa'],
+      assets.tarjeta,
+      assets.sello,
+    ])
   },
   Extras,
   secciones: {
@@ -86,6 +96,9 @@ const tema = {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
     tocar: 'Tocá para abrir',
     bienvenida: '¡Queridos invitados!',
+    bienvenidaCierre: 'Te esperamos para crear juntos recuerdos que nos acompañen siempre.',
+    bienvenidaCierreGrupal: 'Los esperamos para crear juntos recuerdos que nos acompañen siempre.',
+    frase: 'El amor es cuando el corazón está en casa, estés donde estés.',
   },
 }
 
