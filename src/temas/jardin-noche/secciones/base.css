@@ -1,0 +1,382 @@
+/* Estilos compartidos por las secciones y los componentes de Jardín de noche */
+.jn-s {
+  position: relative;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+.jn-s *,
+.jn-s *::before,
+.jn-s *::after {
+  box-sizing: border-box;
+}
+.jn-titulo {
+  margin: 0 0 10px;
+  font-family: var(--t-fuente-script);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+/* el título recibe el foco al abrir la portada (no es un control) */
+.jn-titulo:focus {
+  outline: none;
+}
+.jn-p {
+  max-width: 30ch;
+  margin: 0 auto 12px;
+}
+.jn-eb {
+  margin: 0 0 4px;
+  text-indent: 0.24em;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ---- Tira continua ----
+   Tres tipos de bloque que se pisan entre sí: tarjeta con marco (jn-tarjeta), foto (jn-foto)
+   y papel rasgado (jn-papel). Orden de apilado: foto < papel < tarjeta. */
+.jn-tarjeta {
+  z-index: 3;
+  padding: 0 12px;
+}
+.jn-marco {
+  position: relative;
+  color: var(--t-tinta);
+  text-shadow: none;
+}
+.jn-marco__dibujo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: drop-shadow(0 12px 20px color-mix(in srgb, var(--t-noche) 55%, transparent));
+}
+.jn-marco__papel {
+  fill: var(--t-papel);
+}
+.jn-marco__linea {
+  fill: none;
+  stroke: var(--t-tinta);
+}
+.jn-marco__contenido {
+  position: relative;
+  min-height: 140px;
+  padding: 70px 24px 74px;
+}
+
+.jn-papel {
+  z-index: 2;
+  padding: 6px 28px;
+  background: var(--t-papel);
+  color: var(--t-tinta);
+}
+
+.jn-foto {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 640px;
+  padding: 140px 24px;
+  color: var(--t-luz);
+  text-shadow: 0 1px 8px var(--t-noche);
+}
+/* la foto y su velo se funden con el fondo en los bordes: nunca hay un corte recto */
+.jn-foto__capa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, black var(--funde-arriba, 80px), black calc(100% - var(--funde-abajo, 80px)), transparent);
+  mask-image: linear-gradient(transparent, black var(--funde-arriba, 80px), black calc(100% - var(--funde-abajo, 80px)), transparent);
+}
+.jn-foto__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jn-foto__velo {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--t-noche) 34%, transparent);
+}
+.jn-foto__encima {
+  position: relative;
+  width: 100%;
+}
+
+/* cómo se pisan */
+:is(.jn-tarjeta, .jn-bienvenida) + .jn-foto,
+.jn-foto + .jn-tarjeta {
+  margin-top: -90px;
+}
+/* dos tarjetas seguidas: la de abajo tapa entera la cresta de la de arriba */
+.jn-tarjeta + .jn-tarjeta,
+.jn-bienvenida + .jn-tarjeta {
+  margin-top: -66px;
+}
+:is(.jn-tarjeta, .jn-bienvenida) + .jn-papel {
+  margin-top: 26px;
+}
+.jn-papel + .jn-tarjeta {
+  margin-top: 22px;
+}
+.jn-foto + .jn-papel {
+  margin-top: -30px;
+}
+.jn-papel + .jn-foto {
+  margin-top: -30px;
+  --funde-arriba: 0px;
+}
+.jn-foto:has(+ .jn-papel),
+.jn-foto:has(+ .jn-foto) {
+  --funde-abajo: 0px;
+}
+.jn-foto + .jn-foto {
+  --funde-arriba: 0px;
+}
+/* entre dos fotos, las rosas de la primera quedan por encima de la segunda */
+.jn-foto:has(+ .jn-foto) {
+  z-index: 2;
+}
+
+/* ---- Papel rasgado ---- */
+.jn-rasgado {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 82px;
+  background-repeat: no-repeat;
+  background-size: max(580px, 130%) 100%;
+  pointer-events: none;
+}
+.jn-rasgado--espejado {
+  scale: -1 1;
+}
+.jn-foto > .jn-rasgado--arriba {
+  top: -1px;
+  transform: scaleY(-1);
+}
+.jn-foto > .jn-rasgado--abajo {
+  bottom: -1px;
+}
+.jn-papel > .jn-rasgado--arriba {
+  bottom: calc(100% - 1px);
+}
+.jn-papel > .jn-rasgado--abajo {
+  top: calc(100% - 1px);
+  transform: scaleY(-1);
+}
+
+/* ---- Rosas ---- */
+.jn-rosas {
+  position: absolute;
+  z-index: 4;
+  width: 165px;
+  height: auto;
+  pointer-events: none;
+}
+/* la foto de las rosas tiene un canto recto: se desvanece para que no marque una línea */
+.jn-rosas:not(.jn-rosas--borde) {
+  -webkit-mask-image: linear-gradient(to top, transparent, var(--t-tinta) 24%);
+  mask-image: linear-gradient(to top, transparent, var(--t-tinta) 24%);
+}
+.jn-rosas--abajo-izq {
+  bottom: -30px;
+  left: -28px;
+}
+.jn-rosas--abajo-der {
+  right: -28px;
+  bottom: -30px;
+  transform: scaleX(-1);
+}
+.jn-rosas--arriba-izq {
+  top: -62px;
+  left: -30px;
+  transform: scaleY(-1);
+}
+.jn-rosas--arriba-der {
+  top: -46px;
+  right: -30px;
+  transform: rotate(180deg);
+}
+.jn-rosas--borde {
+  position: relative;
+  display: block;
+  width: 150%;
+  max-width: none;
+  margin-left: -25%;
+}
+/* dentro de un bloque de papel las rosas van sobre el desgarro */
+.jn-papel > .jn-rosas--arriba-der {
+  top: -110px;
+}
+.jn-papel > .jn-rosas--abajo-izq {
+  bottom: -104px;
+}
+
+/* ---- Botones ---- */
+.jn-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border: 1px solid var(--t-tinta);
+  border-radius: 999px;
+  background: var(--t-tinta);
+  color: var(--t-papel);
+  font: 400 12px var(--t-fuente-texto);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.jn-btn--borde {
+  background: transparent;
+  color: var(--t-tinta);
+}
+.jn-btn--claro {
+  border-color: var(--t-papel);
+  background: var(--t-papel);
+  color: var(--t-tinta);
+}
+.jn-btn--ancho {
+  display: block;
+  width: 100%;
+}
+.jn-btn:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .jn-btn:hover {
+    background: var(--t-noche-2);
+    color: var(--t-luz);
+  }
+  .jn-btn--claro:hover {
+    border-color: var(--t-dorado);
+    background: var(--t-dorado);
+    color: var(--t-noche);
+  }
+}
+.jn-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- Campos ---- */
+.jn-campo {
+  display: block;
+  max-width: 300px;
+  margin: 0 auto 12px;
+  text-align: left;
+}
+.jn-campo > label,
+.jn-etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.jn-inp {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--t-linea);
+  border-radius: 8px;
+  background: var(--t-campo);
+  color: var(--t-tinta);
+  font: 400 16px var(--t-fuente-texto);
+}
+.jn-inp::placeholder {
+  color: var(--t-tinta-suave);
+  opacity: 1;
+}
+textarea.jn-inp {
+  min-height: 92px;
+  resize: vertical;
+}
+.jn-inp:focus-visible,
+.jn-opc:focus-within {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}
+.jn-inp[aria-invalid="true"] {
+  border-color: var(--t-error);
+}
+.jn-error {
+  margin: 6px 0 0;
+  color: var(--t-error);
+  font-size: 13px;
+  font-weight: 400;
+}
+.jn-estado {
+  margin: 12px auto 0;
+  font-weight: 400;
+}
+.jn-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Aparición suave (Premium y Pro, ver logica/useAparecer.js) ---- */
+.jn-s [data-aparece] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    transform 600ms ease var(--aparece-retraso, 0ms);
+}
+.jn-s [data-aparece="oculto"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ---- Íconos con movimiento (Pro) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .jn-iconos-vivos .jn-dresscode__icono {
+    animation: jn-flotar 2.8s ease-in-out infinite;
+  }
+  .jn-iconos-vivos li:nth-child(2) .jn-dresscode__icono {
+    animation-delay: -1.4s;
+  }
+  .jn-iconos-vivos .jn-programa__flecha {
+    animation: jn-avanzar 3s ease-in-out calc(var(--orden) * 300ms) infinite;
+  }
+  .jn-iconos-vivos .jn-lugar__pin {
+    animation: jn-flotar 2.4s ease-in-out infinite;
+  }
+}
+@keyframes jn-flotar {
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes jn-avanzar {
+  20% {
+    translate: 7px 0;
+  }
+  40% {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jn-s [data-aparece] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+  .jn-btn {
+    transition: none;
+  }
+}

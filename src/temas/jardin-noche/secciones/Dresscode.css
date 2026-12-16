@@ -1,0 +1,61 @@
+.jn-dresscode {
+  justify-content: flex-end;
+  min-height: 760px;
+  padding: 150px 16px 140px;
+}
+/* oscurece solo abajo: arriba se ven los vestidos */
+.jn-foto__velo.jn-dresscode__velo {
+  background: linear-gradient(transparent 36%, color-mix(in srgb, var(--t-noche) 76%, transparent) 55%, color-mix(in srgb, var(--t-noche) 82%, transparent));
+}
+.jn-dresscode__grupos,
+.jn-dresscode__colores {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.jn-dresscode__grupos--iconos {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+.jn-dresscode__grupos--iconos li {
+  flex: 1;
+  max-width: 150px;
+}
+.jn-dresscode__icono {
+  display: block;
+  height: 44px;
+}
+.jn-dresscode__colores {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.jn-dresscode__colores li {
+  width: 58px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.jn-dresscode__colores span {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 6px;
+  border: 1px solid var(--t-luz);
+  border-radius: 50%;
+}
+.jn-dresscode__nota {
+  margin-bottom: 0;
+  font-size: 12px;
+}
+.jn-dresscode .jn-foto__img {
+  filter: brightness(1.45);
+}
+/* solo cuando arriba hay otra foto */
+.jn-dresscode > .jn-rasgado {
+  display: none;
+}
+.jn-foto + .jn-dresscode > .jn-rasgado--arriba {
+  display: block;
+}

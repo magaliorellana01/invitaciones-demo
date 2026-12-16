@@ -1,0 +1,41 @@
+.jn-lugar p {
+  margin: 0;
+}
+.jn-lugar__pin {
+  display: block;
+  margin: 0 auto 10px;
+}
+.jn-lugar__nombre {
+  font-family: var(--t-fuente-numeros);
+  font-size: 26px;
+  line-height: 1.3;
+}
+.jn-lugar .jn-lugar__horarios {
+  margin: 16px 0 22px;
+  font-size: 13px;
+}
+.jn-lugar__horarios a {
+  color: inherit;
+}
+.jn-lugar .jn-foto__img {
+  filter: brightness(1.3);
+}
+/* el desgarro y las rosas de abajo solo hacen falta cuando sigue otra foto */
+.jn-lugar > .jn-rasgado,
+.jn-lugar > .jn-rosas {
+  display: none;
+}
+.jn-lugar:has(+ .jn-foto) > .jn-rasgado--abajo,
+.jn-lugar:has(+ .jn-foto) > .jn-rosas {
+  display: block;
+}
+.jn-lugar > .jn-rosas--abajo-der {
+  bottom: -40px;
+}
+/* más oscuro detrás del texto, la foto sigue luminosa abajo */
+.jn-lugar .jn-foto__velo {
+  background: linear-gradient(
+    color-mix(in srgb, var(--t-noche) 62%, transparent) 72%,
+    color-mix(in srgb, var(--t-noche) 30%, transparent)
+  );
+}

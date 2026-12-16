@@ -1,0 +1,36 @@
+.jn-programa__lista {
+  margin: 0;
+  padding: 10px 0 0;
+  list-style: none;
+  text-align: left;
+}
+.jn-programa__lista li {
+  display: grid;
+  grid-template-columns: 74px 56px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0;
+}
+.jn-programa__lista b {
+  font-family: var(--t-fuente-numeros);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+.jn-programa__flecha {
+  position: relative;
+  height: 1px;
+  background: var(--t-tinta-suave);
+}
+.jn-programa__flecha::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--t-tinta-suave);
+  border-right: 1px solid var(--t-tinta-suave);
+  rotate: 45deg;
+}

@@ -1,0 +1,27 @@
+.jn-hospedaje__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jn-hospedaje__lista li {
+  padding: 18px 0;
+  border-top: 1px solid var(--t-linea);
+}
+.jn-hospedaje__lista h3 {
+  margin: 0;
+  font-family: var(--t-fuente-numeros);
+  font-size: 20px;
+  font-weight: 400;
+}
+.jn-hospedaje__lista p {
+  margin: 4px 0 0;
+}
+.jn-hospedaje__lista .jn-hospedaje__distancia {
+  color: var(--t-tinta-suave);
+  font-size: 12px;
+  font-weight: 400;
+}
+.jn-hospedaje__lista .jn-btn {
+  margin-top: 12px;
+  padding: 10px 22px;
+}

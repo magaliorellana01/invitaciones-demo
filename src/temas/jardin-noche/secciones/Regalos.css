@@ -1,0 +1,59 @@
+.jn-regalos__caja {
+  position: relative;
+}
+.jn-regalos .jn-marco__contenido {
+  padding-bottom: 110px;
+}
+.jn-regalos .jn-rosas--abajo-izq {
+  bottom: -6px;
+}
+.jn-regalos__dato {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--t-linea);
+}
+.jn-regalos__valor {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+}
+.jn-regalos__titular {
+  margin: 16px 0 0;
+  color: var(--t-tinta-suave);
+  font-size: 12px;
+  font-weight: 400;
+}
+.jn-regalos__pagar {
+  width: 100%;
+  padding-inline: 8px;
+  letter-spacing: 0.1em;
+}
+.jn-regalos__o {
+  margin: 14px 0 0;
+}
+.jn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.jn-chip {
+  padding: 9px 14px;
+  border: 1px solid var(--t-tinta);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-tinta);
+  font: 400 13px var(--t-fuente-texto);
+  cursor: pointer;
+}
+.jn-chip[aria-pressed="true"] {
+  background: var(--t-tinta);
+  color: var(--t-papel);
+}
+.jn-chip:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}

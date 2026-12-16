@@ -1,0 +1,114 @@
+.jn-confirmacion {
+  justify-content: flex-start;
+  padding: 150px 12px 0;
+}
+.jn-confirmacion .jn-foto__capa {
+  --funde-abajo: 0px;
+}
+.jn-confirmacion .jn-foto__velo {
+  background: color-mix(in srgb, var(--t-noche) 62%, transparent);
+}
+.jn-confirmacion__acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.jn-confirmacion__acciones .jn-btn {
+  min-width: 210px;
+}
+.jn-btn--luz {
+  border-color: var(--t-luz);
+  background: color-mix(in srgb, var(--t-noche) 45%, transparent);
+  color: var(--t-luz);
+}
+.jn-confirmacion__playlist {
+  margin: 16px 0 0;
+}
+.jn-pie {
+  position: relative;
+  align-self: stretch;
+  margin: auto -12px 0;
+  padding-top: 64px;
+}
+.jn-pie p {
+  margin: 0;
+}
+.jn-pie__frase {
+  font-family: var(--t-fuente-script);
+  font-size: 38px;
+  line-height: 1.2;
+}
+.jn-pie__nombres {
+  margin-bottom: 8px !important;
+  font-family: var(--t-fuente-numeros);
+  font-size: 22px;
+}
+.jn-pie .jn-rosas--borde {
+  margin-top: 26px;
+  margin-bottom: -6px;
+}
+.jn-rsvp__opciones {
+  max-width: 300px;
+  margin: 0 auto 12px;
+  padding: 0;
+  border: 0;
+}
+.jn-opc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--t-linea);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.jn-opc input {
+  flex: none;
+  accent-color: var(--t-tinta);
+}
+.jn-cnt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.jn-cnt button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--t-tinta);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--t-tinta);
+  font-size: 20px;
+  cursor: pointer;
+}
+.jn-cnt button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.jn-cnt button:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}
+.jn-rsvp__resumen > .jn-btn {
+  margin-top: 14px;
+}
+.jn-rsvp__tarjeta {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--t-linea);
+  border-radius: 8px;
+}
+.jn-rsvp__tarjeta p {
+  margin: 0;
+}
+.jn-rsvp__decision {
+  font-family: var(--t-fuente-script);
+  font-size: 32px;
+}
+.jn-rsvp__enviar {
+  width: 100%;
+}

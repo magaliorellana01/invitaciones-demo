@@ -1,0 +1,18 @@
+/* las tarjetas vecinas pisan 90 px: queda a la vista el tramo del medio */
+.jn-foto.jn-separador {
+  position: relative;
+  min-height: 360px;
+  padding: 0;
+}
+.jn-separador .jn-foto__img {
+  filter: brightness(1.15);
+}
+.jn-separador--formulario .jn-foto__img {
+  object-position: 50% 50%;
+}
+.jn-separador--salon .jn-foto__img {
+  object-position: 50% 70%;
+}
+.jn-separador .jn-foto__velo {
+  background: color-mix(in srgb, var(--t-noche) 15%, transparent);
+}

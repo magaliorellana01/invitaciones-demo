@@ -1,0 +1,14 @@
+.jn-mesa__mesa {
+  margin: 14px 0 0;
+  font-family: var(--t-fuente-numeros);
+  font-size: 40px;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums;
+}
+.jn-mesa__ubicacion {
+  margin: 0;
+}
+.jn-mesa > .jn-rosas--abajo-izq {
+  bottom: -74px;
+  width: 148px;
+}

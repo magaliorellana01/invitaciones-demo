@@ -1,0 +1,14 @@
+.jn-dialogo {
+  width: min(90vw, 340px);
+  padding: 26px 22px;
+  border: 1px solid var(--t-linea);
+  border-radius: 16px;
+  background: var(--t-papel);
+  color: var(--t-tinta);
+  font: 300 14px/1.6 var(--t-fuente-texto);
+  text-align: center;
+  text-shadow: none;
+}
+.jn-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-noche) 75%, transparent);
+}
