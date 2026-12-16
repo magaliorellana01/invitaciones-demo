@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { temas } from '../temas/index.js'
 import { planes } from '../planes/planes.js'
@@ -6,7 +6,6 @@ import demoBoda from '../eventos/demo-boda.js'
 import ContenedorCelular from '../comun/ContenedorCelular.jsx'
 import CapaPortada from '../comun/CapaPortada.jsx'
 import SeccionFaltante from '../comun/SeccionFaltante.jsx'
-import Portada2D from '../comun/Portada2D.jsx'
 import Cargando from '../comun/Cargando.jsx'
 import NoEncontrado from './NoEncontrado.jsx'
 
@@ -14,20 +13,30 @@ export default function Demo() {
   const { categoria, tema: idTema, plan: idPlan } = useParams()
   const tema = Object.hasOwn(temas, idTema) ? temas[idTema] : undefined
   const plan = Object.hasOwn(planes, idPlan) ? planes[idPlan] : undefined
-  const [abierta, setAbierta] = useState(false)
-
-  const [abierta, setAbierta] = useState(() => !tema?.portada)
+  // Un tema sin portada arranca abierto
+  const [abierta, setAbierta] = useState(() => !tema?.Portada)
   const principal = useRef(null)
   const yaAbrio = useRef(false)
 
-  // Al abrirse la portada, el foco pasa al primer título de la invitación
+  // Al abrirse la portada, el foco pasa al primer título de la invitación.
+  // Las secciones son lazy: si todavía no cargaron, se reintenta unos cuadros.
   useEffect(() => {
-    if (!abierta || yaAbrio.current) return
-    yaAbrio.current = true
-    if (!principal.current) return
-    const destino = principal.current.querySelector('h1, h2') ?? principal.current
-    destino.setAttribute('tabindex', '-1')
-    destino.focus({ preventScroll: true })
+    if (!abierta || yaAbrio.current) return undefined
+    let intentos = 0
+    let id = 0
+    const enfocar = () => {
+      const raiz = principal.current
+      const titulo = raiz?.querySelector('h1, h2')
+      if (titulo) {
+        yaAbrio.current = true
+        titulo.setAttribute('tabindex', '-1')
+        titulo.focus({ preventScroll: true })
+      } else if (intentos++ < 120) {
+        id = requestAnimationFrame(enfocar)
+      }
+    }
+    enfocar()
+    return () => cancelAnimationFrame(id)
   }, [abierta])
 
   useEffect(() => {
@@ -44,23 +53,25 @@ export default function Demo() {
 
   if (!tema || !plan || tema.categoria !== categoria) return <NoEncontrado />
 
-  const Portada = tema.Portada ?? Portada2D
-
-  const Portada = tema.portada
+  const Portada = tema.Portada
 
   return (
-    <ContenedorCelular tema={tema}>
-      {!abierta && (
-        <CapaPortada>
-          <Suspense fallback={<Cargando />}>
-            <Portada evento={demoBoda} onAbrir={() => setAbierta(true)} />
-          </Suspense>
-        </CapaPortada>
-      )}
+    <ContenedorCelular
+      tema={tema}
+      principalRef={principal}
+      inert={!abierta}
+      portada={
+        Portada &&
+        !abierta && (
+          <CapaPortada>
+            <Suspense fallback={<Cargando />}>
+              <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />
+            </Suspense>
+          </CapaPortada>
+        )
+      }
+    >
       <Suspense fallback={<Cargando />}>
-    <div className="marco" data-tema={tema.id}>
-      {Portada && !abierta && <Portada evento={demoBoda} tema={tema} onAbierta={() => setAbierta(true)} />}
-      <main className="invitacion" ref={principal} inert={!abierta}>
         {plan.secciones.map((id) => {
           const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
           return Seccion ? (

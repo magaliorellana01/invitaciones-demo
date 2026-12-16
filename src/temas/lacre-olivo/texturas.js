@@ -1,15 +1,9 @@
-// Texturas dibujadas con canvas para la portada 3D de "Lacre y olivo".
-// Todos los colores y fuentes salen de las variables CSS del tema; los grises
-// de los mapas de relieve/rugosidad son datos de material, no colores del tema.
-
-const TAU = Math.PI * 2
-
-export const aleatorio = (semilla) => () => {
-  semilla = (semilla + 0x6d2b79f5) | 0
-  let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla)
-  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-}
+// Texturas dibujadas con canvas específicas de "Lacre y olivo" (monograma, nombres, arco, sello).
+// Los colores y fuentes salen de las variables CSS del tema; los grises de los mapas
+// de relieve/rugosidad son datos de material, no colores del tema.
+// Lo reutilizable (papel, cinta, ruido, utilidades) vive en src/comun/3d/.
+import { aleatorio, lienzo, ruido, TAU, textoEspaciado } from '../../comun/3d/canvas.js'
+import { dibujarPapel } from '../../comun/3d/papel.js'
 
 export function leerColores(el) {
   const cs = getComputedStyle(el)
@@ -29,110 +23,9 @@ export function leerColores(el) {
   }
 }
 
-export function cargarImagen(url) {
-  return new Promise((resolve) => {
-    if (!url) return resolve(null)
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = () => resolve(null)
-    img.src = url
-  })
-}
-
-// Espera a que las fuentes del tema estén realmente cargadas (la hoja de estilos
-// de Google Fonts puede entrar después de montar la página).
-export async function esperarFuentes(c) {
-  const pedidas = [`400 80px ${c.script}`, `500 80px ${c.serif}`, `italic 500 80px ${c.serif}`]
-  for (const fuente of pedidas) {
-    for (let i = 0; i < 40; i++) {
-      const cargadas = await document.fonts.load(fuente, 'AaBb')
-      if (cargadas.length > 0) break
-      await new Promise((r) => setTimeout(r, 100))
-    }
-  }
-}
-
-const lienzo = (w, h) => {
-  const k = document.createElement('canvas')
-  k.width = w
-  k.height = h
-  return k
-}
-
-function ruido(ctx, W, H, alpha, rand, modo) {
-  const n = 640
-  const k = lienzo(n, n)
-  const kc = k.getContext('2d')
-  const datos = kc.createImageData(n, n)
-  for (let i = 0; i < datos.data.length; i += 4) {
-    const g = 128 + (rand() - 0.5) * 90
-    datos.data[i] = datos.data[i + 1] = datos.data[i + 2] = g
-    datos.data[i + 3] = 255
-  }
-  kc.putImageData(datos, 0, 0)
-  ctx.save()
-  ctx.globalAlpha = alpha
-  ctx.globalCompositeOperation = modo
-  ctx.imageSmoothingEnabled = true
-  ctx.drawImage(k, 0, 0, W, H)
-  ctx.restore()
-}
-
-export function dibujarPapel(ctx, W, H, img, c, semilla = 7) {
-  const rand = aleatorio(semilla)
-  if (img) {
-    const k = Math.max(W / img.naturalWidth, H / img.naturalHeight)
-    const w = img.naturalWidth * k
-    const h = img.naturalHeight * k
-    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h)
-    return
-  }
-  ctx.fillStyle = c.fondo
-  ctx.fillRect(0, 0, W, H)
-  ruido(ctx, W, H, 0.55, rand, 'overlay')
-  ctx.save()
-  ctx.lineCap = 'round'
-  for (let i = 0; i < 1400; i++) {
-    const x = rand() * W
-    const y = rand() * H
-    const a = rand() * TAU
-    const l = 14 + rand() * 60
-    ctx.globalAlpha = 0.03 + rand() * 0.05
-    ctx.strokeStyle = rand() > 0.35 ? c.texto : c.textoClaro
-    ctx.lineWidth = 0.6 + rand() * 1.1
-    ctx.beginPath()
-    ctx.moveTo(x, y)
-    ctx.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + rand() * 6, y + Math.sin(a) * l * 0.5 + rand() * 6, x + Math.cos(a) * l, y + Math.sin(a) * l)
-    ctx.stroke()
-  }
-  ctx.restore()
-}
+export const fuentesDelTema = (c) => [`400 80px ${c.script}`, `500 80px ${c.serif}`, `italic 500 80px ${c.serif}`]
 
 // ---------------------------------------------------------------- frente
-
-function textoEspaciado(ctx, texto, cx, y, tam, espacio, maxAncho, fuente) {
-  const letras = [...texto]
-  const medir = (t, e) => {
-    ctx.font = fuente(t)
-    return letras.reduce((a, l) => a + ctx.measureText(l).width, 0) + e * (letras.length - 1)
-  }
-  let t = tam
-  let e = espacio
-  const ancho = medir(t, e)
-  if (ancho > maxAncho) {
-    const k = maxAncho / ancho
-    t *= k
-    e *= k
-  }
-  const total = medir(t, e)
-  ctx.textAlign = 'left'
-  let x = cx - total / 2
-  for (const l of letras) {
-    ctx.fillText(l, x, y)
-    x += ctx.measureText(l).width + e
-  }
-  return { tam: t, ancho: total }
-}
 
 function ramita(ctxs, c, { x0, y0, x1, y1, curva, hoja }) {
   const pt = (t) => ({
@@ -360,44 +253,3 @@ export function dibujarSello(c, evento, S = 1024) {
   return { lienzo: k, rho, S }
 }
 
-// ---------------------------------------------------------------- cinta
-
-// Bandas suaves a lo ancho de la cinta (eje v) y hilos finos a lo largo (eje u).
-export function dibujarCinta(c) {
-  const w = 512
-  const h = 128
-  const k = lienzo(w, h)
-  const ctx = k.getContext('2d')
-  ctx.fillStyle = c.fondo
-  ctx.fillRect(0, 0, w, h)
-  ctx.fillStyle = c.textoClaro
-  ctx.globalAlpha = 0.55
-  ctx.fillRect(0, 0, w, h)
-  ctx.globalAlpha = 1
-  const bandas = ctx.createLinearGradient(0, 0, 0, h)
-  bandas.addColorStop(0, c.beige)
-  bandas.addColorStop(0.08, c.fondo)
-  bandas.addColorStop(0.3, c.textoClaro)
-  bandas.addColorStop(0.5, c.fondo)
-  bandas.addColorStop(0.72, c.textoClaro)
-  bandas.addColorStop(0.92, c.fondo)
-  bandas.addColorStop(1, c.beige)
-  ctx.globalAlpha = 0.85
-  ctx.fillStyle = bandas
-  ctx.fillRect(0, 0, w, h)
-  const rand = aleatorio(5)
-  ctx.globalAlpha = 0.05
-  ctx.strokeStyle = c.texto
-  for (let i = 0; i < 160; i++) {
-    const y = rand() * h
-    ctx.beginPath()
-    ctx.moveTo(0, y)
-    ctx.lineTo(w, y)
-    ctx.stroke()
-  }
-  ctx.globalAlpha = 1
-  ctx.strokeStyle = c.beige
-  ctx.lineWidth = 3
-  ctx.strokeRect(0, 1.5, w, h - 3)
-  return k
-}

@@ -1,9 +1,8 @@
 import { lazy } from 'react'
 import './tema.css'
-import PortadaLacreOlivo from '../../portadas/PortadaLacreOlivo.jsx'
 
-// Assets opcionales del tema: si un archivo no existe queda en null
-// y la portada usa un placeholder (papel) o lo omite (ramas, tul).
+// Assets opcionales del tema: papel (jpg/webp), rama-1..3 (png) y tul (png).
+// Si un archivo no existe queda en null y la portada genera el papel o omite ramas y tul.
 const archivos = import.meta.glob('./assets/*.{jpg,webp,png}', {
   eager: true,
   query: '?url',
@@ -22,8 +21,7 @@ const tema = {
   fuentes: [
     'https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap',
   ],
-  // Archivos dentro de ./assets (texturas, PNG). Se completan al sumar ilustraciones.
-  assets: [],
+  // Una portada por tema, igual en los 3 planes (props: evento, tema, onAbierta)
   Portada: lazy(() => import('./Portada.jsx')),
   // Una entrada por id de sección usado por cualquiera de los planes.
   secciones: {
@@ -33,6 +31,7 @@ const tema = {
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
   },
+  // Archivos de ./assets detectados con import.meta.glob (null = no existe, la portada usa un placeholder)
   assets: {
     papel: buscar('papel', 'jpg|webp'),
     'rama-1': buscar('rama-1', 'png'),
@@ -45,8 +44,6 @@ const tema = {
     abrirAyuda: 'Tocá el sello para abrir',
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
   },
-  // Componente de portada del tema (props: evento, tema, onAbierta)
-  portada: PortadaLacreOlivo,
 }
 
 export default tema

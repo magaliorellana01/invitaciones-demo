@@ -3,5 +3,5 @@
   inset: 0;
   z-index: 10;
   overflow: hidden auto;
-  background: var(--t-fondo);
+  background: var(--t-fondo-2);
 }

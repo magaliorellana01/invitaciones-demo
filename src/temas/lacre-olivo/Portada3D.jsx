@@ -2,17 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
-import { fechaCorta } from '../utils/fechas.js'
-import {
-  aleatorio,
-  cargarImagen,
-  dibujarCinta,
-  dibujarFrente,
-  dibujarPapel,
-  dibujarSello,
-  esperarFuentes,
-  leerColores,
-} from './texturas.js'
+import { fechaCorta } from '../../logica/fechas.js'
+import { cargarImagen, esperarFuentes, lienzo } from '../../comun/3d/canvas.js'
+import { dibujarPapel } from '../../comun/3d/papel.js'
+import { dibujarCinta } from '../../comun/3d/cinta.js'
+import { geometriaLacre } from '../../comun/3d/geometriaLacre.js'
+import { useParalaje } from '../../comun/3d/useParalaje.js'
+import { cl, grados, liberarEscena, materialesDe, suave, textura } from '../../comun/3d/utiles.js'
+import { dibujarFrente, dibujarSello, fuentesDelTema, leerColores } from './texturas.js'
 
 const FOV = 30
 const DIST = 6
@@ -23,50 +20,7 @@ const CINTA_GROSOR = 0.006
 const R_SELLO = 0.088
 const MAX_GRADOS = 4
 
-const cl = (x) => Math.min(1, Math.max(0, x))
-const suave = (x) => x * x * (3 - 2 * x)
-const grados = THREE.MathUtils.degToRad
-
-const esAndroid = () => /Android/i.test(navigator.userAgent)
-
-function textura(lienzo, { color = false } = {}) {
-  const t = new THREE.CanvasTexture(lienzo)
-  t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace
-  t.anisotropy = 8
-  return t
-}
-
-function geometriaSello() {
-  const rand = aleatorio(31)
-  const f = Array.from({ length: 4 }, () => rand() * Math.PI * 2)
-  const pts = []
-  const n = 120
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2
-    const r =
-      R_SELLO *
-      (1 + 0.05 * Math.sin(3 * a + f[0]) + 0.035 * Math.sin(5 * a + f[1]) + 0.022 * Math.sin(8 * a + f[2]) + 0.01 * Math.sin(13 * a + f[3]))
-    pts.push(new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r))
-  }
-  const forma = new THREE.Shape(pts)
-  return new THREE.ExtrudeGeometry(forma, {
-    depth: 0.012,
-    bevelEnabled: true,
-    bevelThickness: 0.008,
-    bevelSize: 0.008,
-    bevelSegments: 5,
-    curveSegments: 1,
-    steps: 1,
-  })
-}
-
-const materialesDe = (g) => {
-  const out = []
-  g.traverse((o) => {
-    if (o.material) out.push(...[].concat(o.material))
-  })
-  return out
-}
+const MAX_TEXTURA = 2048
 
 function Mundo({ rec, abierta, reducido, onListo }) {
   const { size, invalidate } = useThree()
@@ -82,34 +36,11 @@ function Mundo({ rec, abierta, reducido, onListo }) {
   const ini = useRef(null)
   const cuadros = useRef(0)
   const avisado = useRef(false)
-  const objetivo = useRef({ x: 0, y: 0 })
-  const beta0 = useRef(null)
+  const objetivo = useParalaje({ activo: !reducido, maxGrados: MAX_GRADOS })
 
   const visAlto = 2 * DIST * Math.tan(grados(FOV) / 2)
   const asp = size.width / size.height
   const escala = visAlto * Math.min(0.94, (0.94 * asp) / A)
-
-  // Paralaje: mouse/táctil en todos lados, giroscopio solo en Android
-  useEffect(() => {
-    if (reducido) return undefined
-    const max = grados(MAX_GRADOS)
-    const alMover = (e) => {
-      objetivo.current.y = (e.clientX / window.innerWidth - 0.5) * 2 * max
-      objetivo.current.x = (e.clientY / window.innerHeight - 0.5) * 2 * max
-    }
-    const alGirar = (e) => {
-      if (e.beta == null || e.gamma == null) return
-      if (beta0.current == null) beta0.current = e.beta
-      objetivo.current.y = THREE.MathUtils.clamp(e.gamma / 30, -1, 1) * max
-      objetivo.current.x = THREE.MathUtils.clamp((e.beta - beta0.current) / 30, -1, 1) * max
-    }
-    window.addEventListener('pointermove', alMover, { passive: true })
-    if (esAndroid()) window.addEventListener('deviceorientation', alGirar, { passive: true })
-    return () => {
-      window.removeEventListener('pointermove', alMover)
-      window.removeEventListener('deviceorientation', alGirar)
-    }
-  }, [reducido])
 
   const geoSello = rec.geoSello
 
@@ -303,10 +234,11 @@ function Mundo({ rec, abierta, reducido, onListo }) {
   )
 }
 
-export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, onListo, onError }) {
+export default function Portada3D({ evento, tema, abierta, detenido, reducido, dprMax, onListo, onError }) {
   const ref = useRef(null)
   const [rec, setRec] = useState(null)
   const entorno = useRef([])
+  const render = useRef(null)
 
   useEffect(() => {
     let cancelado = false
@@ -314,7 +246,7 @@ export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, o
     ;(async () => {
       try {
         const c = leerColores(ref.current)
-        await esperarFuentes(c)
+        await esperarFuentes(fuentesDelTema(c))
         const nombresRama = ['rama-1', 'rama-2', 'rama-3']
         const [imgPapel, imgTul, ...imgRamas] = await Promise.all([
           cargarImagen(tema.assets.papel),
@@ -325,7 +257,7 @@ export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, o
 
         const caja = ref.current.getBoundingClientRect()
         const A = THREE.MathUtils.clamp(caja.width / caja.height, 0.4, 0.8)
-        const H = 2048
+        const H = MAX_TEXTURA
         const W = Math.round(H * A)
         const conector = tema.textos.conector
         const fecha = fechaCorta(evento.fecha)
@@ -336,8 +268,7 @@ export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, o
           bump: textura(f.bump),
           rm: textura(f.rm),
         }
-        const lDorso = document.createElement('canvas')
-        lDorso.width = lDorso.height = 1024
+        const lDorso = lienzo(1024, 1024)
         dibujarPapel(lDorso.getContext('2d'), 1024, 1024, imgPapel, c, 19)
         const dorso = textura(lDorso, { color: true })
 
@@ -347,7 +278,7 @@ export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, o
         // Los UV de la cara superior del extruido son las coordenadas de la forma
         selloBump.repeat.set(1 / (2 * R_SELLO * (s.S / 2 / s.rho)), 1 / (2 * R_SELLO * (s.S / 2 / s.rho)))
         selloBump.offset.set(0.5, 0.5)
-        const geoSello = geometriaSello()
+        const geoSello = geometriaLacre(R_SELLO)
 
         const cinta = textura(dibujarCinta(c), { color: true })
 
@@ -387,18 +318,27 @@ export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, o
     }
   }, [evento, tema, onError])
 
+  // Al desmontar (la portada ya se abrió): se libera todo lo de la GPU
   useEffect(() => {
     const e = entorno
-    return () => e.current.forEach((o) => o.dispose())
+    const r = render
+    return () => {
+      if (r.current) {
+        liberarEscena(r.current.scene)
+        r.current.gl.dispose()
+        r.current.gl.forceContextLoss()
+      }
+      e.current.forEach((o) => o.dispose())
+    }
   }, [])
 
   return (
-    <div ref={ref} className="portada__canvas" aria-hidden="true">
+    <div ref={ref} className="lo-portada__canvas" aria-hidden="true">
       {rec && (
         <Canvas
-          dpr={[1, 2]}
+          dpr={[1, dprMax]}
           shadows="percentage"
-          frameloop={reducido ? 'demand' : 'always'}
+          frameloop={detenido ? 'never' : reducido ? 'demand' : 'always'}
           camera={{ fov: FOV, position: [0, 0, DIST], near: 0.1, far: 20 }}
           gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, outputColorSpace: THREE.SRGBColorSpace }}
           onCreated={({ gl, scene }) => {
@@ -410,6 +350,7 @@ export default function PortadaLacreOlivo3D({ evento, tema, abierta, reducido, o
             scene.environmentIntensity = 0.45
             gl.toneMappingExposure = 1.35
             entorno.current = [rt, pmrem, sala]
+            render.current = { gl, scene }
             gl.domElement.addEventListener('webglcontextlost', (e) => {
               e.preventDefault()
               onError(new Error('WebGL: contexto perdido'))
