@@ -1,0 +1,44 @@
+.cl-dresscode__iconos,
+.cl-dresscode__colores {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-dresscode__iconos {
+  gap: 34px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cl-dresscode__iconos small {
+  display: block;
+  font-size: 14px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.cl-dresscode__icono {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 8px;
+  border: 1px solid var(--t-linea);
+  border-radius: 50%;
+  color: var(--t-oliva-oscuro);
+}
+.cl-dresscode__colores {
+  gap: 14px;
+  font-size: 14px;
+  font-style: italic;
+}
+.cl-dresscode__colores span {
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 6px;
+  border: 1px solid var(--t-linea);
+  border-radius: 50%;
+}

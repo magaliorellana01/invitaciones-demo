@@ -1,0 +1,18 @@
+.cl-programa__lista {
+  max-width: 260px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.cl-programa__lista li {
+  display: flex;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--t-linea);
+}
+.cl-programa__lista b {
+  min-width: 48px;
+  font-weight: 600;
+  color: var(--t-oliva-oscuro);
+}

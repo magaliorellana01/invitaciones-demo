@@ -1,0 +1,26 @@
+.cl-cuenta__unidades {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.cl-cuenta__unidades div {
+  width: 70px;
+  padding: 12px 0;
+  border: 1px solid var(--t-linea);
+  border-radius: 8px;
+  background: var(--t-superficie);
+}
+.cl-cuenta__unidades b {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--t-oliva-oscuro);
+}
+.cl-cuenta__unidades span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-texto-suave);
+}

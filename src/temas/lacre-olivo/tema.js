@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import Extras from './Extras.jsx'
 import './tema.css'
+import './secciones/base.css'
 
 // Assets opcionales del tema (jpg, webp o png): papel, pared, rama-1..3, sello, cinta, tul, lugar (foto de la recepción), flores-esquina/vertical/abajo, perla-1..3 y miniatura (la usa el catálogo).
 // Si un archivo no existe queda en null: la portada genera el papel, la cinta y el sello, y omite ramas y tul.

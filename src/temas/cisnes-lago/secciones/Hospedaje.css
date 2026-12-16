@@ -1,0 +1,20 @@
+.cl-hospedaje__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cl-hospedaje__lista li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--t-linea);
+}
+.cl-hospedaje__lista b,
+.cl-hospedaje__lista small {
+  display: block;
+}
+.cl-hospedaje__lista b {
+  font-weight: 600;
+}
+.cl-hospedaje__lista small {
+  font-size: 15px;
+  color: var(--t-texto-suave);
+}

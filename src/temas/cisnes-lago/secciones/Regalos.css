@@ -1,0 +1,43 @@
+.cl-regalos__alias {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cl-regalos__titular {
+  margin: 2px 0 14px;
+  font-size: 15px;
+  color: var(--t-texto-suave);
+}
+.cl-regalos__error {
+  color: var(--t-error);
+  font-weight: 600;
+}
+.cl-regalos__transferencia {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.cl-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.cl-chip {
+  padding: 9px 16px;
+  border: 1px solid var(--t-oliva-oscuro);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-oliva-oscuro);
+  font: 600 15px var(--t-fuente-texto);
+  cursor: pointer;
+}
+.cl-chip[aria-pressed="true"] {
+  background: var(--t-oliva-oscuro);
+  color: var(--t-blanco-texto);
+}
+.cl-chip:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 2px;
+}

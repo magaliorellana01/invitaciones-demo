@@ -1,0 +1,30 @@
+[data-tema="cisnes-lago"] {
+  --t-fondo: #f4f1ea;
+  --t-superficie: #ece6da;
+  --t-fondo-2: var(--t-superficie);
+  --t-oliva: #77754f; /* ramitas y líneas: como texto no llega a 4,5:1 sobre el fondo */
+  --t-oliva-oscuro: #4a4935;
+  --t-salvia: #9a9d7b;
+  --t-beige: #c2b29a;
+  --t-texto: #3f3a30;
+  --t-texto-suave: #6b6455;
+  --t-dorado: #b8924f;
+  --t-dorado-claro: #eedcb0; /* el "&" sobre las pinturas oscurecidas */
+  --t-linea: #d8d0c0;
+  --t-blanco-texto: #f7f3ea;
+  --t-sombra: #1f2119; /* velos sobre las pinturas y sombras */
+  --t-error: #8f2d22;
+
+  /* Paleta del dress code */
+  --t-paleta-1: #9a9d7b;
+  --t-paleta-2: #6b6a4c;
+  --t-paleta-3: #4a4935;
+  --t-paleta-4: #c2b29a;
+  --t-paleta-5: #ece5d8;
+
+  --t-fuente-script: "Pinyon Script", cursive;
+  --t-fuente-texto: "Cormorant Garamond", Georgia, serif;
+
+  font-family: var(--t-fuente-texto);
+  color: var(--t-texto);
+}
