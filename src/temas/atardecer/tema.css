@@ -1,0 +1,51 @@
+[data-tema="atardecer"] {
+  --t-papel: #f2ece3;
+  --t-papel-2: #e5dbce;
+  --t-tinta: #3d3530;
+  --t-tinta-suave: #6b5f57;
+  --t-acento: #7a6455;
+  --t-linea: #cbb9a4;
+  --t-claro: #fbf8f3;
+  --t-error: #8f2d22;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-papel);
+  --t-fondo-2: var(--t-papel-2);
+
+  /* Paleta del dress code */
+  --t-paleta-1: #e6dccd;
+  --t-paleta-2: #cbb9a4;
+  --t-paleta-3: #a8927e;
+  --t-paleta-4: #7a6455;
+  --t-paleta-5: #4e3f38;
+
+  --t-fuente-inicial: "Monsieur La Doulaise", cursive;
+  --t-fuente-titulo: "Marcellus", Georgia, serif;
+  --t-fuente-texto: "Courier Prime", "Courier New", monospace;
+  --t-fuente-mano: "La Belle Aurore", cursive;
+
+  font-family: var(--t-fuente-texto);
+  color: var(--t-tinta);
+}
+
+[data-tema="atardecer"] .invitacion {
+  position: relative;
+  background: var(--t-papel) url("./assets/papel.webp") repeat;
+  overflow-x: clip;
+}
+
+/* con la portada puesta, la capa es transparente: el lienzo se abre sobre la foto de la invitación */
+[data-tema="atardecer"] .capa-portada:has(.at-portada) {
+  background: transparent;
+}
+
+/* Pantallas anchas: la foto desenfocada a los costados de la columna */
+@media (min-width: 461px) {
+  [data-tema="atardecer"]::before {
+    content: "";
+    position: fixed;
+    inset: -30px;
+    background: url("./assets/fondo.webp") center / cover no-repeat;
+    filter: blur(12px);
+  }
+}
