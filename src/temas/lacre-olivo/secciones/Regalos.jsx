@@ -1,10 +1,48 @@
+import { useEffect, useRef, useState } from 'react'
+import { copiarTexto } from '../../../logica/copiar.js'
+import Decoracion from '../Decoracion.jsx'
+import { DECORACIONES } from '../decoraciones.js'
+import './base.css'
 import './Regalos.css'
 
-// TODO: diseñar la sección "regalos" de Lacre y olivo.
-export default function Regalos() {
+const MS_AVISO = 2500
+
+export default function Regalos({ evento, tema }) {
+  const d = DECORACIONES.regalos
+  // null | 'copiado' | 'error'
+  const [aviso, setAviso] = useState(null)
+  const timer = useRef(null)
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const copiar = async () => {
+    const ok = await copiarTexto(evento.alias)
+    setAviso(ok ? 'copiado' : 'error')
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setAviso(null), MS_AVISO)
+  }
+
   return (
-    <section className="lo-regalos">
-      <h2>Regalos</h2>
+    <section className="lo-s lo-regalos">
+      <Decoracion tipo="flor" src={tema.assets['flores-esquina']} d={d.flores} />
+
+      <div className="lo-oval">
+        <h2 className="lo-titulo">Nuestro regalo</h2>
+        <p className="lo-p lo-regalos__texto">{evento.fraseRegalos}</p>
+        <p className="lo-regalos__alias">{evento.alias}</p>
+        <p className="lo-regalos__titular">Titular: {evento.titularAlias}</p>
+        <button type="button" className="lo-btn lo-btn--claro" onClick={copiar}>
+          {aviso === 'copiado' ? '¡Alias copiado!' : 'Copiar alias'} <span aria-hidden="true">⧉</span>
+        </button>
+        <span className="lo-solo-lector" role="status">
+          {aviso === 'copiado' && 'Alias copiado al portapapeles'}
+          {aviso === 'error' && 'No se pudo copiar. Copialo a mano.'}
+        </span>
+        {aviso === 'error' && <p className="lo-regalos__error">No se pudo copiar: copialo a mano.</p>}
+      </div>
+
+      <Decoracion src={tema.assets['perla-1']} d={d.perlaGrande} />
+      <Decoracion src={tema.assets['perla-3']} d={d.perlaChica} />
     </section>
   )
 }

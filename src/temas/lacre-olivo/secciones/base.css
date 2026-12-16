@@ -1,0 +1,130 @@
+/* Estilos compartidos por las 5 secciones (réplica de docs/referencia/secciones-referencia.html).
+   Medidas en px sobre una columna de 390 px. */
+.lo-s {
+  position: relative; /* sin z-index: las decoraciones compiten por capa entre secciones, como en la referencia */
+  padding: 0 0 10px;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: normal; /* como la referencia: solo los párrafos (.lo-p) llevan 1.5 */
+}
+.lo-s *,
+.lo-s *::before,
+.lo-s *::after {
+  box-sizing: border-box;
+}
+
+/* ---- Decoraciones ---- */
+.lo-dec {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+.lo-sombra {
+  filter: drop-shadow(3px 7px 6px color-mix(in srgb, var(--t-sombra) 28%, transparent));
+}
+.lo-tul {
+  -webkit-mask:
+    linear-gradient(90deg, transparent, black 22%, black 78%, transparent),
+    linear-gradient(transparent, black 20%, black 80%, transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, transparent, black 22%, black 78%, transparent),
+    linear-gradient(transparent, black 20%, black 80%, transparent);
+  mask-composite: intersect;
+}
+
+/* ---- Tipografía ---- */
+.lo-titulo {
+  margin: 0;
+  font-family: var(--t-fuente-script);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.05;
+  color: var(--t-oliva-oscuro);
+  text-align: center;
+}
+/* el título recibe el foco al abrir la portada (no es un control) */
+.lo-titulo:focus {
+  outline: none;
+}
+.lo-eb {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.lo-p {
+  max-width: 29ch;
+  line-height: 1.5;
+  font-size: 17px;
+  margin: 0 auto 12px;
+  text-align: center;
+}
+.lo-ramita {
+  display: block;
+  width: 74px;
+  height: 22px;
+  margin: 14px auto;
+}
+
+/* ---- Panel en arco con moldura ---- */
+.lo-arco {
+  position: relative;
+  margin: 0 22px;
+  padding: 120px 28px 40px;
+  border-radius: 173px 173px 18px 18px;
+  background: var(--t-crema-2);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, white 90%, transparent),
+    inset 0 0 0 9px var(--t-crema-2),
+    inset 0 0 0 10px color-mix(in srgb, var(--t-dorado) 45%, transparent),
+    inset 0 2px 6px 9px color-mix(in srgb, var(--t-dorado) 10%, transparent),
+    0 18px 30px -18px color-mix(in srgb, var(--t-sombra) 35%, transparent);
+}
+
+/* ---- Botón píldora ---- */
+.lo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--t-oliva-oscuro);
+  color: var(--t-texto-claro);
+  font: 600 14px/normal var(--t-fuente-texto);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 16px -8px color-mix(in srgb, var(--t-sombra) 60%, transparent);
+}
+.lo-btn--claro {
+  background: var(--t-crema-2);
+  color: var(--t-oliva-oscuro);
+}
+.lo-btn--borde {
+  border: 1px solid var(--t-oliva-oscuro);
+  background: transparent;
+  color: var(--t-oliva-oscuro);
+  box-shadow: none;
+}
+.lo-btn:focus-visible {
+  outline: 3px solid var(--t-dorado);
+  outline-offset: 3px;
+}
+.lo-oliva .lo-btn:focus-visible,
+.lo-oval .lo-btn:focus-visible {
+  outline-color: var(--t-texto-claro);
+}
+
+/* Solo para lectores de pantalla */
+.lo-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

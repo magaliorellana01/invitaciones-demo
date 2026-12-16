@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet"><style>
+
+
+
+
+:root{--crema:#f6f1e8;--crema2:#fbf8f2;--oliva:#5e6e4b;--oliva-o:#45532f;--salvia:#a3ae8f;--beige:#ddd0bd;--dorado:#b39a64;--texto:#3a4130;--claro:#f6f1e8}
+*{box-sizing:border-box}body{margin:0;background:#ccc}
+.col{width:390px;margin:0 auto;background:var(--crema) url(papel.webp) center/600px repeat;font-family:"Cormorant Garamond";color:var(--texto);overflow:hidden;position:relative}
+.s{position:relative;padding:0 0 10px}
+.dec{position:absolute;pointer-events:none}
+.sh{filter:drop-shadow(3px 7px 6px rgba(40,45,30,.28))}
+.gv{font-family:"Great Vibes";font-weight:400}
+.t{font-size:46px;line-height:1.05;color:var(--oliva-o);text-align:center;margin:0}
+.eb{font-size:12px;letter-spacing:.32em;text-transform:uppercase;text-align:center;font-weight:600;margin:0 0 6px}
+p{font-size:17px;line-height:1.5;text-align:center;margin:0 auto 12px;max-width:29ch}
+.ram{display:block;margin:14px auto;width:74px;height:22px}
+/* panel en arco con moldura */
+.arcpan{position:relative;margin:0 22px;background:var(--crema2);border-radius:173px 173px 18px 18px;padding:120px 28px 40px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 9px var(--crema2),inset 0 0 0 10px rgba(179,154,100,.45),inset 0 2px 6px 9px rgba(120,100,70,.10),0 18px 30px -18px rgba(60,55,40,.35)}
+.acc{margin:18px auto 0;max-width:250px;border:1px solid var(--beige);background:#fff8;padding:14px 12px 12px;text-align:center}
+.acc .a{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}.acc .b{font-family:"Great Vibes";font-size:34px;color:var(--oliva-o);line-height:1.1}
+.acc hr{border:0;border-top:1px solid var(--beige);margin:8px 18px}.acc .c{font-size:13px;letter-spacing:.06em}
+.ola{display:block;width:100%;height:70px}
+.oliva{background:var(--oliva);color:var(--claro)}
+.oliva .t{color:var(--claro)}.oliva p{color:var(--claro)}
+.foto{display:block;margin:6px auto 0;width:300px;height:370px;border-radius:150px 150px 10px 10px;object-fit:cover;border:6px solid var(--crema2);box-shadow:0 14px 26px -12px rgba(0,0,0,.45);position:relative;z-index:2}
+.ficha{background:transparent;text-align:center;padding:22px 26px 10px}
+.lug{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:4px 0 6px}
+.dir{font-size:15px;display:flex;gap:6px;justify-content:center;align-items:flex-start;margin:0 auto 14px;max-width:26ch;text-align:left}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--oliva-o);color:#f6f1e8;border-radius:999px;padding:13px 26px;font:600 14px "Cormorant Garamond";letter-spacing:.06em;box-shadow:0 8px 16px -8px rgba(40,45,30,.6)}
+.btn.claro{background:var(--crema2);color:var(--oliva-o)}
+.btn.borde{background:transparent;color:var(--oliva-o);border:1px solid var(--oliva-o);box-shadow:none}
+.sep{display:flex;align-items:center;gap:10px;justify-content:center;margin:20px auto;width:200px;color:var(--dorado)}.sep i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a964,transparent)}
+.cir{display:flex;gap:16px;justify-content:center;margin:16px 0 8px}
+.cir div{text-align:center;font-style:italic;font-size:14px}
+.cir b{display:block;width:52px;height:52px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 0 4px var(--crema2),0 0 0 5px var(--beige),0 6px 10px -4px rgba(40,45,30,.35)}
+.oval{position:relative;margin:0 22px;background:var(--oliva);color:var(--claro);border-radius:170px 170px 26px 26px;padding:96px 26px 36px;text-align:center;box-shadow:inset 0 0 0 8px var(--oliva),inset 0 0 0 9px rgba(246,241,232,.35),0 18px 30px -16px rgba(40,45,30,.45)}
+.oval .t{color:var(--claro)}
+.pill{display:block;margin:12px auto 10px;max-width:260px;background:var(--crema2);color:var(--oliva-o);border-radius:999px;padding:12px 18px;font-size:19px;letter-spacing:.05em;text-align:center;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.pie{text-align:center;padding:30px 0 70px;font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.tulf{-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 20%,#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-composite:intersect}
+</style></head><body><div class="col">
+
+<!-- BIENVENIDA -->
+<section class="s" style="padding-top:34px">
+  <img class="dec sh" src="flores-esquina.webp" style="left:-60px;top:-20px;width:200px;z-index:3">
+  <img src="tul.webp" class="dec tulf" style="right:-190px;top:-30px;width:380px;transform:rotate(-38deg);opacity:.75;z-index:1">
+  <div class="arcpan">
+    <h2 class="t gv">Queridos<br>invitados</h2>
+    <svg class="ram" viewBox="0 0 74 22"><path d="M2 11H72M37 11c-6-7-12-8-18-6 6 3 12 5 18 6zm0 0c6-7 12-8 18-6-6 3-12 5-18 6zm-9 0c-3-4-7-5-11-4 4 2 7 3 11 4zm18 0c3-4 7-5 11-4-4 2-7 3-11 4z" fill="none" stroke="#5e6e4b" stroke-width="1"/></svg>
+    <p>Con muchísima alegría queremos compartir con vos uno de los días más importantes de nuestras vidas: el día de nuestra boda.</p>
+    <div class="acc"><div class="a">Hemos reservado</div><div class="b">tu lugar</div><hr><div class="c">sábado 20 de marzo de 2027 · 18:00 h</div></div>
+  </div>
+  <img class="dec" src="perla-2.webp" style="left:30px;top:520px;width:14px">
+</section>
+
+<!-- LUGAR -->
+<section class="s" style="padding:0">
+  <img src="tul.webp" class="dec tulf" style="left:-170px;top:-34px;width:440px;transform:rotate(6deg);opacity:.7;z-index:3">
+  <svg class="ola" viewBox="0 0 390 70" preserveAspectRatio="none"><path d="M0 40 C90 0 180 70 270 30 C320 10 360 18 390 30 V70 H0Z" fill="#5e6e4b"/></svg>
+  <div class="oliva" style="padding:4px 0 0;margin-top:-1px">
+    <svg class="ram" viewBox="0 0 74 22"><path d="M2 11H72M37 11c-6-7-12-8-18-6 6 3 12 5 18 6zm0 0c6-7 12-8 18-6-6 3-12 5-18 6z" fill="none" stroke="#f6f1e8" stroke-opacity=".75" stroke-width="1"/></svg>
+    <div style="text-align:center;font-size:34px;line-height:1">Dónde</div>
+    <div class="t gv" style="font-size:44px;margin-bottom:12px">nos encontramos</div>
+    <div style="height:180px;position:relative"><img class="foto" src="salon.webp" style="position:absolute;left:45px;top:0"><img class="dec sh" src="flores-abajo.webp" style="right:-36px;top:300px;width:170px;transform:rotate(-14deg);z-index:4"></div>
+  </div>
+  <div style="height:200px"></div>
+  
+  <div class="ficha">
+    <div class="eb">Recepción · 20:00 h</div>
+    <div class="lug">Quinta Los Aromos</div>
+    <div class="dir"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 17s6-6.2 6-10A6 6 0 0 0 1 7c0 3.8 6 10 6 10z" fill="none" stroke="#45532f"/><circle cx="7" cy="7" r="2" fill="none" stroke="#45532f"/></svg>Camino de los Aromos 450, Ituzaingó</div>
+    <span class="btn">Cómo llegar <span>→</span></span>
+    <div class="sep"><i></i>❦<i></i></div>
+    <div class="eb">Ceremonia · 18:00 h</div>
+    <div class="lug">Parroquia Nuestra Señora del Carmen</div>
+    <div class="dir"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 17s6-6.2 6-10A6 6 0 0 0 1 7c0 3.8 6 10 6 10z" fill="none" stroke="#45532f"/><circle cx="7" cy="7" r="2" fill="none" stroke="#45532f"/></svg>Ituzaingó, Buenos Aires</div>
+    <span class="btn borde">Cómo llegar <span>→</span></span>
+  </div>
+  <div style="position:relative;height:190px;margin-top:6px"><img src="tul.webp" class="dec tulf" style="right:-120px;bottom:10px;width:420px;transform:rotate(-10deg);opacity:.75"><img class="dec sh" src="hortensias.webp" style="left:-36px;bottom:-24px;width:220px;z-index:2"></div>
+</section>
+
+<!-- DRESS CODE -->
+<section class="s" style="padding-top:40px">
+  <img class="dec sh" src="flores-vertical.webp" style="right:-24px;top:10px;height:200px;transform:rotate(14deg);z-index:3">
+  <h2 class="t gv">Dress code</h2>
+  <div class="eb" style="margin-top:6px">Formal en tonos naturales</div>
+  <p>Nos encantaría que nos acompañes con un look en la paleta de nuestro día.</p>
+  <div class="cir"><div><b style="background:#45532f"></b>Oliva</div><div><b style="background:#a3ae8f"></b>Salvia</div><div><b style="background:#ddd0bd"></b>Arena</div></div>
+  <p style="font-style:italic;font-size:15px">Por favor, evitá el blanco: es para la novia.</p>
+  <svg class="ram" viewBox="0 0 74 22"><path d="M2 11H72M37 11c-6-7-12-8-18-6 6 3 12 5 18 6zm0 0c6-7 12-8 18-6-6 3-12 5-18 6z" fill="none" stroke="#5e6e4b" stroke-width="1"/></svg>
+</section>
+
+<!-- REGALOS -->
+<section class="s" style="padding-top:20px">
+  <img class="dec sh" src="flores-esquina.webp" style="left:-40px;top:-10px;width:170px;transform:rotate(-8deg);z-index:3">
+  <div class="oval">
+    <h2 class="t gv">Nuestro regalo</h2>
+    <p style="margin-top:10px">Tu presencia es nuestro mejor regalo. Si además querés hacernos un presente, podés colaborar con nuestra luna de miel.</p>
+    <div class="pill">camila.joaquin.boda</div>
+    <div style="font-size:13px;opacity:.9;margin-bottom:14px">Titular: Camila Fernández</div>
+    <span class="btn claro">Copiar alias <span>⧉</span></span>
+  </div>
+  <img class="dec" src="perla-1.webp" style="right:40px;top:40px;width:20px"><img class="dec" src="perla-3.webp" style="right:28px;top:72px;width:12px">
+</section>
+
+<!-- CONFIRMACION -->
+<section class="s" style="padding-top:36px">
+  <img src="tul.webp" class="dec tulf" style="left:-230px;top:-10px;width:400px;transform:rotate(30deg);opacity:.7;z-index:1">
+  <img class="dec sh" src="flores-abajo.webp" style="right:-46px;top:150px;width:170px;transform:rotate(-70deg);z-index:3">
+  <div class="arcpan" style="padding-top:110px">
+    <h2 class="t gv">¿Nos<br>acompañás?</h2>
+    <p style="margin-top:12px">Confirmá tu asistencia antes del 6 de marzo así te guardamos tu lugar.</p>
+    <div style="text-align:center;margin-top:8px"><span class="btn">Confirmar por WhatsApp <span>→</span></span></div>
+    <div style="text-align:center;margin-top:12px"><span class="btn borde">No podemos ir</span></div>
+  </div>
+  <div class="pie">Camila &amp; Joaquín · 20.03.2027<br><span style="opacity:.7">Invitación hecha por OESTACK</span></div>
+  <img src="tul.webp" class="dec tulf" style="left:-120px;bottom:-60px;width:600px;transform:rotate(-6deg);opacity:.9">
+  <img class="dec" src="perla-2.webp" style="left:60px;bottom:40px;width:16px"><img class="dec" src="perla-3.webp" style="left:110px;bottom:22px;width:11px">
+</section>
+</div></body></html>

@@ -1,16 +1,13 @@
-// Ramita mínima de separación: tallo con pocas hojas en línea (decorativa).
+// Ramita de separación, dibujada como en la referencia (secciones-referencia.html).
+// completa: 4 hojas grandes y chicas; corta: solo las 2 hojas centrales.
 // El color lo da el contenedor (currentColor).
-export default function Ramita({ className }) {
-  const hojas = [-36, -18, 0, 18, 36]
+export default function Ramita({ className, corta = false }) {
+  const tallo = 'M2 11H72'
+  const centrales = 'M37 11c-6-7-12-8-18-6 6 3 12 5 18 6zm0 0c6-7 12-8 18-6-6 3-12 5-18 6z'
+  const laterales = 'M28 11c-3-4-7-5-11-4 4 2 7 3 11 4zm18 0c3-4 7-5 11-4-4 2-7 3-11 4z'
   return (
-    <svg className={className} viewBox="-50 -12 100 24" aria-hidden="true" focusable="false">
-      <path d="M-46 0 H46" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-      {hojas.map((x) => (
-        <g key={x}>
-          <ellipse cx={x} cy="-5" rx="3.6" ry="1.7" transform={`rotate(-35 ${x} -5)`} fill="currentColor" />
-          <ellipse cx={x} cy="5" rx="3.6" ry="1.7" transform={`rotate(35 ${x} 5)`} fill="currentColor" />
-        </g>
-      ))}
+    <svg className={`lo-ramita ${className ?? ''}`} viewBox="0 0 74 22" aria-hidden="true" focusable="false">
+      <path d={tallo + centrales + (corta ? '' : laterales)} fill="none" stroke="currentColor" strokeWidth="1" />
     </svg>
   )
 }

@@ -22,3 +22,7 @@ export const fechaCorta = (iso) =>
   })
     .format(aFecha(iso))
     .replaceAll('/', '.')
+
+// "6 de marzo"
+export const fechaDiaMes = (iso) =>
+  new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(aFecha(iso))

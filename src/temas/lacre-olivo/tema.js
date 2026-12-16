@@ -60,7 +60,9 @@ const tema = {
     cinta: buscar('cinta'),
     tul: buscar('tul'),
     miniatura: buscar('miniatura'),
-    lugar: buscar('lugar'), // foto de la recepción (opcional)
+    lugar: buscar('lugar'), // foto de la recepción (opcional; si no está se usa salon)
+    salon: buscar('salon'),
+    hortensias: buscar('hortensias'),
     pared: buscar('pared'),
     'flores-esquina': buscar('flores-esquina'),
     'flores-vertical': buscar('flores-vertical'),

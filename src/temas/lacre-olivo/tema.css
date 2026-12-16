@@ -9,6 +9,9 @@
   --t-dorado: #b39a64;
   --t-texto: #3a4130;
   --t-texto-claro: #f6f1e8;
+  --t-crema-2: #fbf8f2; /* paneles de las secciones (un poco más claro que --t-fondo) */
+  --t-filete: #c9a964; /* filete dorado de los separadores */
+  --t-sombra: #282d1e; /* base de todas las sombras (se mezcla con transparencia) */
 
   /* Degradado dorado metálico del monograma de la portada */
   --t-oro-1: #8a6a35;
@@ -30,6 +33,7 @@
 [data-tema="lacre-olivo"] .invitacion {
   position: relative;
   isolation: isolate;
+  overflow: clip; /* las decoraciones que se salen del borde se recortan */
 }
 [data-tema="lacre-olivo"] .invitacion::before {
   content: "";

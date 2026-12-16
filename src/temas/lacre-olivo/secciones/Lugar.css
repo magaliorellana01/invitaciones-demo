@@ -1,207 +1,109 @@
-/* ---- Ajuste a mano de la rama sobre la foto ----
-   --rama-x / --rama-y: distancia de la rama al borde derecho / inferior de la foto
-   (negativo = sale hacia afuera). --rama-ancho: tamaño. --rama-giro: rotación. */
 .lo-lugar {
-  --rama-x: -1.2rem;
-  --rama-y: -0.6rem;
-  --rama-ancho: 6.5rem;
-  --rama-giro: 0deg;
-  --rama-opacidad: 0.95;
-
-  position: relative;
-  margin-top: -1px;
-  text-align: center;
-  color: var(--t-texto-claro);
+  padding: 0;
+  color: var(--t-texto);
 }
-
-/* ---- Ondas: relleno oliva; lo transparente deja ver el papel ---- */
-.lo-lugar__onda {
+.lo-lugar__ola {
   display: block;
   width: 100%;
-  height: 2.75rem;
+  height: 70px;
   fill: var(--t-oliva);
 }
-.lo-lugar__onda--abajo {
-  transform: scaleY(-1);
-}
-
-.lo-lugar__fondo {
-  margin: -1px 0;
-  padding: 0.5rem 1.5rem 0.5rem;
+.lo-oliva {
+  margin-top: -1px;
+  padding: 4px 0 0;
   background: var(--t-oliva);
+  color: var(--t-texto-claro);
+  text-align: center;
 }
-
-/* ---- Encabezado ---- */
-.lo-lugar__encabezado {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 2.25rem;
-}
-.lo-lugar__ramita-titulo {
-  width: 4.5rem;
-  height: auto;
-  color: color-mix(in srgb, var(--t-texto-claro) 70%, transparent);
+.lo-oliva .lo-ramita {
+  color: color-mix(in srgb, var(--t-texto-claro) 75%, transparent);
 }
 .lo-lugar__titulo {
   margin: 0;
-  font-weight: 400;
-  line-height: 1.15;
+  font-weight: 500;
 }
-.lo-lugar__titulo span {
+.lo-lugar__donde {
   display: block;
+  font-size: 34px;
+  line-height: 1;
 }
-.lo-lugar__titulo-1 {
-  font-family: var(--t-fuente-texto);
-  font-size: 1.9rem;
-}
-.lo-lugar__titulo-2 {
-  font-family: var(--t-fuente-script);
-  font-size: 2.4rem;
-}
-
-/* ---- Bloque de cada lugar ---- */
-.lo-lugar__bloque {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.lo-lugar__bloque p {
-  margin: 0;
-}
-
-.lo-lugar__foto-wrap {
-  position: relative;
-  width: 80%;
-  margin-bottom: 1.5rem;
-}
-.lo-lugar__foto {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 999px 999px 0 0;
-  background: var(--t-oliva-oscuro);
-  color: color-mix(in srgb, var(--t-texto-claro) 60%, transparent);
-}
-.lo-lugar__foto::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid color-mix(in srgb, var(--t-texto-claro) 40%, transparent);
-  border-radius: 999px 999px 0 0;
-  pointer-events: none;
-}
-.lo-lugar__foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.lo-lugar__dibujo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 22% 12% 8%;
-}
-
-.lo-lugar__rama {
-  position: absolute;
-  right: var(--rama-x);
-  bottom: var(--rama-y);
-  width: var(--rama-ancho);
-  height: auto;
-  opacity: var(--rama-opacidad);
-  transform: rotate(var(--rama-giro)) scaleX(-1);
-  pointer-events: none;
-  filter: drop-shadow(1px 2px 2px color-mix(in srgb, var(--t-texto) 30%, transparent));
-}
-
-/* Ceremonia: ícono en un círculo, sin arco */
-.lo-lugar__circulo {
-  display: grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--t-texto-claro) 40%, transparent);
-  border-radius: 50%;
-}
-.lo-lugar__icono-iglesia {
-  width: 2.6rem;
-  height: 2.6rem;
+.lo-lugar__nos {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 44px;
   color: var(--t-texto-claro);
 }
 
-.lo-lugar__etiqueta {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  padding-left: 0.25em;
-  text-transform: uppercase;
+/* Foto en arco: sobresale del fondo oliva hacia el papel (la caja mide 180 px, la foto 370) */
+.lo-lugar__fotos {
+  position: relative;
+  height: 180px;
 }
-.lo-lugar__hora {
-  margin-top: 0.15rem !important;
-  font-size: 1.3rem;
-  font-weight: 500;
+.lo-lugar__foto {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  display: block;
+  width: 300px;
+  height: 370px;
+  margin-left: -150px;
+  border: 6px solid var(--t-crema-2);
+  border-radius: 150px 150px 10px 10px;
+  object-fit: cover;
+  box-shadow: 0 14px 26px -12px color-mix(in srgb, black 45%, transparent);
+}
+.lo-lugar__hueco {
+  height: 200px;
+}
+
+/* Datos de la recepción y la ceremonia */
+.lo-lugar__ficha {
+  padding: 22px 26px 10px;
+  text-align: center;
+}
+.lo-lugar__ficha .lo-eb {
+  margin-bottom: 6px;
 }
 .lo-lugar__nombre {
-  max-width: 24ch;
-  margin-top: 1rem !important;
-  font-size: 1.15rem;
+  margin: 4px 0 6px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  padding-left: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1.35;
 }
 .lo-lugar__direccion {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 0.4rem;
-  margin-top: 0.6rem !important;
-  font-size: 1rem;
+  gap: 6px;
+  max-width: 26ch;
+  margin: 0 auto 14px;
+  font-size: 15px;
+  text-align: left;
 }
-.lo-lugar__icono-ubicacion {
+.lo-lugar__pin {
   flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.lo-lugar__boton {
-  margin-top: 1.25rem;
-  padding: 0.6rem 1.6rem;
-  border-radius: 999px;
-  background: var(--t-fondo-claro);
   color: var(--t-oliva-oscuro);
-  font-size: 1.05rem;
-  font-weight: 600;
-  text-decoration: none;
 }
-.lo-lugar__boton:hover {
-  background: var(--t-texto-claro);
-}
-.lo-lugar__boton:focus-visible {
-  outline: 3px solid var(--t-texto-claro);
-  outline-offset: 3px;
-}
-
-/* ---- Separador entre ceremonia y recepción ---- */
-.lo-lugar__separador {
+.lo-lugar__sep {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  margin: 2.5rem 0;
-  color: color-mix(in srgb, var(--t-texto-claro) 70%, transparent);
+  gap: 10px;
+  width: 200px;
+  height: 22px;
+  margin: 20px auto;
+  color: var(--t-dorado);
 }
-.lo-lugar__separador i {
-  width: 2.2rem;
+.lo-lugar__sep i {
+  flex: 1;
   height: 1px;
-  background: currentColor;
+  background: linear-gradient(90deg, transparent, var(--t-filete), transparent);
 }
-.lo-lugar__ramita-sep {
-  width: 5rem;
-  height: auto;
+
+.lo-lugar__cierre {
+  position: relative;
+  height: 190px;
+  margin-top: 6px;
 }
