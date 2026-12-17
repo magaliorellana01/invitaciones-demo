@@ -9,7 +9,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: var(--t-linea); /* mientras cargan las capas, para que no se vea la foto */
+  background: var(--t-papel-2); /* mientras cargan las capas, para que no se vea la foto */
   color: var(--t-tinta);
   font: inherit;
   cursor: pointer;
@@ -37,6 +37,12 @@
   translate: -50% -50%;
   transition: transform var(--at-apertura) ease-in-out;
 }
+/* cerrado: la imagen entera. Abierta: las mitades. El cambio es instantáneo (opacity no tiene transición) */
+.at-portada:not(.at-portada--abierta) .at-portada__capa--izq,
+.at-portada:not(.at-portada--abierta) .at-portada__capa--der,
+.at-portada--abierta .at-portada__capa--entera {
+  opacity: 0;
+}
 .at-portada--abierta .at-portada__capa--izq {
   transform: translateX(-61%);
 }
@@ -60,23 +66,24 @@
 .at-portada__para,
 .at-portada__frase {
   font-family: var(--t-fuente-mano);
-  font-size: min(8cqw, 5cqh);
-  line-height: 1.55;
+  font-size: min(7cqw, 4.4cqh);
+  line-height: 1.6;
   text-wrap: balance;
 }
 .at-portada__tocar {
-  font-size: 13px;
-  letter-spacing: 0.2em;
+  font-size: 12px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 /* movimiento reducido: sin deslizamiento, fundido simple */
 @media (prefers-reduced-motion: reduce) {
   .at-portada {
-    transition: opacity var(--at-apertura) ease;
+    /* !important: styles/base.css deja las transiciones en 0.01ms y la portada desaparecería de golpe */
+    transition: opacity var(--at-apertura) ease !important;
   }
   .at-portada--abierta {
-    background: var(--t-linea);
+    background: var(--t-papel-2);
     opacity: 0;
   }
   .at-portada__capa {
@@ -86,6 +93,210 @@
     transform: none;
   }
   .at-portada--abierta .at-portada__texto {
+    opacity: 1;
+  }
+}
+
+/* ======== "Rasgar el lienzo" (Premium y Pro) ======== */
+
+/* la tela respira antes del toque */
+@media (prefers-reduced-motion: no-preference) {
+  .at-portada--animada:not(.at-portada--abierta) .at-portada__capa {
+    animation: at-respirar 6s ease-in-out infinite;
+  }
+}
+@keyframes at-respirar {
+  50% {
+    scale: 1.005;
+  }
+}
+
+/* la copia del primer bloque, en el mismo lugar que el original */
+.at-portada .at-portada__foto {
+  z-index: 0; /* encierra el z-index del rasgado: el lienzo tiene que taparlo */
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  visibility: hidden; /* hasta el toque queda el color del lienzo */
+}
+.at-portada--abierta .at-portada__foto {
+  visibility: visible;
+}
+.at-portada--abierta .at-portada__foto .at-heroe__foto {
+  animation: at-acercar var(--at-zoom) ease-out var(--at-zoom-desde) both;
+}
+@keyframes at-acercar {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* tensión y rasgado */
+.at-portada--animada.at-portada--abierta .at-portada__capa {
+  transition: none;
+}
+.at-portada--animada.at-portada--abierta .at-portada__capa--izq {
+  animation:
+    at-tension-izq var(--at-tension) linear both,
+    at-rasgar-izq var(--at-rasgado) cubic-bezier(0.5, 0, 0.4, 1) var(--at-tension) forwards;
+}
+.at-portada--animada.at-portada--abierta .at-portada__capa--der {
+  animation:
+    at-tension-der var(--at-tension) linear both,
+    at-rasgar-der var(--at-rasgado) cubic-bezier(0.5, 0, 0.4, 1) calc(var(--at-tension) + var(--at-desfase)) forwards;
+}
+@keyframes at-tension-izq {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translate(2px, 0);
+  }
+  50% {
+    transform: translate(1px, 1px) rotate(-0.15deg);
+  }
+  70% {
+    transform: translate(3px, -1px) rotate(0.15deg);
+  }
+  85% {
+    transform: translate(1px, 0) rotate(-0.1deg);
+  }
+  100% {
+    transform: translate(2px, 0);
+  }
+}
+@keyframes at-tension-der {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translate(-2px, 0);
+  }
+  50% {
+    transform: translate(-1px, -1px) rotate(0.15deg);
+  }
+  70% {
+    transform: translate(-3px, 1px) rotate(-0.15deg);
+  }
+  85% {
+    transform: translate(-1px, 0) rotate(0.1deg);
+  }
+  100% {
+    transform: translate(-2px, 0);
+  }
+}
+/* 70%: con el giro, el borde rasgado sale entero de la pantalla */
+@keyframes at-rasgar-izq {
+  from {
+    transform: translate(2px, 0);
+  }
+  to {
+    transform: translate(-70%, 9%) rotate(-4deg);
+  }
+}
+@keyframes at-rasgar-der {
+  from {
+    transform: translate(-2px, 0);
+  }
+  to {
+    transform: translate(70%, 9%) rotate(4deg);
+  }
+}
+
+/* trozos que caen desde la línea central */
+.at-portada__trozo {
+  position: absolute;
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.at-portada--abierta .at-portada__trozo {
+  animation: at-caer var(--at-dura) cubic-bezier(0.4, 0, 0.8, 0.8) var(--at-desde) forwards;
+}
+@keyframes at-caer {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--at-dx), var(--at-dy)) rotate(var(--at-giro));
+  }
+}
+
+/* la frase se escribe: un recorte que se abre de izquierda a derecha, renglón por renglón.
+   --at-sangria: el padding de cada renglón (ver base.css), para que la tinta arranque sin demora */
+.at-portada__foto .at-heroe__frase span {
+  width: max-content;
+  --at-sangria: 0px;
+  clip-path: inset(-30% calc(100% - var(--at-sangria)) -30% -10%);
+}
+.at-portada__foto .at-heroe__frase span:nth-child(2) {
+  --at-sangria: 26px;
+}
+.at-portada__foto .at-heroe__frase span:nth-child(3) {
+  --at-sangria: 58px;
+}
+.at-portada__foto .at-heroe__frase span:nth-child(4) {
+  --at-sangria: 76px;
+}
+.at-portada--abierta .at-portada__foto .at-heroe__frase span {
+  animation: at-escribir var(--at-dura) linear var(--at-desde) forwards;
+}
+@keyframes at-escribir {
+  to {
+    clip-path: inset(-30% -10% -30% -10%);
+  }
+}
+.at-portada__foto .at-corazon {
+  opacity: 0;
+}
+.at-portada--abierta .at-portada__foto .at-corazon {
+  animation: at-latir var(--at-corazon) ease-out var(--at-corazon-desde) forwards;
+}
+@keyframes at-latir {
+  from {
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* movimiento reducido en la animada: las mitades se corren sin giro ni trozos, y la frase entera */
+@media (prefers-reduced-motion: reduce) {
+  .at-portada--animada.at-portada--abierta {
+    background: transparent;
+    opacity: 1;
+  }
+  .at-portada--animada .at-portada__capa,
+  .at-portada--animada.at-portada--abierta .at-portada__capa {
+    animation: none;
+    /* !important: styles/base.css deja todas las transiciones en 0.01ms y las mitades saltarían */
+    transition: transform var(--at-apertura) ease-in-out !important;
+  }
+  .at-portada--animada.at-portada--abierta .at-portada__capa--izq {
+    animation: none;
+    transform: translateX(-61%);
+  }
+  .at-portada--animada.at-portada--abierta .at-portada__capa--der {
+    animation: none;
+    transform: translateX(61%);
+  }
+  .at-portada--animada.at-portada--abierta .at-portada__texto {
+    opacity: 0;
+  }
+  .at-portada__trozo {
+    display: none;
+  }
+  .at-portada--animada .at-portada__foto .at-heroe__foto,
+  .at-portada--animada .at-portada__foto .at-heroe__frase span,
+  .at-portada--animada .at-portada__foto .at-corazon {
+    animation: none;
+    clip-path: none;
     opacity: 1;
   }
 }

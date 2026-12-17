@@ -141,23 +141,23 @@
   object-fit: cover;
   object-position: 50% 100%;
 }
-/* sombra suave arriba a la izquierda: sin ella la frase clara no se lee sobre el cielo */
+/* bruma clara que baja desde arriba: la frase en tinta se lee sobre el cielo */
 .at-heroe__velo {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    92% 46% at 8% 8%,
-    color-mix(in srgb, var(--t-tinta) 83%, transparent) 0 52%,
-    color-mix(in srgb, var(--t-tinta) 54%, transparent) 74%,
-    transparent 100%
+  background: linear-gradient(
+    var(--t-papel),
+    color-mix(in srgb, var(--t-papel) 90%, transparent) 20%,
+    color-mix(in srgb, var(--t-papel) 68%, transparent) 33%,
+    transparent 46%
   );
 }
 .at-heroe__frase {
   position: absolute;
-  top: 26px;
+  top: 18px;
   left: 26px;
   margin: 0;
-  color: var(--t-claro);
+  color: var(--t-tinta);
   font-family: var(--t-fuente-mano);
   font-size: 24px;
   line-height: 1.15;
@@ -363,15 +363,26 @@
   text-wrap: balance;
 }
 .at-pie {
+  position: relative;
   margin: 8px -28px 0;
 }
-.at-pie .at-rasgado {
+/* el texto va centrado en el espacio que queda bajo el papel rasgado; el ramo no lo empuja */
+.at-pie__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  padding-bottom: 20px; /* compensa el papel liso que la tira deja debajo del rasgado */
+}
+.at-pie__texto p {
   margin-bottom: 6px;
 }
 .at-pie__ramo {
-  display: block;
-  width: 190px;
-  margin-top: -6px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 128px;
 }
 
 /* ---- Botones ---- */
