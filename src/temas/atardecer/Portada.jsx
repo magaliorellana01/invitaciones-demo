@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Composicion from './Adornos.jsx'
 import { APERTURA_SIMPLE_MS, RASGADO, RASGADO_TOTAL_MS, TROZOS } from './composicion.js'
 import { Corazon } from './Dibujos.jsx'
 import Rasgado from './Rasgado.jsx'
@@ -106,6 +107,13 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
       <img className="at-portada__capa at-portada__capa--entera" src={lienzo} alt="" />
       <img className="at-portada__capa at-portada__capa--izq" src={assets['lienzo-izq']} alt="" />
       <img className="at-portada__capa at-portada__capa--der" src={assets['lienzo-der']} alt="" />
+      {/* lo escrito y dibujado sobre la tela: la misma composición entera y en cada mitad, recortada a su lado.
+          Llevan las clases de las capas, así se mueven exactamente con ellas */}
+      {['entera', 'izq', 'der'].map((parte) => (
+        <span key={parte} className={`at-portada__capa at-portada__capa--${parte} at-portada__dibujos`}>
+          <Composicion evento={evento} textos={textos} invitado={invitado} />
+        </span>
+      ))}
       {animada &&
         TROZOS.map((t) => (
           <img
@@ -116,11 +124,6 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
             style={{ left: `${t.x}%`, top: `${t.y}%`, width: t.ancho, '--at-dx': `${t.dx}px`, '--at-dy': `${t.dy}cqh`, '--at-giro': `${t.giro}deg`, '--at-desde': `${t.desde}ms`, '--at-dura': `${t.dura}ms` }}
           />
         ))}
-      <span className="at-portada__texto" aria-hidden="true">
-        {invitado && <span className="at-portada__para">{textos.para.replace('{nombre}', invitado.nombre)}</span>}
-        <span className="at-portada__frase">{textos.lienzo}</span>
-        <span className="at-portada__tocar">{textos.tocar}</span>
-      </span>
     </button>
   )
 }

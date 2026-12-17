@@ -3,6 +3,9 @@
 // anillos.webp mide 900 × 1126. Tarjeta en blanco de la foto: centro y ancho en % de la imagen, y su giro.
 export const TARJETA_ANILLOS = { x: 73.2, y: 59.4, ancho: 29, giro: 13 }
 
+// Corona del monograma de la portada: radio y ángulos de cada rama (90° abajo, 270° arriba) y sus hojas
+export const CORONA = { radio: 52, desde: 98, hasta: 244, hojas: 11 }
+
 // ---- Portada ---- (tiempos en milisegundos, contados desde el toque)
 
 // Estándar (y movimiento reducido): las dos mitades se corren y listo

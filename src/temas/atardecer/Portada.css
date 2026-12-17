@@ -49,31 +49,168 @@
 .at-portada--abierta .at-portada__capa--der {
   transform: translateX(61%);
 }
-.at-portada__texto {
+/* ---- composición sobre la tela: monograma, firuletes, fecha y marco ---- */
+.at-tela {
+  --at-corona: min(19cqh, 36cqw);
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8cqh;
-  padding: 0 36px;
-  transition: opacity 200ms ease;
+  gap: 1.7cqh;
+  padding: calc(27cqh - var(--at-corona) / 2) 36px 0;
 }
-.at-portada--abierta .at-portada__texto {
-  opacity: 0;
+/* velo de luz detrás de lo escrito, para que se lea sobre los pliegues más oscuros; sin bordes */
+.at-tela::before {
+  content: "";
+  position: absolute;
+  inset: 8% -18% 10%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--t-claro) 70%, transparent),
+    color-mix(in srgb, var(--t-claro) 52%, transparent) 62%,
+    transparent
+  );
 }
 .at-portada__para,
 .at-portada__frase {
   font-family: var(--t-fuente-mano);
-  font-size: min(7cqw, 4.4cqh);
-  line-height: 1.6;
+  font-size: min(6.4cqw, 3.8cqh);
+  line-height: 1.55;
   text-wrap: balance;
 }
 .at-portada__tocar {
   font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+/* la capa de dibujos ocupa la misma caja que las del lienzo; adentro, la composición del tamaño de la portada */
+.at-portada__dibujos {
+  display: block;
+  pointer-events: none;
+}
+.at-portada__dibujos.at-portada__capa--izq {
+  clip-path: inset(0 50% 0 0);
+}
+.at-portada__dibujos.at-portada__capa--der {
+  clip-path: inset(0 0 0 50%);
+}
+.at-portada__dibujos .at-tela {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 100cqw;
+  height: 100cqh;
+  translate: -50% -50%;
+}
+
+.at-tela__monograma {
+  position: relative;
+  flex: none;
+  width: var(--at-corona);
+  height: var(--at-corona);
+  color: var(--t-acento);
+}
+.at-tela__monograma svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.at-tela__iniciales {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  color: var(--t-tinta);
+  font-family: "Cormorant Garamond", var(--t-fuente-titulo);
+  font-weight: 300;
+  font-size: calc(var(--at-corona) * 0.37);
+  font-variant-numeric: lining-nums;
+  line-height: 1;
+}
+.at-tela__y {
+  font-style: italic;
+  font-size: 0.82em;
+}
+.at-tela__anillos {
+  display: block;
+  color: var(--t-acento);
+}
+.at-tela__firulete {
+  flex: none;
+  color: var(--t-acento);
+}
+.at-tela__firulete--abajo {
+  scale: 1 -1;
+}
+.at-tela__fecha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+.at-tela__fecha svg {
+  color: var(--t-acento);
+}
+.at-tela__pie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2.4cqh;
+}
+.at-tela__pie .at-corazon {
+  width: 14px;
+  height: 17px;
+  margin: 0;
+  color: var(--t-acento);
+}
+
+/* marco a 16 px: cuatro esquinas dibujadas y las líneas que las unen */
+.at-tela__marco {
+  position: absolute;
+  inset: 16px;
+  color: var(--t-acento);
+  background:
+    linear-gradient(currentColor, currentColor) top / calc(100% - 96px) 1px,
+    linear-gradient(currentColor, currentColor) bottom / calc(100% - 96px) 1px,
+    linear-gradient(currentColor, currentColor) left / 1px calc(100% - 96px),
+    linear-gradient(currentColor, currentColor) right / 1px calc(100% - 96px);
+  background-repeat: no-repeat;
+  opacity: 0.75;
+}
+.at-tela__esquina {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+}
+.at-tela__esquina svg {
+  display: block;
+}
+.at-tela__esquina--ai {
+  top: 0;
+  left: 0;
+}
+.at-tela__esquina--ad {
+  top: 0;
+  right: 0;
+  scale: -1 1;
+}
+.at-tela__esquina--bi {
+  bottom: 0;
+  left: 0;
+  scale: 1 -1;
+}
+.at-tela__esquina--bd {
+  right: 0;
+  bottom: 0;
+  scale: -1 -1;
 }
 
 /* movimiento reducido: sin deslizamiento, fundido simple */
@@ -91,9 +228,6 @@
   }
   .at-portada--abierta .at-portada__capa {
     transform: none;
-  }
-  .at-portada--abierta .at-portada__texto {
-    opacity: 1;
   }
 }
 
@@ -285,9 +419,6 @@
   .at-portada--animada.at-portada--abierta .at-portada__capa--der {
     animation: none;
     transform: translateX(61%);
-  }
-  .at-portada--animada.at-portada--abierta .at-portada__texto {
-    opacity: 0;
   }
   .at-portada__trozo {
     display: none;
