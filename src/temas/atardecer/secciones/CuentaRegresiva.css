@@ -1,0 +1,34 @@
+/* franja de papel más oscuro, con las dos orillas rasgadas */
+.at-cuenta {
+  position: relative;
+  padding: 72px 20px 68px;
+  background: var(--t-papel-2);
+}
+.at-cuenta__unidades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 340px;
+  margin: 0 auto 6px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.at-cuenta__unidades b {
+  display: block;
+  font-family: var(--t-fuente-titulo);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.at-cuenta__unidades span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.at-cuenta__cierre {
+  margin: 0;
+  font-family: var(--t-fuente-titulo);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
