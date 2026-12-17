@@ -66,12 +66,22 @@
 }
 
 /* tarjeta con punta abajo */
+/* la línea bordó es el fondo que asoma alrededor de la capa clara */
 .vl-punta {
   --vl-punta: 36px;
-  background: var(--t-claro);
+  position: relative;
+  background: var(--t-bordo);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--vl-punta)), 50% 100%, 0 calc(100% - var(--vl-punta)));
 }
+.vl-punta::before {
+  content: "";
+  position: absolute;
+  inset: 1.500px;
+  background: var(--t-claro);
+  clip-path: inherit;
+}
 .vl-punta__dentro {
+  position: relative;
   padding: 26px 22px calc(var(--vl-punta) + 14px);
 }
 

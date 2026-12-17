@@ -11,10 +11,10 @@
   --t-fondo: var(--t-crema);
   --t-fondo-2: var(--t-lino);
 
-  /* Dress code: colores a evitar (beige, bordó, malva) */
-  --t-evitar-1: #d9c7b5;
-  --t-evitar-2: #7a1424;
-  --t-evitar-3: #a3727a;
+  /* Paleta del dress code (beige, bordó, malva) */
+  --t-paleta-1: #d9c7b5;
+  --t-paleta-2: #7a1424;
+  --t-paleta-3: #a3727a;
 
   --t-fuente-script: "Allura", cursive;
   --t-fuente-titulo: "Playfair Display", Georgia, serif;
@@ -22,4 +22,10 @@
 
   font-family: var(--t-fuente-texto);
   color: var(--t-tinta);
+}
+
+/* lino como fondo continuo */
+[data-tema="vino-lino"] .invitacion {
+  background: var(--t-crema) url("./assets/lino.webp") top center / 460px;
+  overflow-x: clip;
 }
