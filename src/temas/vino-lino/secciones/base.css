@@ -362,6 +362,213 @@
   color: var(--t-bordo);
 }
 
+/* ---- cuenta regresiva ---- */
+.vl-cuenta > .vl-rasgado {
+  margin-bottom: -1px;
+}
+.vl-cuenta > .vl-rasgado--invertido {
+  margin: -1px 0 0;
+}
+.vl-cuenta__franja {
+  padding: 2px 12px;
+  background: url("../assets/bordo.webp") center / 460px;
+  color: var(--t-crema);
+}
+.vl-cuenta__titulo {
+  margin: 0 0 10px;
+  padding-left: 0.2em;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.vl-cuenta__unidades {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.vl-cuenta__unidades b {
+  display: block;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.vl-cuenta__unidades span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---- itinerario: línea al medio y momentos alternados, algo encimados en altura ---- */
+.vl-programa {
+  padding: 0 14px;
+}
+.vl-programa__lista {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 68px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-programa__lista::before {
+  content: "";
+  position: absolute;
+  top: 68px;
+  bottom: 68px;
+  left: calc(50% - 0.500px);
+  width: 1px;
+  background: var(--t-bordo);
+}
+.vl-programa__lista li {
+  position: relative;
+  grid-column: 1;
+  align-self: center;
+  padding: 0 18px;
+}
+.vl-programa__lista li:nth-child(even) {
+  grid-column: 2;
+}
+.vl-programa__lista li::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 6px);
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--t-bordo);
+}
+.vl-programa__lista li:nth-child(even)::after {
+  right: auto;
+  left: -6px;
+}
+.vl-programa__nombre {
+  margin: 0;
+  font-family: var(--t-fuente-titulo);
+  font-size: 19px;
+  color: var(--t-bordo);
+}
+
+/* ---- nosotros y playlist ---- */
+.vl-historia {
+  padding: 0 34px;
+}
+.vl-historia__titulo {
+  margin: 0;
+  font-family: var(--t-fuente-script);
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--t-bordo);
+}
+.vl-historia .vl-separador {
+  color: var(--t-bordo);
+}
+.vl-historia__foto {
+  position: relative;
+  width: min(100%, 250px);
+  margin: 18px auto 34px;
+}
+.vl-historia__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 6px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.vl-historia__flores {
+  right: -40px;
+  bottom: -10px;
+  width: 132px;
+  scale: -1 1;
+}
+.vl-playlist {
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--t-bordo);
+}
+.vl-playlist .vl-btn {
+  margin-top: 14px;
+}
+.vl-historia .vl-corte {
+  margin-bottom: 40px;
+}
+
+/* ---- botones de Lugar con calendario, uno al lado del otro ---- */
+.vl-lugar__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 10px;
+}
+.vl-lugar__botones .vl-btn {
+  min-width: 150px;
+  padding-right: 18px;
+  padding-left: 18px;
+}
+
+/* ---- íconos de vestimenta ---- */
+.vl-vestimenta {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  color: var(--t-bordo);
+  list-style: none;
+}
+.vl-vestimenta li {
+  display: flex;
+}
+
+/* ---- aparición suave (Premium y Pro, ver logica/useAparecer.js) ---- */
+.vl-s [data-aparece] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    transform 600ms ease var(--aparece-retraso, 0ms);
+}
+.vl-s [data-aparece="oculto"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-s [data-aparece] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+}
+
+/* ---- botón de música ---- */
+.vl-musica {
+  position: fixed;
+  right: max(16px, calc(50vw - 214px));
+  bottom: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 50%;
+  background: var(--t-claro);
+  color: var(--t-bordo);
+  cursor: pointer;
+}
+.vl-musica--pausada {
+  opacity: 0.8;
+}
+.vl-musica:focus-visible {
+  outline: 3px solid var(--t-bordo);
+  outline-offset: 3px;
+}
+
 .vl-pendiente {
   padding: 30px 24px;
 }
