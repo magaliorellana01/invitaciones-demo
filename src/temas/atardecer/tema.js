@@ -35,7 +35,7 @@ const tema = {
   categoria: 'casamiento',
   coloresMuestra: ['--t-papel', '--t-linea', '--t-acento', '--t-tinta'],
   fuentes: [
-    'https://fonts.googleapis.com/css2?family=Courier+Prime&family=La+Belle+Aurore&family=Marcellus&family=Monsieur+La+Doulaise&display=swap',
+    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Courier+Prime&family=La+Belle+Aurore&family=Marcellus&family=Monsieur+La+Doulaise&display=swap',
   ],
   Portada: lazy(() => import('./Portada.jsx')),
   // papel.webp y fondo.webp los pide tema.css
