@@ -1,6 +1,6 @@
+import { lazy } from 'react'
 import './tema.css'
-
-// Base del tema: todavía sin portada ni secciones, y sin registrar en src/temas/index.js.
+import './secciones/base.css'
 
 // Imágenes del tema (ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -14,7 +14,21 @@ const buscar = (nombre) => {
 const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' })
 const musica = Object.values(audios)[0] ?? null
 
-const IMAGENES = ['portada', 'manos', 'nosotros', 'flores-ramo', 'flores-rama', 'sobre', 'lino', 'bordo', 'rasgado-crema', 'rasgado-bordo']
+const precargarImagenes = (urls) => {
+  for (const href of urls) {
+    if (!href || document.head.querySelector(`link[rel="preload"][href="${href}"]`)) continue
+    const link = document.createElement('link')
+    link.rel = 'preload'
+    link.as = 'image'
+    link.href = href
+    document.head.appendChild(link)
+  }
+}
+
+// secciones de Premium y Pro todavía sin diseñar
+const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
+
+const IMAGENES = ['portada', 'manos', 'nosotros', 'flores-ramo', 'flores-rama', 'sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'lino', 'bordo', 'rasgado-crema', 'rasgado-bordo']
 const HISTORIA = [1, 2, 3, 4, 5, 6].map((n) => `historia-${n}`) // fotos propias de Historia (opcionales)
 
 const tema = {
@@ -25,17 +39,33 @@ const tema = {
   fuentes: [
     'https://fonts.googleapis.com/css2?family=Allura&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Playfair+Display:wght@700&display=swap',
   ],
-  secciones: {},
+  Portada: lazy(() => import('./Portada.jsx')),
+  // lino.webp lo piden los estilos
+  precargarPortada: () => {
+    precargarImagenes(['sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'portada'].map((n) => tema.assets[n]))
+  },
+  secciones: {
+    bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
+    cuentaRegresiva: pendiente('CuentaRegresiva'),
+    lugar: lazy(() => import('./secciones/Lugar.jsx')),
+    programa: pendiente('Programa'),
+    historia: pendiente('Historia'),
+    dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
+    hospedaje: pendiente('Hospedaje'),
+    mesa: pendiente('Mesa'),
+    regalos: lazy(() => import('./secciones/Regalos.jsx')),
+    album: pendiente('Album'),
+    confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
+  },
   assets: {
     ...Object.fromEntries([...IMAGENES, ...HISTORIA].map((n) => [n, buscar(n)])),
     miniatura: buscar('miniatura') ?? buscar('portada'),
     musica,
   },
-  // En este tema son los colores a evitar
   paletaDressCode: [
-    { variable: '--t-evitar-1', nombre: 'Beige' },
-    { variable: '--t-evitar-2', nombre: 'Bordó' },
-    { variable: '--t-evitar-3', nombre: 'Malva' },
+    { variable: '--t-paleta-1', nombre: 'Beige' },
+    { variable: '--t-paleta-2', nombre: 'Bordó' },
+    { variable: '--t-paleta-3', nombre: 'Malva' },
   ],
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
@@ -44,6 +74,16 @@ const tema = {
     invitadoGrupal: 'Están invitados',
     conector: 'y',
     subtitulo: 'Nos casamos',
+    bienvenida: 'Te esperamos para celebrar nuestro gran día',
+    comoLlegar: 'Cómo llegar',
+    dressCodeTitulo: 'Dress Code',
+    dressCodeTipo: 'Elegante',
+    regaloFrase: 'Si querés sumar un detalle...',
+    verDatos: 'Ver datos',
+    ocultarDatos: 'Ocultar datos',
+    confirmar: 'Confirmar',
+    noPodemos: 'No podemos ir',
+    pie: 'Invitación hecha por OESTACK',
     // Portada, solo Pro con ?i= válido
     para: 'Para {nombre}',
     bienvenidaCierre: 'Te esperamos para celebrar juntos.',
@@ -58,8 +98,7 @@ const tema = {
     nosotros: 'Nosotros',
     historia: 'Algunos momentos que nos trajeron hasta acá.',
     dressCode: 'Dress code',
-    dressCodeEvitar: 'Colores a evitar',
-    notaDressCode: 'Reservamos estos tonos para la decoración y el cortejo.',
+    dressCodePaleta: 'Paleta sugerida',
     regalos: 'Regalo',
     regaloDinero: 'Si querés ayudarnos con la luna de miel, elegí un monto o escribí el tuyo.',
     hospedaje: 'Hospedaje',
@@ -68,7 +107,7 @@ const tema = {
     album: 'Álbum de fotos',
     albumTexto: 'Escaneá el código en la fiesta y compartí tus fotos con nosotros.',
     confirmacion: 'Confirmación',
-    confirmacionTexto: 'Por favor, confirmá antes del {fecha}.',
+    confirmacionTexto: 'Esperamos contar con tu presencia. Por favor, confirmá antes del {fecha}.',
     rsvpSi: '¡Sí, voy a estar!',
     rsvpNo: 'No voy a poder ir',
     rsvpGracias: '¡Gracias! Tu respuesta les llegó a los novios.',

@@ -1,0 +1,367 @@
+/* Estilos de la invitación "Vino y lino" */
+.vl-s,
+.vl-pie {
+  font-size: 18px;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.vl-s *,
+.vl-pie *,
+.vl-cabecera * {
+  box-sizing: border-box;
+}
+.vl-s p,
+.vl-pie p {
+  margin: 0;
+}
+
+/* ---- piezas comunes ---- */
+.vl-rasgado {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.vl-rasgado--invertido {
+  scale: 1 -1;
+}
+.vl-rasgado--arriba,
+.vl-rasgado--abajo {
+  position: absolute;
+  left: 0;
+}
+.vl-rasgado--arriba {
+  top: -1px;
+}
+.vl-rasgado--abajo {
+  bottom: -1px;
+}
+.vl-flores {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+.vl-icono {
+  display: block;
+  margin: 0 auto 4px;
+  color: var(--t-bordo);
+}
+.vl-bloque {
+  margin: 0 0 4px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 23px;
+  color: var(--t-bordo);
+}
+.vl-subtitulo {
+  margin: 0 0 8px;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--t-bordo);
+}
+/* el primer título recibe el foco al abrir la portada (no es un control) */
+.vl-cabecera__nombres:focus {
+  outline: none;
+}
+.vl-btn {
+  display: inline-block;
+  min-width: 180px;
+  min-height: 44px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--t-bordo);
+  color: var(--t-claro);
+  font-family: var(--t-fuente-texto);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.vl-btn:hover {
+  background: var(--t-bordo-oscuro);
+}
+.vl-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--t-bordo);
+}
+.vl-btn--chico {
+  min-width: 120px;
+}
+.vl-btn--claro {
+  background: var(--t-crema);
+  color: var(--t-bordo);
+}
+.vl-btn--claro:hover {
+  background: var(--t-claro);
+}
+.vl-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- cabecera (nombres y fecha, también en la portada) ---- */
+.vl-cabecera {
+  display: block;
+  text-align: center;
+}
+.vl-cabecera__foto {
+  position: relative;
+  display: block;
+  height: calc((100svh - var(--barra-alto, 0px)) * 0.58);
+}
+.vl-cabecera__imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.vl-cabecera__flores {
+  left: -52px;
+  bottom: 8px;
+  width: 172px;
+  rotate: -40deg;
+}
+.vl-cabecera__sobretitulo {
+  position: relative;
+  display: block;
+  margin: 22px 0 0;
+  padding-left: 0.3em;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--t-tinta-suave);
+}
+.vl-cabecera__nombres {
+  display: block;
+  margin: 0;
+  padding: 0 14px;
+  font-family: var(--t-fuente-script);
+  font-size: clamp(40px, 13vw, 56px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--t-bordo);
+}
+.vl-cabecera__fecha {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--t-tinta-suave);
+}
+
+/* entre secciones: aire y una línea con corazón */
+.vl-corte {
+  margin: 40px 0;
+  color: var(--t-bordo);
+}
+
+/* ---- bienvenida ---- */
+.vl-bienvenida {
+  padding: 44px 40px 8px;
+  font-size: 20px;
+  text-wrap: balance;
+}
+.vl-bienvenida .vl-separador {
+  margin-top: 14px;
+  color: var(--t-bordo);
+}
+
+/* ---- lugar ---- */
+.vl-lugar {
+  padding: 22px 24px 0;
+}
+.vl-lugar__bloque + .vl-lugar__bloque {
+  margin-top: 38px;
+}
+.vl-lugar .vl-btn {
+  margin-top: 12px;
+}
+
+/* ---- dress code: franja lisa con el óvalo en el centro ---- */
+.vl-franja {
+  position: relative;
+  padding: 34px 16px;
+  background: url("../assets/bordo.webp") center / 460px;
+}
+.vl-dresscode__ovalo {
+  color: var(--t-crema);
+}
+.vl-dresscode__ovalo > svg path {
+  fill: var(--t-claro);
+}
+.vl-dresscode__ovalo > svg circle {
+  stroke: var(--t-bordo);
+  fill: none;
+}
+.vl-dresscode__ovalo > svg ellipse {
+  stroke: var(--t-bordo);
+}
+.vl-dresscode__ovalo .vl-ovalo__dentro {
+  color: var(--t-tinta);
+  line-height: 1.25;
+}
+.vl-dresscode__titulo {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--t-bordo);
+}
+.vl-s p.vl-dresscode__tipo {
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.vl-s p.vl-dresscode__paleta {
+  margin-top: 10px;
+  padding-left: 0.15em;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--t-tinta-suave);
+}
+.vl-colores {
+  display: flex;
+  gap: 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-colores li {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.vl-dresscode__flores {
+  left: -46px;
+  bottom: -34px;
+  width: 134px;
+  rotate: -20deg;
+}
+
+/* ---- regalos ---- */
+.vl-regalos {
+  position: relative;
+  padding: 0 54px;
+}
+.vl-regalos__tarjeta .vl-punta__dentro {
+  padding-top: 30px;
+}
+.vl-s p.vl-regalos__frase {
+  max-width: 18ch;
+  margin: 0 auto 14px;
+}
+.vl-regalos__dato {
+  margin: 18px 0 10px;
+}
+.vl-s p.vl-regalos__nombre {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-tinta-suave);
+}
+.vl-regalos__dato .vl-btn {
+  margin-top: 6px;
+}
+.vl-regalos__flores {
+  right: 2px;
+  top: 74px;
+  width: 78px;
+  rotate: 28deg;
+}
+
+/* ---- confirmación ---- */
+.vl-confirmacion {
+  padding: 0 14px 0 34px;
+}
+/* los separadores van centrados en la columna, no en la caja corrida */
+.vl-confirmacion .vl-corte {
+  margin-left: -20px;
+}
+.vl-confirmacion__caja {
+  position: relative;
+}
+/* fondo bordó con las esquinas recortadas, igual que la línea del marco */
+.vl-confirmacion__fondo {
+  padding: 7px;
+  background: url("../assets/bordo.webp") center / 460px;
+  color: var(--t-crema);
+  mask:
+    radial-gradient(circle at 0 0, transparent 21px, black 22px) top left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent 21px, black 22px) top right / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 21px, black 22px) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 21px, black 22px) bottom right / 51% 51% no-repeat;
+}
+.vl-confirmacion .vl-ticket__dentro {
+  padding: 20px 22px 26px 36px;
+}
+.vl-confirmacion__titulo {
+  margin: 0;
+  font-family: var(--t-fuente-script);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.vl-confirmacion__iconos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 6px 0 10px;
+}
+.vl-confirmacion__botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.vl-confirmacion__flores {
+  left: -50px;
+  top: -6px;
+  width: 140px;
+  rotate: -46deg;
+}
+
+/* ---- pie ---- */
+.vl-pie__foto {
+  position: relative;
+}
+.vl-pie__imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+.vl-pie__flores {
+  right: -30px;
+  bottom: -18px;
+  width: 170px;
+  scale: -1 1;
+}
+.vl-pie__texto {
+  padding: 30px 24px;
+}
+.vl-pie__marca {
+  padding-left: 0.15em;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--t-tinta-suave);
+}
+.vl-pie p.vl-pie__nombres {
+  font-family: var(--t-fuente-script);
+  font-size: 34px;
+  color: var(--t-bordo);
+}
+
+.vl-pendiente {
+  padding: 30px 24px;
+}
