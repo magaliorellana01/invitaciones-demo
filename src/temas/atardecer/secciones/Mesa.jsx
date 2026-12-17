@@ -1,14 +1,18 @@
 import { useMesa } from '../../../comun/useMesa.js'
 import Titulo from '../Titulo.jsx'
-import Seccion from './Seccion.jsx'
+import Franja from './Franja.jsx'
+import './Mesa.css'
 
-export default function Mesa({ evento, funciones }) {
+export default function Mesa({ evento, tema, funciones }) {
   const { nombre, setNombre, estado, mesa, ubicacion } = useMesa(evento)
+  const { textos } = tema
+  // "Mesa 4" se muestra como "Mesa" chico y "4" grande; un nombre propio, entero
+  const numero = /^Mesa\s+(\d+)$/i.exec(mesa ?? '')?.[1]
 
   return (
-    <Seccion clase="at-mesa at-alterna" funciones={funciones}>
-      <Titulo>Tu mesa</Titulo>
-      <p className="at-p">Escribí tu nombre y te decimos dónde te sentás.</p>
+    <Franja clase="at-mesa" tema={tema} funciones={funciones}>
+      <Titulo>{textos.mesa}</Titulo>
+      <p className="at-p">{textos.mesaTexto}</p>
       <form className="at-campo" onSubmit={(e) => e.preventDefault()}>
         <label className="at-solo-lector" htmlFor="at-mesa-nombre">
           Tu nombre
@@ -18,13 +22,21 @@ export default function Mesa({ evento, funciones }) {
       <div id="at-mesa-resultado" aria-live="polite">
         {estado === 'mesa' && (
           <>
-            <p className="at-destacado">{mesa}</p>
-            {ubicacion && <p className="at-p">{ubicacion}</p>}
+            <p className="at-mesa__ovalo">
+              {numero ? (
+                <>
+                  <span>Mesa</span> <b>{numero}</b>
+                </>
+              ) : (
+                <b className="at-mesa__nombre">{mesa}</b>
+              )}
+            </p>
+            {ubicacion && <p className="at-mano">{ubicacion}</p>}
           </>
         )}
         {estado === 'sin-asignar' && <p className="at-p">Todavía no te asignamos mesa. ¡Pronto te avisamos!</p>}
         {estado === 'no-encontrado' && <p className="at-p">No te encontramos, revisá cómo lo escribiste.</p>}
       </div>
-    </Seccion>
+    </Franja>
   )
 }
