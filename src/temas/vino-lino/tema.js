@@ -1,4 +1,5 @@
 import { lazy } from 'react'
+import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
 
@@ -25,10 +26,10 @@ const precargarImagenes = (urls) => {
   }
 }
 
-// secciones de Premium y Pro todavía sin diseñar
+// secciones de Pro todavía sin diseñar
 const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
 
-const IMAGENES = ['portada', 'manos', 'nosotros', 'flores-ramo', 'flores-rama', 'sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'lino', 'bordo', 'rasgado-crema', 'rasgado-bordo']
+const IMAGENES = ['portada', 'manos', 'nosotros', 'flores-ramo', 'flores-rama', 'sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'lino', 'bordo', 'rasgado-crema', 'rasgado-bordo', 'rasgado-bordo-curvo']
 const HISTORIA = [1, 2, 3, 4, 5, 6].map((n) => `historia-${n}`) // fotos propias de Historia (opcionales)
 
 const tema = {
@@ -44,12 +45,13 @@ const tema = {
   precargarPortada: () => {
     precargarImagenes(['sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'portada'].map((n) => tema.assets[n]))
   },
+  Extras,
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
-    cuentaRegresiva: pendiente('CuentaRegresiva'),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
-    programa: pendiente('Programa'),
-    historia: pendiente('Historia'),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     hospedaje: pendiente('Hospedaje'),
     mesa: pendiente('Mesa'),
@@ -66,6 +68,16 @@ const tema = {
     { variable: '--t-paleta-1', nombre: 'Beige' },
     { variable: '--t-paleta-2', nombre: 'Bordó' },
     { variable: '--t-paleta-3', nombre: 'Malva' },
+  ],
+  // horarios propios del tema (ver horarios.js): los usan Lugar, la cuenta regresiva y el Itinerario
+  horarios: { ceremonia: '20:00', fiesta: '23:00' },
+  // Itinerario: la hora sale de tema.horarios ("de"), del programa del evento ("delEvento") o de "hora"
+  momentos: [
+    { nombre: 'Ceremonia', icono: 'iglesia', de: 'ceremonia' },
+    { nombre: 'Cena', icono: 'cena', delEvento: 'Cena y brindis' },
+    { nombre: 'Fiesta', icono: 'copas', de: 'fiesta' },
+    { nombre: 'Torta', icono: 'torta', hora: '00:00' },
+    { nombre: 'Fin de fiesta', icono: 'luna', delEvento: 'Cierre de la noche' },
   ],
   textos: {
     abrirEtiqueta: 'Abrir la invitación de {nombres}',
@@ -94,7 +106,12 @@ const tema = {
     calendario: 'Agendar en el calendario',
     cuenta: 'Falta cada vez menos',
     cuentaLlego: '¡Llegó el día!',
-    programa: 'Programa',
+    programa: 'Itinerario',
+    faltan: 'Faltan',
+    agendar: 'Agendar',
+    playlist: 'Playlist',
+    playlistTexto: 'La fiesta la hacemos entre todos… ¡Dejanos tu canción!',
+    sumarCancion: 'Sumar canción',
     nosotros: 'Nosotros',
     historia: 'Algunos momentos que nos trajeron hasta acá.',
     dressCode: 'Dress code',

@@ -105,3 +105,19 @@ export function Pin(props) {
     </Icono>
   )
 }
+
+export function Traje(props) {
+  return (
+    <Icono {...props}>
+      <path d="M18 5 7 10l2 34h30l2-34-11-5-6 17zM18 5l6 4 6-4M24 22v14M21 9l3 3 3-3" />
+    </Icono>
+  )
+}
+
+export function Vestido(props) {
+  return (
+    <Icono {...props}>
+      <path d="M18 4v8l2 10L9 44q15 5 30 0L28 22l2-10V4M18 12q6 5 12 0M20 22h8" />
+    </Icono>
+  )
+}

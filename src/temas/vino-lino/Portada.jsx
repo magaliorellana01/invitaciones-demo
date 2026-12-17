@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { fechaCorta, fechaLarga } from '../../logica/fechas.js'
-import { APERTURA_SIMPLE, SOBRE } from './composicion.js'
+import { APERTURA_ANIMADA, APERTURA_SIMPLE, PAUSA_REDUCIDA, PRESENTADA, SOBRE } from './composicion.js'
 import { Corazon } from './Iconos.jsx'
 import './Portada.css'
 
 // Portada: un sobre cerrado sobre lino. Al tocar, Enter, Espacio o deslizar se va el sello, se abre la solapa,
 // sale una tarjeta que crece hasta ocupar la pantalla y todo se funde. Con prefers-reduced-motion, solo el fundido.
-// La versión animada (Premium y Pro) todavía no está diseñada: usa esta misma.
+// Con funciones.portadaAnimada (Premium y Pro), antes respira una luz cálida y en la tarjeta se revela la foto
+// como en un cuarto oscuro y se escriben los nombres (con movimiento reducido, los dos completos).
 const SALTO_DESLIZAR = 40 // px en cualquier dirección para contar como deslizamiento
 
 const pct = (valor, total) => `${(valor / total) * 100}%`
@@ -20,8 +21,22 @@ const VARIABLES = {
   '--vl-tarjeta-salida': pct(tarjeta.salidaY, SOBRE.alto),
 }
 
-export default function Portada({ evento, tema, onAbierta, onGesto }) {
-  const [apertura, setApertura] = useState(null) // null | 'sobre' | 'fundido'
+const sumar = (tiempos) => Object.values(tiempos).reduce((suma, ms) => suma + ms, 0)
+
+// duración (--va-x) y comienzo (--va-desde-x) de cada etapa de la animada
+const VARIABLES_ANIMADA = {
+  ...Object.fromEntries(
+    Object.entries(APERTURA_ANIMADA).flatMap(([etapa, ms], i, etapas) => [
+      [`--va-${etapa}`, `${ms}ms`],
+      [`--va-desde-${etapa}`, `${sumar(Object.fromEntries(etapas.slice(0, i)))}ms`],
+    ]),
+  ),
+  ...Object.fromEntries(Object.entries(PRESENTADA).map(([nombre, fraccion]) => [`--vl-presentada-${nombre}`, fraccion])),
+}
+
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+  const animada = Boolean(funciones?.portadaAnimada)
+  const [apertura, setApertura] = useState(null) // null | 'sobre' | 'fundido' | 'cuarto' | 'quieta'
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
   const timer = useRef(0)
@@ -44,10 +59,14 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     yaTocada.current = true
     onGesto?.() // dentro del gesto: acá arranca la música
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const total = Object.values(APERTURA_SIMPLE).reduce((suma, ms) => suma + ms, 0)
-    if (!reducido) medir(portada)
-    setApertura(reducido ? 'fundido' : 'sobre')
-    timer.current = setTimeout(onAbierta, reducido ? APERTURA_SIMPLE.fundido : total)
+    if (!reducido || animada) medir(portada)
+    if (animada) {
+      setApertura(reducido ? 'quieta' : 'cuarto')
+      timer.current = setTimeout(onAbierta, reducido ? PAUSA_REDUCIDA + APERTURA_ANIMADA.fundido : sumar(APERTURA_ANIMADA))
+    } else {
+      setApertura(reducido ? 'fundido' : 'sobre')
+      timer.current = setTimeout(onAbierta, reducido ? APERTURA_SIMPLE.fundido : sumar(APERTURA_SIMPLE))
+    }
   }
 
   const alEmpezarToque = (e) => {
@@ -64,8 +83,8 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
   return (
     <button
       type="button"
-      className={`vl-portada${apertura ? ` vl-portada--${apertura}` : ''}`}
-      style={VARIABLES}
+      className={`vl-portada${animada ? ' vl-portada--animada' : ''}${apertura ? ` vl-portada--${apertura}` : ''}`}
+      style={animada ? { ...VARIABLES, ...VARIABLES_ANIMADA, '--va-reducida': `${PAUSA_REDUCIDA}ms` } : VARIABLES}
       aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
       onClick={(e) => abrir(e.currentTarget)}
       onTouchStart={alEmpezarToque}
@@ -74,7 +93,12 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
       {/* las capas, de atrás hacia adelante; la solapa pasa detrás del fondo cuando supera los 90° */}
       <span ref={sobre} className="vl-envio" style={{ aspectRatio: `${SOBRE.ancho} / ${SOBRE.alto}` }}>
         <img className="vl-envio__fondo" src={assets['sobre-fondo']} alt="" />
-        <span className="vl-tarjeta">
+        <span className={`vl-tarjeta${animada ? ' vl-tarjeta--foto' : ''}`}>
+          {animada && (
+            <span className="vl-revelado">
+              <img src={assets.portada} alt="" />
+            </span>
+          )}
           <span className="vl-tarjeta__sobretitulo">{textos.subtitulo}</span>
           <span className="vl-tarjeta__nombres">
             {a} &amp; {b}

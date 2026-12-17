@@ -6,6 +6,9 @@
   --t-tinta: #4a1f22;
   --t-tinta-suave: #6b4f4f;
   --t-claro: #fffaf3;
+  /* luces de la portada animada */
+  --t-luz-calida: #ffc978;
+  --t-luz-roja: #d8232f;
 
   /* nombres que usan el contenedor y la capa de la portada */
   --t-fondo: var(--t-crema);

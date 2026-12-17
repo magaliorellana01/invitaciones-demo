@@ -1,6 +1,6 @@
 import Seccion from './Seccion.jsx'
 
-// Secciones de Premium y Pro todavía sin diseñar: solo el título, para que esos planes no se rompan.
+// Secciones de Pro todavía sin diseñar: solo el título, para que ese plan no se rompa.
 // Cada una pasa a su propio archivo cuando se diseñe.
 const pendiente = (clave) =>
   function Pendiente({ tema, funciones }) {
@@ -11,9 +11,6 @@ const pendiente = (clave) =>
     )
   }
 
-export const CuentaRegresiva = pendiente('cuenta')
-export const Programa = pendiente('programa')
-export const Historia = pendiente('nosotros')
 export const Hospedaje = pendiente('hospedaje')
 export const Mesa = pendiente('mesa')
 export const Album = pendiente('album')

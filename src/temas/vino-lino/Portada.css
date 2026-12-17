@@ -180,6 +180,204 @@
     opacity: 0;
   }
 }
+/* ---- animada: luz cálida antes de tocar ---- */
+.vl-portada--animada .vl-envio::after {
+  content: "";
+  position: absolute;
+  inset: -30% -12%;
+  z-index: 5;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--t-luz-calida) 65%, transparent), transparent);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: vl-respirar 3800ms ease-in-out infinite alternate;
+}
+.vl-portada--cuarto .vl-envio::after,
+.vl-portada--quieta .vl-envio::after {
+  display: none;
+}
+@keyframes vl-respirar {
+  from {
+    opacity: 0.25;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+
+/* ---- animada: la tarjeta con foto ---- */
+.vl-tarjeta--foto {
+  justify-content: flex-start;
+  overflow: hidden;
+}
+.vl-revelado {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 58%;
+  overflow: hidden;
+  background: var(--t-claro);
+}
+.vl-envio .vl-revelado img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  opacity: 0;
+}
+/* la luz roja del laboratorio, por encima de la foto */
+.vl-revelado::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--t-luz-roja);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+.vl-tarjeta--foto .vl-tarjeta__sobretitulo {
+  margin-top: 5.600cqw;
+  font-size: 3.800cqw;
+}
+.vl-tarjeta--foto .vl-tarjeta__nombres {
+  font-size: 13cqw;
+  white-space: nowrap;
+  clip-path: inset(-20% 100% -20% -5%);
+}
+
+/* ---- animada: apertura ---- */
+.vl-portada--cuarto,
+.vl-portada--quieta {
+  opacity: 0;
+  outline: none;
+  transition: opacity var(--va-fundido) ease;
+}
+.vl-portada--cuarto {
+  transition-delay: var(--va-desde-fundido);
+}
+.vl-portada--cuarto .vl-envio__sello {
+  animation: vl-desvanecer var(--va-sello) ease forwards;
+}
+.vl-portada--cuarto .vl-envio__solapa {
+  animation:
+    vl-solapa var(--va-solapa) ease-in-out var(--va-desde-solapa) forwards,
+    vl-baja var(--va-presentar) ease-in var(--va-desde-presentar) forwards;
+}
+.vl-portada--cuarto .vl-envio__fondo,
+.vl-portada--cuarto .vl-envio__frente {
+  animation: vl-baja var(--va-presentar) ease-in var(--va-desde-presentar) forwards;
+}
+.vl-portada--cuarto .vl-tarjeta {
+  animation:
+    vl-subir var(--va-subida) ease-in-out var(--va-desde-subida) forwards,
+    vl-presentar var(--va-presentar) ease-in-out var(--va-desde-presentar) forwards,
+    vl-crecer var(--va-crecer) ease-in-out var(--va-desde-crecer) forwards;
+}
+.vl-portada--cuarto > :not(.vl-envio) {
+  animation: vl-desvanecer var(--va-sello) ease var(--va-desde-presentar) forwards;
+}
+.vl-portada--cuarto .vl-revelado img {
+  animation: vl-revelar var(--va-revelado) linear var(--va-desde-revelado) forwards;
+}
+.vl-portada--cuarto .vl-revelado::after {
+  animation: vl-luz-roja var(--va-revelado) ease-in-out var(--va-desde-revelado) forwards;
+}
+.vl-portada--cuarto .vl-tarjeta__nombres {
+  animation: vl-escribir var(--va-nombres) linear var(--va-desde-nombres) forwards;
+}
+@keyframes vl-presentar {
+  from {
+    top: var(--vl-tarjeta-salida);
+    z-index: 6;
+  }
+  to {
+    top: calc(var(--vl-pantalla-y) + var(--vl-pantalla-alto) * var(--vl-presentada-y));
+    left: calc(var(--vl-pantalla-x) + var(--vl-pantalla-ancho) * var(--vl-presentada-x));
+    z-index: 6;
+    width: calc(var(--vl-pantalla-ancho) * var(--vl-presentada-ancho));
+    height: calc(var(--vl-pantalla-alto) * var(--vl-presentada-alto));
+  }
+}
+@keyframes vl-crecer {
+  from {
+    top: calc(var(--vl-pantalla-y) + var(--vl-pantalla-alto) * var(--vl-presentada-y));
+    left: calc(var(--vl-pantalla-x) + var(--vl-pantalla-ancho) * var(--vl-presentada-x));
+    z-index: 6;
+    width: calc(var(--vl-pantalla-ancho) * var(--vl-presentada-ancho));
+    height: calc(var(--vl-pantalla-alto) * var(--vl-presentada-alto));
+  }
+  to {
+    top: var(--vl-pantalla-y);
+    left: var(--vl-pantalla-x);
+    z-index: 6;
+    width: var(--vl-pantalla-ancho);
+    height: var(--vl-pantalla-alto);
+  }
+}
+/* primero solo las sombras (mucho brillo y contraste) y después los detalles */
+@keyframes vl-revelar {
+  0% {
+    opacity: 0;
+    filter: brightness(2.6) contrast(3);
+  }
+  30% {
+    opacity: 0.75;
+    filter: brightness(2.2) contrast(2.6);
+  }
+  65% {
+    opacity: 1;
+    filter: brightness(1.35) contrast(1.5);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) contrast(1);
+  }
+}
+@keyframes vl-luz-roja {
+  15%,
+  60% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vl-escribir {
+  to {
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+
+/* ---- animada con movimiento reducido: la tarjeta completa, quieta, y el fundido ---- */
+.vl-portada--quieta {
+  transition-delay: var(--va-reducida);
+}
+.vl-portada--quieta .vl-envio img:not(.vl-revelado img),
+.vl-portada--quieta > :not(.vl-envio) {
+  visibility: hidden;
+}
+.vl-portada--quieta .vl-tarjeta {
+  top: calc(var(--vl-pantalla-y) + var(--vl-pantalla-alto) * var(--vl-presentada-y));
+  left: calc(var(--vl-pantalla-x) + var(--vl-pantalla-ancho) * var(--vl-presentada-x));
+  z-index: 6;
+  width: calc(var(--vl-pantalla-ancho) * var(--vl-presentada-ancho));
+  height: calc(var(--vl-pantalla-alto) * var(--vl-presentada-alto));
+}
+.vl-portada--quieta .vl-revelado img {
+  opacity: 1;
+}
+.vl-portada--quieta .vl-tarjeta__nombres {
+  clip-path: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-portada--quieta {
+    transition-duration: var(--va-fundido) !important;
+    transition-delay: var(--va-reducida) !important;
+  }
+}
+
 /* con movimiento reducido el fundido se mantiene (el estilo global anula las transiciones) */
 @media (prefers-reduced-motion: reduce) {
   .vl-portada--fundido {
