@@ -1,0 +1,31 @@
+.at-mesa .at-inp {
+  border-color: var(--t-linea);
+  text-align: center;
+}
+.at-mesa__ovalo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 148px;
+  margin: 20px auto 10px;
+  padding: 12px;
+  border: 1px solid var(--t-acento);
+  border-radius: 50%;
+  font-family: var(--t-fuente-titulo);
+}
+.at-mesa__ovalo span {
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.at-mesa__ovalo b {
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1.1;
+  font-variant-numeric: lining-nums;
+}
+.at-mesa__ovalo .at-mesa__nombre {
+  font-size: 26px;
+}

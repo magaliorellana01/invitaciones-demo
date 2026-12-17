@@ -1,0 +1,29 @@
+/* el QR, enmarcado como una foto de papel */
+.at-album__marco {
+  width: fit-content;
+  margin: 6px auto 8px;
+  padding: 14px 14px 8px;
+  background: var(--t-claro);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--t-tinta) 22%, transparent);
+  rotate: -1.5deg;
+}
+.at-album__qr {
+  display: block;
+  width: 164px;
+}
+.at-album__marco figcaption {
+  margin-top: 4px;
+  font-family: var(--t-fuente-mano);
+  font-size: 18px;
+}
+.at-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.at-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}

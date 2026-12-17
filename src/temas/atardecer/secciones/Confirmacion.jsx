@@ -16,11 +16,14 @@ export default function Confirmacion({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="at-confirmacion" funciones={funciones}>
-      <Titulo sub="tu asistencia">Confirmá</Titulo>
       {funciones?.formulario ? (
-        <FormularioRsvp evento={evento} />
+        <>
+          <Titulo sub={tema.textos.rsvpSub}>{tema.textos.rsvpTitulo}</Titulo>
+          <FormularioRsvp evento={evento} tema={tema} />
+        </>
       ) : (
         <>
+          <Titulo sub="tu asistencia">Confirmá</Titulo>
           <p className="at-p">Por favor, confirmá antes del {fechaDiaMes(evento.fechaLimiteConfirmacion)}.</p>
           <div className="at-botones">
             <a className="at-btn" href={confirmar} {...externo}>

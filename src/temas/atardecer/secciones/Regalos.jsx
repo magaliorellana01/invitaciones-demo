@@ -7,6 +7,7 @@ import Rasgado from '../Rasgado.jsx'
 import Titulo from '../Titulo.jsx'
 import DialogoDemo from './DialogoDemo.jsx'
 import Seccion from './Seccion.jsx'
+import './RegaloDinero.css'
 
 // Alias y CBU, cada uno con su botón para copiar (los 3 planes)
 function Transferencia({ evento }) {
@@ -37,55 +38,60 @@ function Transferencia({ evento }) {
 }
 
 // Regalo en dinero (plan Pro): en la demo no se cobra nada
-function RegaloDinero({ evento }) {
+function RegaloDinero({ evento, texto }) {
   const { campoOtro, botonPagar, montos, monto, otro, mensaje, setMensaje, error, dialogo, pagado, estaElegido, elegirMonto, escribirOtro, pagar, cerrar, aprobar } =
     useRegaloDinero(evento)
 
   return (
     <>
-      <p className="at-p">Estamos juntando para la luna de miel. Elegí un monto o escribí el tuyo.</p>
-      <div className="at-fila" role="group" aria-label="Montos sugeridos">
-        {montos.map((m) => (
-          <button key={m} type="button" className="at-chip" aria-pressed={estaElegido(m)} onClick={() => elegirMonto(m)}>
-            {pesos(m)}
-          </button>
-        ))}
+      <div className="at-dinero">
+        <div className="at-dinero__intro">
+          <Espiga />
+          <p>{texto}</p>
+        </div>
+        <div className="at-fila" role="group" aria-label="Montos sugeridos">
+          {montos.map((m) => (
+            <button key={m} type="button" className="at-chip" aria-pressed={estaElegido(m)} onClick={() => elegirMonto(m)}>
+              {pesos(m)}
+            </button>
+          ))}
+        </div>
+        <div className="at-campo">
+          <label className="at-solo-lector" htmlFor="at-otro-monto">
+            Otro monto en pesos
+          </label>
+          <input
+            id="at-otro-monto"
+            ref={campoOtro}
+            className="at-inp"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="Otro monto"
+            value={otro}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'at-monto-error' : undefined}
+            onChange={(e) => escribirOtro(e.target.value)}
+          />
+          {error && (
+            <p id="at-monto-error" className="at-error" role="alert">
+              {error}
+            </p>
+          )}
+        </div>
+        <div className="at-campo">
+          <label className="at-solo-lector" htmlFor="at-mensaje-regalo">
+            Un mensaje para los novios
+          </label>
+          <input id="at-mensaje-regalo" className="at-inp" type="text" autoComplete="off" maxLength={200} placeholder="Un mensaje para los novios" value={mensaje} onChange={(e) => setMensaje(e.target.value)} />
+        </div>
+        <button ref={botonPagar} type="button" className="at-btn" onClick={pagar}>
+          Regalar con Mercado Pago
+        </button>
+        <p className="at-mano" role="status">
+          {pagado && '¡Gracias por tu regalo!'}
+        </p>
       </div>
-      <div className="at-campo">
-        <label className="at-solo-lector" htmlFor="at-otro-monto">
-          Otro monto en pesos
-        </label>
-        <input
-          id="at-otro-monto"
-          ref={campoOtro}
-          className="at-inp"
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder="Otro monto"
-          value={otro}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? 'at-monto-error' : undefined}
-          onChange={(e) => escribirOtro(e.target.value)}
-        />
-        {error && (
-          <p id="at-monto-error" className="at-error" role="alert">
-            {error}
-          </p>
-        )}
-      </div>
-      <div className="at-campo">
-        <label className="at-solo-lector" htmlFor="at-mensaje-regalo">
-          Un mensaje para los novios
-        </label>
-        <input id="at-mensaje-regalo" className="at-inp" type="text" autoComplete="off" maxLength={200} placeholder="Un mensaje para los novios" value={mensaje} onChange={(e) => setMensaje(e.target.value)} />
-      </div>
-      <button ref={botonPagar} type="button" className="at-btn" onClick={pagar}>
-        Regalar con Mercado Pago
-      </button>
-      <p className="at-p" role="status">
-        {pagado && '¡Gracias por tu regalo!'}
-      </p>
       <p className="at-p">O por transferencia:</p>
 
       {dialogo === 'pago' && (
@@ -122,7 +128,7 @@ export default function Regalos({ evento, tema, funciones }) {
   return (
     <Seccion clase="at-regalos" funciones={funciones}>
       <Titulo>{textos.regalos}</Titulo>
-      {funciones?.regaloDinero ? <RegaloDinero evento={evento} /> : <p className="at-p">{evento.fraseRegalos}</p>}
+      {funciones?.regaloDinero ? <RegaloDinero evento={evento} texto={textos.regaloDinero} /> : <p className="at-p">{evento.fraseRegalos}</p>}
       <Transferencia evento={evento} />
       <div className="at-espiga-nota">
         <Espiga />

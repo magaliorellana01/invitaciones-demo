@@ -1,0 +1,25 @@
+/* tarjetas de papel */
+.at-hospedaje__lista {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.at-hospedaje__lista li {
+  margin-bottom: 18px;
+  padding: 22px 18px;
+  border: 1px solid var(--t-linea);
+  background: var(--t-claro);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--t-tinta) 14%, transparent);
+}
+.at-hospedaje__lista h3 {
+  margin: 0 0 4px;
+  font-family: var(--t-fuente-titulo);
+  font-size: 20px;
+  font-weight: 400;
+}
+.at-hospedaje__distancia {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

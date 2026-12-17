@@ -24,7 +24,7 @@ export default function CuentaRegresiva({ evento, tema, funciones }) {
     <section className="at-s at-cuenta" ref={raiz}>
       <Rasgado tema={tema} n={2} lado="arriba" />
       <div data-aparece>
-        {llego ? <Titulo>¡Llegó el día!</Titulo> : <Titulo sub="en...">Nos vemos</Titulo>}
+        {llego ? <Titulo>{tema.textos.cuentaLlego}</Titulo> : <Titulo sub={tema.textos.cuentaSub}>{tema.textos.cuenta}</Titulo>}
         {!llego && (
           <>
             <div className="at-cuenta__unidades" role="timer" aria-live="off" aria-label="Tiempo que falta para la boda">
@@ -36,7 +36,7 @@ export default function CuentaRegresiva({ evento, tema, funciones }) {
               ))}
             </div>
             <Corazon />
-            <p className="at-cuenta__cierre">Para nuestro día más feliz</p>
+            <p className="at-cuenta__cierre">{tema.textos.cuentaCierre}</p>
           </>
         )}
         <p className="at-solo-lector">

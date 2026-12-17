@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { useAlbum } from '../../../comun/useAlbum.js'
 import Titulo from '../Titulo.jsx'
 import DialogoDemo from './DialogoDemo.jsx'
-import Seccion from './Seccion.jsx'
+import Franja from './Franja.jsx'
+import './Album.css'
 
 export default function Album({ tema, funciones }) {
   const botonVer = useRef(null)
@@ -26,13 +27,16 @@ export default function Album({ tema, funciones }) {
   )
 
   return (
-    <Seccion clase="at-album at-alterna" id="album" funciones={funciones}>
-      <Titulo>Álbum de fotos</Titulo>
-      <p className="at-p">Escaneá el código en la fiesta y compartí tus fotos con los novios.</p>
-      <svg className="at-album__qr" viewBox={qr.viewBox} role="img" aria-label="Código QR del álbum compartido">
-        <rect x="-2" y="-2" width={qr.lado + 4} height={qr.lado + 4} fill="var(--t-claro)" />
-        <path d={qr.ruta} fill="var(--t-tinta)" shapeRendering="crispEdges" />
-      </svg>
+    <Franja clase="at-album" id="album" tema={tema} funciones={funciones}>
+      <Titulo>{tema.textos.album}</Titulo>
+      <p className="at-p">{tema.textos.albumTexto}</p>
+      <figure className="at-album__marco">
+        <svg className="at-album__qr" viewBox={qr.viewBox} role="img" aria-label="Código QR del álbum compartido">
+          <rect x="-2" y="-2" width={qr.lado + 4} height={qr.lado + 4} fill="var(--t-claro)" />
+          <path d={qr.ruta} fill="var(--t-tinta)" shapeRendering="crispEdges" />
+        </svg>
+        <figcaption>{tema.textos.albumNota}</figcaption>
+      </figure>
       <input ref={entrada} type="file" accept="image/*" multiple hidden onChange={elegir} />
       <div className="at-botones">
         <button type="button" className="at-btn" onClick={abrirSelector}>
@@ -57,6 +61,6 @@ export default function Album({ tema, funciones }) {
           </div>
         </DialogoDemo>
       )}
-    </Seccion>
+    </Franja>
   )
 }

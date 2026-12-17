@@ -17,7 +17,7 @@ export default function Historia({ evento, tema, funciones }) {
     <section className="at-s at-historia" ref={raiz}>
       <Rasgado tema={tema} n={1} />
       <div data-aparece>
-        <Titulo>Nuestra historia</Titulo>
+        <Titulo>{tema.textos.historiaTitulo}</Titulo>
         <p className="at-p">{tema.textos.historia}</p>
         {evento.fotosDeEjemplo && <p className="at-eb">Fotos de ejemplo</p>}
       </div>

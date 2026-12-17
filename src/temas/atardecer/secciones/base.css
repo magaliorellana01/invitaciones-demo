@@ -12,9 +12,6 @@
 .at-heroe * {
   box-sizing: border-box;
 }
-.at-alterna {
-  background: color-mix(in srgb, var(--t-papel-2) 75%, transparent);
-}
 
 /* ---- Textos ---- */
 .at-titulo {
@@ -424,18 +421,6 @@
   gap: 8px;
   margin-bottom: 14px;
 }
-.at-chip {
-  padding: 9px 14px;
-  border: 1px solid var(--t-acento);
-  background: var(--t-claro);
-  color: var(--t-tinta);
-  font: 400 14px var(--t-fuente-texto);
-  cursor: pointer;
-}
-.at-chip[aria-pressed="true"] {
-  background: var(--t-acento);
-  color: var(--t-claro);
-}
 
 /* ---- Campos ---- */
 .at-campo {
@@ -470,8 +455,7 @@ textarea.at-inp {
   min-height: 92px;
   resize: vertical;
 }
-.at-inp:focus-visible,
-.at-opc:focus-within {
+.at-inp:focus-visible {
   outline: 3px solid var(--t-tinta);
   outline-offset: 2px;
 }
@@ -495,93 +479,20 @@ textarea.at-inp {
   white-space: nowrap;
 }
 
-/* ---- Formulario de confirmación (Pro) ---- */
-.at-rsvp__opciones {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 300px;
-  margin: 0 auto 12px;
-  padding: 0;
-  border: 0;
-  text-align: left;
-}
-.at-opc {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border: 1px solid var(--t-acento);
-  background: var(--t-claro);
-}
-.at-cnt {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.at-cnt button {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--t-acento);
-  background: var(--t-claro);
-  color: var(--t-tinta);
-  font-size: 20px;
-  cursor: pointer;
-}
-.at-cnt button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.at-rsvp__tarjeta {
-  margin: 12px 0 16px;
-  padding: 16px;
-  background: var(--t-claro);
-}
-.at-rsvp__enviar {
-  margin-bottom: 16px;
-}
-
 /* ---- Listas ---- */
-.at-hospedaje__lista,
 .at-dresscode__grupos,
-.at-dresscode__colores,
-.at-album__fotos {
+.at-dresscode__colores {
   margin: 0 0 16px;
   padding: 0;
   list-style: none;
 }
-.at-hospedaje__lista li {
-  margin-bottom: 28px;
-}
-.at-hospedaje__lista h3 {
-  margin: 0 0 6px;
-  font-family: var(--t-fuente-titulo);
-  font-size: 19px;
-  font-weight: 400;
-}
 
-/* ---- Regalos, álbum, diálogo, pie ---- */
+/* ---- Regalos y diálogo ---- */
 .at-regalos__dato {
   margin-bottom: 16px;
 }
 .at-regalos__valor {
   margin: 0 0 8px;
-}
-.at-album__qr {
-  display: block;
-  width: 170px;
-  margin: 0 auto 16px;
-}
-.at-album__fotos {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.at-album__fotos img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
 }
 .at-dialogo {
   width: min(90vw, 340px);
@@ -609,14 +520,47 @@ textarea.at-inp {
 
 /* ---- Íconos con movimiento (Pro) ---- */
 @media (prefers-reduced-motion: no-preference) {
-  .at-iconos-vivos .at-dresscode__icono,
+  .at-iconos-vivos .at-dresscode__icono {
+    animation: at-flotar 2.8s ease-in-out infinite;
+  }
+  /* el pin de Lugar da un saltito */
+  .at-lugar.at-iconos-vivos .at-btn svg {
+    animation: at-saltito 2.6s ease-in-out infinite;
+  }
+  /* los puntos del programa laten uno tras otro */
   .at-iconos-vivos .at-programa__punto {
-    animation: at-flotar 2.8s ease-in-out calc(var(--orden, 0) * 300ms) infinite;
+    animation: at-pulso 3s ease-in-out calc(var(--orden) * 400ms) infinite;
   }
 }
 @keyframes at-flotar {
   50% {
     translate: 0 -5px;
+  }
+}
+@keyframes at-saltito {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  72% {
+    translate: 0 -5px;
+  }
+  82% {
+    translate: 0 0;
+  }
+  90% {
+    translate: 0 -2px;
+  }
+}
+@keyframes at-pulso {
+  0%,
+  30%,
+  100% {
+    scale: 1;
+  }
+  14% {
+    scale: 1.9;
   }
 }
 @media (prefers-reduced-motion: reduce) {
