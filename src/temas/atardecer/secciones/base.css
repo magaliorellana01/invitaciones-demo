@@ -541,19 +541,7 @@ textarea.at-inp {
   margin-bottom: 16px;
 }
 
-/* ---- Cuenta regresiva, programa, listas ---- */
-.at-cuenta__unidades {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-}
-.at-cuenta__unidades b {
-  display: block;
-  font-family: var(--t-fuente-titulo);
-  font-size: 34px;
-  font-weight: 400;
-}
-.at-programa__lista,
+/* ---- Listas ---- */
 .at-hospedaje__lista,
 .at-dresscode__grupos,
 .at-dresscode__colores,
@@ -561,24 +549,6 @@ textarea.at-inp {
   margin: 0 0 16px;
   padding: 0;
   list-style: none;
-}
-.at-programa__lista {
-  max-width: 300px;
-  margin-inline: auto;
-  text-align: left;
-}
-.at-programa__lista li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-}
-.at-programa__punto {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--t-acento);
 }
 .at-hospedaje__lista li {
   margin-bottom: 28px;
@@ -590,24 +560,7 @@ textarea.at-inp {
   font-weight: 400;
 }
 
-/* ---- Historia, regalos, álbum, diálogo, pie ---- */
-.at-historia__carril {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.at-historia__carril figure {
-  flex: 0 0 100%;
-  margin: 0;
-  scroll-snap-align: center;
-}
-.at-historia__carril img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: 8px solid var(--t-claro);
-}
+/* ---- Regalos, álbum, diálogo, pie ---- */
 .at-regalos__dato {
   margin-bottom: 16px;
 }

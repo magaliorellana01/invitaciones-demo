@@ -1,43 +1,42 @@
 import { useRef } from 'react'
+import { useAparecer } from '../../../logica/useAparecer.js'
+import { Corazon } from '../Dibujos.jsx'
+import Rasgado from '../Rasgado.jsx'
 import Titulo from '../Titulo.jsx'
-import Seccion from './Seccion.jsx'
+import './base.css'
+import './Historia.css'
 
 // Fotos del tema que ocupan el lugar de las propias hasta que existan assets/historia-N.webp
 const PROVISORIAS = ['pareja', 'lugar', 'anillos']
 
 export default function Historia({ evento, tema, funciones }) {
-  const carril = useRef(null)
-
-  const mover = (delta) => {
-    const el = carril.current
-    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollBy({ left: delta * el.clientWidth, behavior: reducido ? 'auto' : 'smooth' })
-  }
+  const raiz = useRef(null)
+  useAparecer(raiz, funciones?.animaciones)
 
   return (
-    <Seccion clase="at-historia" funciones={funciones}>
-      <Titulo>Nuestra historia</Titulo>
-      <p className="at-p">{tema.textos.historia}</p>
-      {evento.fotosDeEjemplo && <p className="at-eb">Fotos de ejemplo</p>}
-      <div className="at-historia__carril" ref={carril} role="group" aria-roledescription="carrusel" aria-label="Fotos de nuestra historia" tabIndex={0}>
-        {evento.galeria.map((f, i) => {
-          const propia = tema.assets[`historia-${i + 1}`]
-          return (
-            <figure key={f.texto}>
-              <img src={propia ?? tema.assets[PROVISORIAS[i % PROVISORIAS.length]]} alt={propia ? f.alt : `Imagen de ejemplo: ${f.texto}`} loading="lazy" decoding="async" />
-              <figcaption className="at-mano">{f.texto}</figcaption>
-            </figure>
-          )
-        })}
+    <section className="at-s at-historia" ref={raiz}>
+      <Rasgado tema={tema} n={1} />
+      <div data-aparece>
+        <Titulo>Nuestra historia</Titulo>
+        <p className="at-p">{tema.textos.historia}</p>
+        {evento.fotosDeEjemplo && <p className="at-eb">Fotos de ejemplo</p>}
       </div>
-      <div className="at-fila">
-        <button type="button" className="at-btn" onClick={() => mover(-1)} aria-label="Foto anterior">
-          ‹
-        </button>
-        <button type="button" className="at-btn" onClick={() => mover(1)} aria-label="Foto siguiente">
-          ›
-        </button>
-      </div>
-    </Seccion>
+      {evento.galeria.slice(0, PROVISORIAS.length).map((f, i) => {
+        const propia = tema.assets[`historia-${i + 1}`]
+        const foto = PROVISORIAS[i]
+        return (
+          <figure key={f.texto} className={`at-historia__foto at-historia__foto--${foto}`} data-aparece>
+            <img src={propia ?? tema.assets[foto]} alt={propia ? f.alt : `Imagen de ejemplo: ${f.texto}`} loading="lazy" decoding="async" />
+            {/* la nota a mano va debajo de la primera */}
+            {i === 0 && (
+              <figcaption className="at-nota">
+                {f.texto} <Corazon />
+              </figcaption>
+            )}
+          </figure>
+        )
+      })}
+      <Rasgado tema={tema} n={2} espejado />
+    </section>
   )
 }

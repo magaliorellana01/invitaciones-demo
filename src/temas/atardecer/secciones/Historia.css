@@ -1,0 +1,57 @@
+/* fotos sueltas, apenas giradas, con borde de papel */
+.at-historia {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.at-historia > .at-rasgado {
+  width: calc(100% + 56px);
+  max-width: none;
+  margin: 0 -28px 8px;
+}
+.at-historia__foto {
+  position: relative;
+  margin: 0 auto;
+  padding: 9px 9px 12px;
+  background: var(--t-claro);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--t-tinta) 22%, transparent);
+}
+.at-historia__foto img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.at-historia__foto .at-nota {
+  margin: 10px 0 0;
+}
+/* "rotate" y no "transform": la aparición suave usa transform */
+.at-historia__foto--pareja {
+  width: 72%;
+  margin-top: 16px;
+  margin-left: 2%;
+  rotate: -3deg;
+}
+.at-historia__foto--pareja img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 80%;
+}
+.at-historia__foto--lugar {
+  z-index: 1;
+  width: 86%;
+  margin-top: 18px;
+  margin-right: -2%;
+  rotate: 2.5deg;
+}
+.at-historia__foto--lugar img {
+  aspect-ratio: 4 / 3;
+  object-position: 62% 50%;
+}
+.at-historia__foto--anillos {
+  width: 66%;
+  margin-top: 22px;
+  margin-bottom: 20px;
+  margin-left: 6%;
+  rotate: -2deg;
+}
+.at-historia__foto--anillos img {
+  aspect-ratio: 1;
+}

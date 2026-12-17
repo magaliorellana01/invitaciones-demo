@@ -1,33 +1,49 @@
+import { useRef } from 'react'
 import { fechaLarga } from '../../../logica/fechas.js'
+import { useAparecer } from '../../../logica/useAparecer.js'
 import { instanteEvento, useCuentaRegresiva } from '../../../logica/useCuentaRegresiva.js'
+import { Corazon } from '../Dibujos.jsx'
+import Rasgado from '../Rasgado.jsx'
 import Titulo from '../Titulo.jsx'
-import Seccion from './Seccion.jsx'
+import './base.css'
+import './CuentaRegresiva.css'
 
-export default function CuentaRegresiva({ evento, funciones }) {
+export default function CuentaRegresiva({ evento, tema, funciones }) {
+  const raiz = useRef(null)
+  useAparecer(raiz, funciones?.animaciones)
   const { dias, horas, minutos, segundos, llego } = useCuentaRegresiva(instanteEvento(evento.fecha, evento.ceremonia.hora, evento.huso))
   const unidades = [
     ['días', dias],
     ['horas', horas],
-    ['min', minutos],
-    ['seg', segundos],
+    ['minutos', minutos],
+    ['segundos', segundos],
   ]
 
+  // las tiras van fuera de data-aparece: la franja nunca se ve con el borde recto
   return (
-    <Seccion clase="at-cuenta at-alterna" funciones={funciones}>
-      <Titulo>{llego ? '¡Llegó el día!' : 'Faltan'}</Titulo>
-      {!llego && (
-        <div className="at-cuenta__unidades" role="timer" aria-live="off" aria-label="Tiempo que falta para la boda">
-          {unidades.map(([nombre, valor]) => (
-            <div key={nombre}>
-              <b>{String(valor).padStart(2, '0')}</b>
-              <span>{nombre}</span>
+    <section className="at-s at-cuenta" ref={raiz}>
+      <Rasgado tema={tema} n={2} lado="arriba" />
+      <div data-aparece>
+        {llego ? <Titulo>¡Llegó el día!</Titulo> : <Titulo sub="en...">Nos vemos</Titulo>}
+        {!llego && (
+          <>
+            <div className="at-cuenta__unidades" role="timer" aria-live="off" aria-label="Tiempo que falta para la boda">
+              {unidades.map(([nombre, valor]) => (
+                <div key={nombre}>
+                  <b>{String(valor).padStart(2, '0')}</b>
+                  <span>{nombre}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
-      <p className="at-solo-lector">
-        La boda es el {fechaLarga(evento.fecha)} a las {evento.ceremonia.hora} h.
-      </p>
-    </Seccion>
+            <Corazon />
+            <p className="at-cuenta__cierre">Para nuestro día más feliz</p>
+          </>
+        )}
+        <p className="at-solo-lector">
+          La boda es el {fechaLarga(evento.fecha)} a las {evento.ceremonia.hora} h.
+        </p>
+      </div>
+      <Rasgado tema={tema} n={3} lado="abajo" />
+    </section>
   )
 }
