@@ -148,7 +148,7 @@
   font-size: clamp(40px, 13vw, 56px);
   font-weight: 400;
   line-height: 1.2;
-  color: var(--t-bordo);
+  color: var(--t-bordo-oscuro);
 }
 .vl-cabecera__fecha {
   display: block;
@@ -359,7 +359,7 @@
 .vl-pie p.vl-pie__nombres {
   font-family: var(--t-fuente-script);
   font-size: 34px;
-  color: var(--t-bordo);
+  color: var(--t-bordo-oscuro);
 }
 
 /* ---- cuenta regresiva ---- */

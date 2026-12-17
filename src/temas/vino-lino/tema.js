@@ -26,9 +26,6 @@ const precargarImagenes = (urls) => {
   }
 }
 
-// secciones de Pro todavía sin diseñar
-const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
-
 const IMAGENES = ['portada', 'manos', 'nosotros', 'flores-ramo', 'flores-rama', 'sobre-fondo', 'sobre-frente', 'sobre-solapa', 'sello', 'lino', 'bordo', 'rasgado-crema', 'rasgado-bordo', 'rasgado-bordo-curvo']
 const HISTORIA = [1, 2, 3, 4, 5, 6].map((n) => `historia-${n}`) // fotos propias de Historia (opcionales)
 
@@ -53,10 +50,10 @@ const tema = {
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
-    hospedaje: pendiente('Hospedaje'),
-    mesa: pendiente('Mesa'),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
-    album: pendiente('Album'),
+    album: lazy(() => import('./secciones/Album.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
   },
   assets: {
@@ -121,7 +118,8 @@ const tema = {
     hospedaje: 'Hospedaje',
     mesa: 'Tu mesa',
     mesaTexto: 'Escribí tu nombre y te decimos dónde te sentás.',
-    album: 'Álbum de fotos',
+    album: 'Álbum',
+    transferencia: 'O por transferencia:',
     albumTexto: 'Escaneá el código en la fiesta y compartí tus fotos con nosotros.',
     confirmacion: 'Confirmación',
     confirmacionTexto: 'Esperamos contar con tu presencia. Por favor, confirmá antes del {fecha}.',

@@ -34,7 +34,7 @@ const VARIABLES_ANIMADA = {
   ...Object.fromEntries(Object.entries(PRESENTADA).map(([nombre, fraccion]) => [`--vl-presentada-${nombre}`, fraccion])),
 }
 
-export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const animada = Boolean(funciones?.portadaAnimada)
   const [apertura, setApertura] = useState(null) // null | 'sobre' | 'fundido' | 'cuarto' | 'quieta'
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
@@ -85,7 +85,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
       type="button"
       className={`vl-portada${animada ? ' vl-portada--animada' : ''}${apertura ? ` vl-portada--${apertura}` : ''}`}
       style={animada ? { ...VARIABLES, ...VARIABLES_ANIMADA, '--va-reducida': `${PAUSA_REDUCIDA}ms` } : VARIABLES}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
+      aria-label={`${textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}${invitado ? `. ${textos.para.replace('{nombre}', invitado.nombre)}` : ''}`}
       onClick={(e) => abrir(e.currentTarget)}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
@@ -103,6 +103,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
           <span className="vl-tarjeta__nombres">
             {a} &amp; {b}
           </span>
+          {animada && invitado && <span className="vl-tarjeta__para">{textos.para.replace('{nombre}', invitado.nombre)}</span>}
         </span>
         <img className="vl-envio__frente" src={assets['sobre-frente']} alt="" />
         <img

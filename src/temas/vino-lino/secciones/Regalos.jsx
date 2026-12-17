@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { Separador, TarjetaPunta } from '../Adornos.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 export default function Regalos({ evento, tema, funciones }) {
@@ -13,11 +14,18 @@ export default function Regalos({ evento, tema, funciones }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <Seccion clase="vl-regalos" funciones={funciones}>
+    <Seccion clase={`vl-regalos${funciones?.regaloDinero ? ' vl-regalos--dinero' : ''}`} funciones={funciones}>
       <Separador className="vl-corte" />
       <TarjetaPunta className="vl-regalos__tarjeta">
         <h2 className="vl-subtitulo">{textos.regalos}</h2>
-        <p className="vl-regalos__frase">{textos.regaloFrase}</p>
+        {funciones?.regaloDinero ? (
+          <>
+            <RegaloDinero evento={evento} texto={textos.regaloDinero} />
+            <p className="vl-dinero__transferencia">{textos.transferencia}</p>
+          </>
+        ) : (
+          <p className="vl-regalos__frase">{textos.regaloFrase}</p>
+        )}
         <button type="button" className="vl-btn" aria-expanded={abierto} aria-controls="vl-datos-regalo" onClick={() => setAbierto(!abierto)}>
           {abierto ? textos.ocultarDatos : textos.verDatos}
         </button>

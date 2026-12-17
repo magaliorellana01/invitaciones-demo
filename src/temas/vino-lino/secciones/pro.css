@@ -1,0 +1,376 @@
+/* Piezas del plan Pro */
+
+/* ---- comunes ---- */
+.vl-titulo-script {
+  margin: 0 0 6px;
+  font-family: var(--t-fuente-script);
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--t-bordo);
+}
+.vl-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.vl-campo {
+  display: block;
+  margin: 14px 0 0;
+  text-align: left;
+}
+.vl-campo label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.vl-inp {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 10px;
+  background: var(--t-claro);
+  color: var(--t-tinta);
+  font-family: var(--t-fuente-texto);
+  font-size: 17px;
+}
+textarea.vl-inp {
+  display: block;
+  resize: vertical;
+  line-height: 1.35;
+}
+.vl-inp::placeholder {
+  color: var(--t-tinta-suave);
+  opacity: 1;
+}
+.vl-inp:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.vl-s p.vl-error {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 8px;
+  background: var(--t-claro);
+  color: var(--t-bordo);
+  font-size: 15px;
+  font-style: italic;
+}
+.vl-desplegable {
+  position: relative;
+  display: block;
+}
+.vl-desplegable select {
+  appearance: none;
+  padding-right: 38px;
+}
+.vl-desplegable::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border-right: 1.500px solid var(--t-bordo);
+  border-bottom: 1.500px solid var(--t-bordo);
+  translate: 0 -75%;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+/* ---- confirmación con formulario ---- */
+.vl-confirmacion--formulario .vl-ticket__dentro {
+  padding: 20px 22px 28px;
+}
+.vl-confirmacion--formulario .vl-confirmacion__flores {
+  top: -44px;
+  left: -60px;
+}
+.vl-rsvp form .vl-btn,
+.vl-rsvp > .vl-btn {
+  display: block;
+  margin: 20px auto 0;
+}
+.vl-s p.vl-rsvp__reserva {
+  margin-top: 4px;
+  font-size: 19px;
+  font-style: italic;
+}
+.vl-s p.vl-rsvp__limite {
+  font-size: 15px;
+}
+.vl-s p.vl-rsvp__gracias {
+  margin-bottom: 8px;
+  font-style: italic;
+}
+.vl-s p.vl-rsvp__rotulo {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.vl-s p.vl-rsvp__respuesta {
+  font-size: 22px;
+}
+.vl-rsvp__opciones {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.vl-rsvp__opciones legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 15px;
+}
+.vl-rsvp__opciones label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  cursor: pointer;
+}
+/* radios dibujados */
+.vl-rsvp__opciones input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--t-bordo);
+  border-radius: 50%;
+  background: var(--t-claro);
+}
+.vl-rsvp__opciones input:checked {
+  background: radial-gradient(circle, var(--t-bordo) 45%, var(--t-claro) 50%);
+}
+.vl-rsvp__opciones input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ---- hospedaje ---- */
+.vl-hospedaje {
+  position: relative;
+  padding: 0 34px;
+}
+.vl-hospedaje__lista {
+  display: grid;
+  gap: 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-hospedaje__lista li {
+  padding: 22px 18px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 6px;
+  background: var(--t-crema) url("../assets/lino.webp") center / 460px;
+}
+.vl-s p.vl-hospedaje__distancia {
+  margin-bottom: 4px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-tinta-suave);
+}
+.vl-hospedaje__lista .vl-btn {
+  margin-top: 14px;
+}
+.vl-hospedaje__flores {
+  right: -2px;
+  top: 58px;
+  width: 80px;
+  rotate: 24deg;
+}
+
+/* ---- tu mesa ---- */
+.vl-mesa {
+  padding: 0 34px;
+}
+.vl-mesa__marco {
+  position: relative;
+  margin-top: 22px;
+}
+.vl-mesa__ovalo {
+  color: var(--t-bordo);
+}
+.vl-mesa__ovalo > svg path {
+  fill: var(--t-claro);
+}
+.vl-mesa__ovalo span {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.vl-mesa__ovalo b {
+  display: block;
+  font-family: var(--t-fuente-titulo);
+  font-size: 70px;
+  line-height: 1.1;
+}
+.vl-mesa__ovalo b.vl-mesa__nombre {
+  font-size: 30px;
+}
+.vl-mesa__flores {
+  left: -44px;
+  bottom: -26px;
+  width: 124px;
+  rotate: -20deg;
+}
+.vl-s p.vl-mesa__ubicacion {
+  margin-top: 12px;
+  font-style: italic;
+}
+
+/* ---- álbum ---- */
+.vl-album {
+  padding: 0 34px;
+}
+.vl-album__marco {
+  width: 210px;
+  margin: 18px auto 0;
+  padding: 14px;
+  border: 1px solid var(--t-bordo);
+  outline: 1px solid var(--t-bordo);
+  outline-offset: -6px;
+  background: var(--t-crema) url("../assets/lino.webp") center / 460px;
+}
+.vl-album__qr {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vl-album .vl-btn {
+  min-width: 150px;
+}
+.vl-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--t-bordo);
+}
+
+/* ---- ventana de la demo ---- */
+.vl-dialogo {
+  width: min(360px, calc(100% - 32px));
+  max-height: 85vh;
+  padding: 24px 20px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 8px;
+  background: var(--t-crema) url("../assets/lino.webp") center / 460px;
+  color: var(--t-tinta);
+  font-family: var(--t-fuente-texto);
+  font-size: 18px;
+  text-align: center;
+}
+.vl-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-tinta) 70%, transparent);
+}
+.vl-dialogo p {
+  margin: 0;
+}
+
+/* ---- regalo en dinero, dentro de la tarjeta con punta ---- */
+.vl-dinero__montos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.vl-chip {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--t-bordo);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-bordo);
+  font-family: var(--t-fuente-texto);
+  font-size: 16px;
+  cursor: pointer;
+}
+.vl-chip[aria-pressed="true"] {
+  background: var(--t-bordo);
+  color: var(--t-claro);
+}
+.vl-chip:focus-visible {
+  outline: 2px solid var(--t-bordo);
+  outline-offset: 3px;
+}
+.vl-dinero .vl-campo {
+  margin-top: 10px;
+}
+.vl-dinero > .vl-btn {
+  margin-top: 14px;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+.vl-s p.vl-dinero__gracias {
+  margin: 6px 0;
+  font-style: italic;
+}
+.vl-s p.vl-dinero__transferencia {
+  margin-bottom: 10px;
+}
+.vl-regalos--dinero {
+  padding: 0 30px;
+}
+.vl-regalos--dinero .vl-regalos__flores {
+  top: -34px;
+  right: -10px;
+}
+
+/* ---- íconos en movimiento (solo con funciones.iconosAnimados) ---- */
+.vl-vivos .vl-programa__lista .vl-icono {
+  animation: vl-latido 3000ms ease-in-out calc(var(--vl-turno) * 450ms) infinite;
+}
+.vl-vivos .vl-pin {
+  animation: vl-salto 2600ms ease-in-out infinite;
+}
+.vl-vivos li:nth-child(2) .vl-pin {
+  animation-delay: 300ms;
+}
+.vl-vivos li:nth-child(3) .vl-pin {
+  animation-delay: 600ms;
+}
+@keyframes vl-latido {
+  8% {
+    scale: 1.18;
+  }
+  16% {
+    scale: 1;
+  }
+}
+@keyframes vl-salto {
+  8% {
+    translate: 0 -8px;
+  }
+  16% {
+    translate: 0 0;
+  }
+  22% {
+    translate: 0 -3px;
+  }
+  28% {
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-vivos .vl-icono {
+    animation: none !important;
+  }
+}

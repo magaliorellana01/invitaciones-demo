@@ -1,6 +1,7 @@
 import { Separador } from '../Adornos.jsx'
 import { Cena, Copas, Iglesia, Luna, Torta } from '../Iconos.jsx'
 import Seccion from './Seccion.jsx'
+import './pro.css'
 
 const ICONOS = { iglesia: Iglesia, cena: Cena, copas: Copas, torta: Torta, luna: Luna }
 
@@ -17,7 +18,7 @@ export default function Programa({ evento, tema, funciones }) {
         {momentos.map(({ nombre, hora, icono }, i) => {
           const Icono = ICONOS[icono]
           return (
-            <li key={nombre} style={{ gridRow: `${i + 1} / span 2` }}>
+            <li key={nombre} style={{ gridRow: `${i + 1} / span 2`, '--vl-turno': i }}>
               <Icono tam={52} className="vl-icono" />
               <h3 className="vl-programa__nombre">{nombre}</h3>
               <p>{hora} hs.</p>
