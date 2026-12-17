@@ -1,0 +1,25 @@
+[data-tema="vino-lino"] {
+  --t-bordo: #7a1424;
+  --t-bordo-oscuro: #5c0f1b;
+  --t-crema: #f3ece2;
+  --t-lino: #ebe2d4;
+  --t-tinta: #4a1f22;
+  --t-tinta-suave: #6b4f4f;
+  --t-claro: #fffaf3;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-crema);
+  --t-fondo-2: var(--t-lino);
+
+  /* Dress code: colores a evitar (beige, bordó, malva) */
+  --t-evitar-1: #d9c7b5;
+  --t-evitar-2: #7a1424;
+  --t-evitar-3: #a3727a;
+
+  --t-fuente-script: "Allura", cursive;
+  --t-fuente-titulo: "Playfair Display", Georgia, serif;
+  --t-fuente-texto: "EB Garamond", Georgia, serif;
+
+  font-family: var(--t-fuente-texto);
+  color: var(--t-tinta);
+}
