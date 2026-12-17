@@ -1,6 +1,6 @@
 # Imágenes de "Atardecer"
 
-Van en esta carpeta, con estos nombres exactos (todas `.webp`, 15 en total). Referencia del diseño: `docs/referencia/atardecer-referencia.jpg`.
+Van en esta carpeta, con estos nombres exactos (todas `.webp`, 16 en total). Referencia del diseño: `docs/referencia/atardecer-referencia.jpg`.
 
 | Archivo | Para qué es |
 |---|---|
@@ -10,6 +10,7 @@ Van en esta carpeta, con estos nombres exactos (todas `.webp`, 15 en total). Ref
 | `fondo.webp` | Fondo desenfocado a los costados de la columna en pantallas anchas. |
 | `gipsofila.webp` | Ramo de gipsófila, decoración. |
 | `gipsofila-esquina.webp` | Gipsófila para las esquinas. |
+| `lienzo.webp` | La seda entera: es lo que se ve con la portada cerrada (sin unión). |
 | `lienzo-izq.webp` | Capa izquierda del lienzo de la portada. |
 | `lienzo-der.webp` | Capa derecha del lienzo de la portada. |
 | `trozo-1.webp` a `trozo-3.webp` | Tres trozos sueltos, decoración. |
@@ -18,5 +19,5 @@ Van en esta carpeta, con estos nombres exactos (todas `.webp`, 15 en total). Ref
 
 ## Cómo vienen armadas
 
-- `lienzo-izq.webp` y `lienzo-der.webp` son dos capas del mismo tamaño (900 × 1350) que encajan perfecto cuando se superponen. Al abrir, cada una se va para su costado.
+- `lienzo.webp`, `lienzo-izq.webp` y `lienzo-der.webp` miden lo mismo (900 × 1350). Las dos mitades superpuestas forman la seda entera: al tocar reemplazan a `lienzo.webp` y cada una se va para su costado.
 - `rasgado-N.webp` es una tira de 1200 × 170 con el borde rasgado arriba. Para el borde de abajo se usa invertida.

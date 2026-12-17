@@ -43,10 +43,12 @@ export default function Confirmacion({ evento, tema, funciones }) {
       <p className="at-gracias">{tema.textos.gracias}</p>
       <footer className="at-pie">
         <Rasgado tema={tema} n={2} />
-        <p className="at-eb">Invitación hecha por OESTACK</p>
-        <p className="at-destacado">
-          {a} &amp; {b}
-        </p>
+        <div className="at-pie__texto">
+          <p className="at-eb">Invitación hecha por OESTACK</p>
+          <p className="at-destacado">
+            {a} &amp; {b}
+          </p>
+        </div>
         {tema.assets['gipsofila-esquina'] && <img className="at-pie__ramo" src={tema.assets['gipsofila-esquina']} alt="" loading="lazy" decoding="async" />}
       </footer>
     </Seccion>
