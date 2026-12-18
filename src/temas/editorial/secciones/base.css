@@ -1,0 +1,303 @@
+/* Estilos de la invitación "Editorial": fondo blanco, todo centrado, líneas finas y mucho aire */
+.ed-s,
+.ed-pie {
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ed-s *,
+.ed-pie * {
+  box-sizing: border-box;
+}
+.ed-s p,
+.ed-pie p {
+  margin: 0;
+}
+.ed-s {
+  padding: 56px 32px;
+}
+
+/* ---- piezas comunes ---- */
+.ed-titulo,
+.ed-bienvenida__saludo {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ed-titulo:focus {
+  outline: none;
+}
+.ed-enlace {
+  display: inline-block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+.ed-pildora,
+.ed-copiar,
+.ed-boton {
+  position: relative;
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--t-fuente-texto);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* los botones chicos se ven chicos, pero se tocan en 44px de alto */
+.ed-pildora,
+.ed-copiar {
+  padding: 6px 18px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.ed-pildora::after,
+.ed-copiar::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+.ed-pildora {
+  border-color: var(--t-negro);
+  background: var(--t-negro);
+  color: var(--t-blanco);
+}
+.ed-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- tapa y bienvenida ---- */
+.ed-tapa {
+  height: calc((100svh - var(--barra-alto, 0px)) * 0.85);
+}
+.ed-bienvenida {
+  padding-bottom: 24px;
+  text-wrap: balance;
+}
+.ed-bienvenida__saludo {
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+.ed-bienvenida .ed-bienvenida__linea {
+  margin: 22px auto;
+}
+.ed-s p.ed-bienvenida__limite {
+  margin-bottom: 14px;
+}
+.ed-bienvenida__limite b {
+  font-family: var(--t-fuente-serif);
+  font-size: 22px;
+  font-weight: 400;
+}
+.ed-bienvenida .ed-enlace {
+  margin-top: 22px;
+  font-weight: 400;
+}
+.ed-manos {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1100 / 520;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+/* ---- lugar ---- */
+.ed-lugar {
+  padding-top: 24px;
+}
+.ed-lugar__nombre {
+  font-family: var(--t-fuente-serif);
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.ed-lugar__marco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+.ed-lugar__foto {
+  display: block;
+  width: min(100%, 230px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ed-s p.ed-lugar__ceremonia {
+  margin-top: 32px;
+  text-wrap: balance;
+}
+
+/* ---- detalles (regalos) ---- */
+.ed-regalos {
+  background: var(--t-negro);
+  color: var(--t-blanco);
+}
+.ed-regalos__titulo {
+  margin: 0 0 20px;
+  padding-left: 0.18em;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ed-regalos > p {
+  margin-top: 14px;
+  text-wrap: balance;
+}
+.ed-regalos__dato {
+  margin-top: 26px;
+}
+.ed-s p.ed-regalos__nombre {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ed-copiar {
+  margin-top: 8px;
+  background: transparent;
+  color: var(--t-blanco);
+}
+
+/* ---- dress code: título vertical a la izquierda y la foto a la derecha ---- */
+.ed-dresscode {
+  padding-right: 0;
+  padding-left: 0;
+  container-type: inline-size;
+}
+.ed-dresscode > p,
+.ed-dresscode > ul {
+  padding-right: 32px;
+  padding-left: 32px;
+}
+.ed-dresscode__cabeza {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 4cqw;
+}
+/* de abajo hacia arriba, con la línea entre el título y la foto */
+.ed-dresscode__titulo {
+  align-self: center;
+  margin: 0;
+  border-left: 1px solid var(--t-linea);
+  padding-left: 2cqw;
+  font-family: var(--t-fuente-serif);
+  font-size: 13cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+.ed-dresscode__foto {
+  display: block;
+  width: 73%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.ed-s p.ed-dresscode__paleta {
+  margin-top: 18px;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+.ed-colores {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px 0 0;
+  list-style: none;
+}
+.ed-colores li {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+/* el crema casi no se despega del blanco */
+.ed-colores li:first-child {
+  border: 1px solid var(--t-gris-deco);
+}
+.ed-s p.ed-dresscode__texto {
+  margin: 18px 0 14px;
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+/* ---- confirmación ---- */
+.ed-confirmacion {
+  padding-top: 16px;
+  padding-bottom: 48px;
+}
+.ed-confirmacion__botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.ed-boton {
+  min-width: 220px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border-color: var(--t-negro);
+  color: var(--t-negro);
+  font-size: 12px;
+  line-height: 20px;
+}
+.ed-boton--lleno {
+  background: var(--t-negro);
+  color: var(--t-blanco);
+}
+.ed-confirmacion__monograma {
+  margin-top: 60px;
+}
+
+/* ---- pie ---- */
+.ed-pie {
+  position: relative;
+}
+.ed-pie__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.ed-pie p.ed-pie__marca {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 40px 16px 18px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--t-negro) 75%, transparent) 55%);
+  color: var(--t-blanco);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.ed-pendiente {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}

@@ -1,0 +1,43 @@
+import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
+import { linkWhatsapp } from '../../../logica/whatsapp.js'
+import { Monograma } from '../Adornos.jsx'
+
+const externo = { target: '_blank', rel: 'noopener noreferrer' }
+
+export default function Confirmacion({ evento, tema, funciones }) {
+  const { textos, assets } = tema
+  const [a, b] = evento.nombres
+  const pareja = `${a} y ${b}`
+  const confirmar = linkWhatsapp(`¡Hola! Confirmo mi asistencia a la boda de ${pareja} (${fechaLarga(evento.fecha)}).`)
+  const rechazar = linkWhatsapp(`¡Hola! Lamentablemente no vamos a poder acompañarlos en la boda de ${pareja}.`)
+
+  return (
+    <>
+      <section className="ed-s ed-confirmacion" id="ed-confirmacion">
+        <h2 className="ed-titulo" tabIndex="-1">
+          {textos.confirmacion}
+        </h2>
+        {/* el formulario (Pro) todavía no está diseñado */}
+        {!funciones?.formulario && (
+          <>
+            <p>{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+            <div className="ed-confirmacion__botones">
+              <a className="ed-boton ed-boton--lleno" href={confirmar} {...externo}>
+                {textos.confirmar}
+              </a>
+              <a className="ed-boton" href={rechazar} {...externo}>
+                {textos.noPodemos}
+              </a>
+            </div>
+          </>
+        )}
+        <Monograma iniciales={evento.iniciales} tam={64} className="ed-confirmacion__monograma" />
+      </section>
+
+      <footer className="ed-pie">
+        {assets.anillo && <img className="ed-pie__foto" src={assets.anillo} alt="El novio le pone el anillo a la novia" loading="lazy" decoding="async" />}
+        <p className="ed-pie__marca">{textos.pie}</p>
+      </footer>
+    </>
+  )
+}
