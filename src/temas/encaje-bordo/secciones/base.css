@@ -1,2 +1,559 @@
-/* Estilos comunes de las secciones de "Encaje bordó". Todo va dentro de [data-tema="encaje-bordo"] o con prefijo eb-.
-   Todavía vacío: la tarjeta se construye en las tareas siguientes. */
+/* Estilos comunes de las secciones de "Encaje bordó" (Estándar). Colores solo con variables de tema.css. */
+.eb-s,
+.eb-pie,
+.eb-tapa {
+  font-family: var(--t-fuente-serif);
+  font-size: 17px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--t-texto-bordo);
+  overflow-wrap: anywhere;
+}
+.eb-s {
+  position: relative;
+  overflow: clip; /* los adornos salen un poco del margen sin generar scroll horizontal */
+  padding: 44px 28px;
+  background-color: var(--t-crema);
+  background-image: url("../assets/papel-crema.webp");
+  background-size: 384px 384px;
+}
+.eb-s :where(p, h1, h2, h3, dl, dd, ul) {
+  margin: 0;
+}
+.eb-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.eb-titulo {
+  font-family: var(--t-fuente-nombres);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--t-bordo);
+}
+.eb-texto {
+  max-width: 320px;
+  margin: 12px auto 0 !important;
+}
+.eb-chico {
+  margin-top: 14px !important;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.eb-filete {
+  display: block;
+  width: 120px;
+  height: 10px;
+  margin: 0 auto;
+  fill: var(--t-bordo);
+  stroke: var(--t-bordo);
+  stroke-width: 0.8;
+}
+.eb-pendiente {
+  min-height: 140px;
+}
+
+/* ---- botones ---- */
+.eb-boton {
+  display: inline-block;
+  min-width: 180px;
+  padding: 12px 26px;
+  border: 1px solid var(--t-bordo);
+  border-radius: var(--t-radio-boton);
+  background: transparent;
+  color: var(--t-bordo);
+  font-family: var(--t-fuente-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.eb-boton--lleno {
+  background: var(--t-bordo);
+  color: var(--t-texto-claro);
+}
+.eb-boton--chico {
+  min-width: 0;
+  padding: 6px 16px;
+  font-size: 12px;
+}
+.eb-boton:focus-visible,
+.eb-obj:focus-visible {
+  outline: 2px solid var(--t-bordo);
+  outline-offset: 3px;
+}
+.eb-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---- tapa: collage ---- */
+.eb-tapa {
+  background-color: var(--t-crema);
+  background-image: url("../assets/papel-crema.webp");
+  background-size: 384px 384px;
+  overflow: hidden;
+}
+.eb-collage {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 100 / 264; /* COLLAGE_ALTO de composicion.js */
+}
+.eb-obj {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  transform: rotate(var(--eb-rot, 0deg));
+  -webkit-tap-highlight-color: transparent;
+}
+.eb-obj__img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.eb-obj__sombra {
+  position: absolute;
+  z-index: -1;
+  height: auto;
+  pointer-events: none;
+}
+.eb-oval-foto {
+  position: absolute;
+  z-index: 0;
+  object-fit: cover;
+  border-radius: 50%;
+}
+/* tarjetas bordó hechas en CSS: la sombra va por filtro sobre el contenedor, el recorte por máscara en el cuerpo */
+.eb-tarjeta {
+  filter: var(--t-sombra-recorte);
+}
+.eb-tarjeta__cuerpo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--t-bordo);
+  background-image: url("../assets/damasco-bordo.webp");
+  background-size: 128px 128px;
+  color: var(--t-texto-claro);
+}
+.eb-tarjeta__cuerpo::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--t-crema) 70%, transparent);
+  pointer-events: none;
+}
+.eb-tarjeta--nombres .eb-tarjeta__cuerpo {
+  aspect-ratio: 2 / 3;
+}
+.eb-nombres {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 500;
+}
+.eb-nombres__texto {
+  max-width: 78%;
+  margin-bottom: 4.6cqw;
+  font-size: 3.4cqw;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.eb-nombres__a,
+.eb-nombres__b {
+  font-family: var(--t-fuente-nombres);
+  font-size: 12.5cqw;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.eb-nombres__y {
+  font-family: var(--t-fuente-nombres);
+  font-size: 9.5cqw;
+  line-height: 1.1;
+}
+/* fecha: esquinas recortadas hacia adentro (semicírculos en las cuatro puntas) */
+.eb-tarjeta--fecha .eb-tarjeta__cuerpo {
+  aspect-ratio: 41 / 58;
+  gap: 0.4cqw;
+  --eb-corte: 3.8cqw;
+  -webkit-mask:
+    radial-gradient(circle var(--eb-corte) at 0 0, transparent 97%, black) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 0, transparent 97%, black) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 0 100%, transparent 97%, black) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 100%, transparent 97%, black) bottom right / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--eb-corte) at 0 0, transparent 97%, black) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 0, transparent 97%, black) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 0 100%, transparent 97%, black) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 100%, transparent 97%, black) bottom right / 51% 51% no-repeat;
+}
+.eb-tarjeta--fecha .eb-tarjeta__cuerpo::after {
+  inset: 2.5cqw;
+}
+.eb-fecha__dia {
+  font-size: 9.5cqw;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+}
+.eb-fecha__mes {
+  font-family: var(--t-fuente-nombres);
+  font-size: 13.5cqw;
+  line-height: 1.1;
+}
+.eb-fecha__anio {
+  font-size: 9.5cqw;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+}
+.eb-fecha__detalle {
+  max-width: 76%;
+  margin-top: 3cqw !important;
+  font-size: 3.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+/* ---- bienvenida ---- */
+.eb-bienvenida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.eb-bienvenida .eb-texto {
+  margin: 0 !important;
+}
+
+/* ---- lugar (sobre seda) ---- */
+.eb-lugar,
+.eb-regalos {
+  background-color: var(--t-bordo);
+  background-image: var(--eb-seda);
+  background-size: cover;
+  background-position: 30% 40%;
+}
+.eb-lugar {
+  padding: 40px 0;
+}
+.eb-lugar__tarjeta {
+  position: relative;
+  container-type: inline-size;
+  width: min(88%, 340px);
+  margin: 0 auto;
+  aspect-ratio: 760 / 1119;
+}
+.eb-lugar__fondo,
+.eb-lugar__sombra {
+  position: absolute;
+  display: block;
+}
+.eb-lugar__sombra,
+.eb-marco__sombra {
+  z-index: 0;
+}
+.eb-lugar__fondo,
+.eb-marco__fondo {
+  z-index: 1;
+}
+.eb-marco__img,
+.eb-lugar__contenido {
+  z-index: 2;
+}
+.eb-marco__contenido {
+  z-index: 3;
+}
+.eb-lugar__fondo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.eb-lugar__sombra {
+  top: -3.5%;
+  left: -5.3%;
+  width: 110.5%;
+  height: auto;
+}
+.eb-lugar__contenido {
+  position: absolute;
+  inset: 13% 15% 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 4.6cqw;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+}
+.eb-lugar__monograma {
+  font-family: var(--t-fuente-nombres);
+  font-size: 9cqw;
+  line-height: 1;
+  color: var(--t-bordo);
+}
+.eb-lugar__monograma i {
+  padding: 0 0.12em;
+  font-size: 0.7em;
+  font-style: normal;
+}
+.eb-lugar__titulo {
+  font-size: 4.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--t-bordo);
+}
+.eb-lugar__nombre {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.eb-lugar__hora {
+  font-weight: 600;
+}
+.eb-lugar .eb-boton {
+  min-width: 0;
+  padding: 2.6cqw 5cqw;
+  font-size: 3.9cqw;
+}
+
+/* ---- dress code ---- */
+.eb-dresscode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.eb-dresscode .eb-texto {
+  margin: 0 !important;
+}
+.eb-dresscode__estilo {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+.eb-muestras {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 10px 0 !important;
+  padding: 0;
+  list-style: none;
+}
+.eb-muestra {
+  display: block;
+  width: 54px;
+  height: 78px;
+  margin: 0 auto 8px;
+  border: 1px solid color-mix(in srgb, var(--t-bordo) 25%, transparent);
+  border-radius: var(--t-radio-arco) var(--t-radio-arco) 0 0;
+  box-shadow: var(--t-sombra-objeto);
+}
+.eb-muestras__nombre {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---- regalos (sobre seda) ---- */
+.eb-regalos {
+  padding: 40px 0 48px;
+}
+.eb-regalos__titulo {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 4px 34px;
+  font-family: var(--t-fuente-nombres);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--t-texto-claro);
+}
+/* velo bordó suave detrás del título: la seda tiene zonas crema */
+.eb-regalos__titulo::before {
+  content: "";
+  position: absolute;
+  inset: -6px -14px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--t-bordo) 88%, transparent), color-mix(in srgb, var(--t-bordo) 70%, transparent) 65%, transparent);
+}
+.eb-marco {
+  position: relative;
+  container-type: inline-size;
+  width: min(92%, 360px);
+  margin: 0 auto;
+  aspect-ratio: 640 / 821;
+}
+.eb-marco__sombra,
+.eb-marco__img {
+  position: absolute;
+  display: block;
+}
+.eb-marco__img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.eb-marco__sombra {
+  top: -4.9%;
+  left: -6.25%;
+  width: 112.5%;
+  height: auto;
+}
+.eb-marco__fondo {
+  position: absolute;
+  top: 12%;
+  left: 16%;
+  width: 68%;
+  height: 74%;
+  border-radius: 50%;
+  background: var(--t-crema-claro);
+}
+.eb-marco__contenido {
+  position: absolute;
+  top: 24%;
+  left: 22%;
+  width: 56%;
+  height: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  font-size: 3.5cqw;
+  line-height: 1.2;
+}
+.eb-dato__nombre {
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 3.6cqw;
+}
+.eb-dato__valor {
+  font-size: 4.2cqw;
+  letter-spacing: 0.04em;
+}
+.eb-dato__titular {
+  font-size: 3.6cqw;
+}
+.eb-marco .eb-boton--chico {
+  margin-top: 1cqw;
+  padding: 1.2cqw 4cqw;
+  font-size: 3.3cqw;
+}
+
+/* ---- confirmación ---- */
+.eb-confirmacion {
+  padding-bottom: 36px;
+}
+.eb-confirmacion__aviso {
+  margin: 14px 0 18px !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---- pie ---- */
+.eb-pie {
+  padding: 8px 28px 28px;
+  background-color: var(--t-crema);
+  background-image: url("../assets/papel-crema.webp");
+  background-size: 384px 384px;
+}
+.eb-pie p {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+/* ---- adornos de sección: objetos del collage sin texto, rotados, con sombra; salen un poco del margen ---- */
+.eb-adorno {
+  position: relative;
+  display: block;
+  width: var(--eb-w, 40%);
+  transform: rotate(var(--eb-rot, 0deg));
+  pointer-events: none;
+}
+.eb-adorno .eb-obj__sombra {
+  z-index: -1;
+}
+/* bienvenida: el marco ovalado debajo del texto, saliendo por la derecha */
+.eb-adorno--ovalo {
+  --eb-w: 54%;
+  --eb-rot: 5deg;
+  align-self: flex-end;
+  margin: 16px -9% 0 0;
+}
+/* lugar: la tira asoma por la izquierda de la seda, detrás de la tarjeta */
+.eb-lugar__tarjeta {
+  z-index: 1;
+  width: min(82%, 330px);
+}
+.eb-adorno--tira {
+  --eb-w: 22%;
+  --eb-rot: -9deg;
+  position: absolute;
+  top: 9%;
+  left: -7%;
+  z-index: 0;
+}
+/* dress code: el relicario debajo de las muestras, saliendo por la derecha */
+.eb-adorno--relicario {
+  --eb-w: 46%;
+  --eb-rot: 6deg;
+  align-self: flex-end;
+  margin: 6px -10% 0 0;
+}
+/* regalos: los cisnes debajo del óvalo */
+.eb-adorno--cisnes {
+  --eb-w: 54%;
+  --eb-rot: -3deg;
+  margin: 14px auto 0;
+}
+/* confirmación: el sobre RSVP arriba de los botones */
+.eb-confirmacion__adornos {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 12px;
+}
+.eb-adorno--sobre {
+  --eb-w: 60%;
+  --eb-rot: 3deg;
+}
+/* pie: el corazón de encaje como cierre, centrado, y el texto debajo */
+.eb-pie {
+  position: relative;
+  overflow: clip;
+}
+.eb-adorno--corazon {
+  --eb-w: 42%;
+  --eb-rot: 0deg;
+  margin: 8px auto 20px;
+}
