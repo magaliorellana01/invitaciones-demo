@@ -128,3 +128,210 @@
     transition-duration: var(--ca-fundido) !important;
   }
 }
+
+/* ---- Premium y Pro: "Ventana arqueada" (solo transform, opacity, filter y clip-path) ---- */
+.ca-portada--animada {
+  --ca-marco: 26px; /* grosor del marco festoneado; el vidrio de la foto queda a esta distancia del borde */
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background-color: var(--t-celeste);
+  background-image: url("./assets/papel-celeste.webp");
+  background-size: 384px 384px;
+}
+/* el papel blanco que reemplaza al celeste */
+.ca-portada__blanco {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-color: var(--t-blanco);
+  background-image: url("./assets/papel-blanco.webp");
+  background-size: 384px 384px;
+}
+/* la cabecera ocupa su tamaño de siempre (como en la tapa), arriba */
+.ca-cab--ventana {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+}
+/* el "vidrio": recorta la foto con la forma del arco, 18 px adentro del marco */
+.ca-cab__vidrio {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--ca-marco) round 0 0 calc(50cqw - var(--ca-marco)) calc(50cqw - var(--ca-marco)) / 0 0 calc(35cqw - var(--ca-marco)) calc(35cqw - var(--ca-marco)));
+}
+/* y la foto se abre desde el centro, con un zoom lento */
+.ca-cab__abre {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at 50% 50%);
+}
+.ca-cab--ventana .ca-cab__img {
+  transform: scale(1.15);
+}
+.ca-cab--ventana .ca-cab__a > span,
+.ca-cab--ventana .ca-cab__b > span {
+  display: inline-block;
+  clip-path: inset(-30% 110% -30% -10%);
+}
+.ca-cab--ventana .ca-cab__y {
+  opacity: 0;
+}
+.ca-cab--ventana .ca-cab__fecha {
+  opacity: 0;
+}
+/* el marco festoneado blanco vacío, con la forma de la cabecera */
+.ca-marco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 4 / 7;
+  box-sizing: border-box;
+  border: var(--ca-marco) solid var(--t-blanco);
+  border-radius: 0 0 50cqw 50cqw / 0 0 35cqw 35cqw;
+  --ca-r: calc(var(--ca-marco) + 6px);
+  -webkit-mask:
+    linear-gradient(black, black) center / calc(100% - var(--ca-r)) calc(100% - var(--ca-r)) no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 100% / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) no-repeat round,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 100% 0 / var(--ca-r) var(--ca-r) no-repeat round;
+  mask:
+    linear-gradient(black, black) center / calc(100% - var(--ca-r)) calc(100% - var(--ca-r)) no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 100% / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) no-repeat round,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 100% 0 / var(--ca-r) var(--ca-r) no-repeat round;
+  pointer-events: none;
+  animation: ca-respira 3600ms ease-in-out infinite;
+  will-change: transform;
+}
+.ca-portada__tocar--ventana {
+  position: absolute;
+  top: 87.5cqw;
+  left: 50%;
+  margin: 0;
+  padding: 0 0 0 0.3em;
+  translate: -50% -50%;
+  white-space: nowrap;
+}
+
+/* al abrir: tiempos en ms desde el toque */
+.ca-portada--abriendo.ca-portada--animada {
+  cursor: default;
+  outline: none;
+  opacity: 0;
+  transition: opacity 400ms ease calc(var(--ca-total) - 400ms);
+}
+.ca-portada--abriendo .ca-marco {
+  animation: ca-marco-sale 800ms ease 1200ms both;
+}
+.ca-portada--abriendo .ca-portada__tocar--ventana {
+  animation: ca-sale 300ms ease both;
+}
+.ca-portada--abriendo .ca-cab__abre {
+  animation: ca-abre 1500ms cubic-bezier(0.35, 0, 0.25, 1) 100ms both;
+}
+.ca-portada--abriendo .ca-cab--ventana .ca-cab__img {
+  animation: ca-zoom 3000ms ease-out 100ms both;
+}
+.ca-portada--abriendo .ca-cab__vidrio {
+  animation: ca-vidrio 1000ms ease-in-out 1200ms both;
+}
+.ca-portada--abriendo .ca-portada__blanco {
+  animation: ca-aparece 1250ms ease 650ms both;
+}
+.ca-portada--abriendo .ca-cab--ventana .ca-cab__a > span {
+  animation: ca-escribe 800ms cubic-bezier(0.45, 0, 0.35, 1) 1500ms both;
+}
+.ca-portada--abriendo .ca-cab--ventana .ca-cab__b > span {
+  animation: ca-escribe 800ms cubic-bezier(0.45, 0, 0.35, 1) 2100ms both;
+}
+.ca-portada--abriendo .ca-cab--ventana .ca-cab__y {
+  animation: ca-fantasma 1000ms ease 1400ms both;
+}
+.ca-portada--abriendo .ca-cab--ventana .ca-cab__fecha {
+  animation: ca-sube 700ms ease-out 2600ms both;
+}
+@keyframes ca-respira {
+  50% {
+    transform: scale(1.02);
+  }
+}
+@keyframes ca-marco-sale {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ca-sale {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ca-abre {
+  to {
+    clip-path: circle(75% at 50% 50%);
+  }
+}
+@keyframes ca-zoom {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes ca-vidrio {
+  from {
+    clip-path: inset(var(--ca-marco) round 0 0 calc(50cqw - var(--ca-marco)) calc(50cqw - var(--ca-marco)) / 0 0 calc(35cqw - var(--ca-marco)) calc(35cqw - var(--ca-marco)));
+  }
+  to {
+    clip-path: inset(0 round 0 0 50cqw 50cqw / 0 0 35cqw 35cqw);
+  }
+}
+@keyframes ca-aparece {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ca-escribe {
+  to {
+    clip-path: inset(-30% -10% -30% -10%);
+  }
+}
+@keyframes ca-fantasma {
+  to {
+    opacity: 0.24;
+  }
+}
+@keyframes ca-sube {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* con movimiento reducido: la portada queda quieta y se funde (600 ms) */
+@media (prefers-reduced-motion: reduce) {
+  .ca-marco {
+    animation: none;
+  }
+  .ca-portada--abriendo.ca-portada--animada {
+    transition: opacity var(--ca-fundido) ease 0s !important;
+  }
+  .ca-portada--abriendo .ca-marco,
+  .ca-portada--abriendo .ca-portada__tocar--ventana,
+  .ca-portada--abriendo .ca-cab__abre,
+  .ca-portada--abriendo .ca-cab--ventana .ca-cab__img,
+  .ca-portada--abriendo .ca-cab__vidrio,
+  .ca-portada--abriendo .ca-portada__blanco,
+  .ca-portada--abriendo .ca-cab--ventana .ca-cab__a > span,
+  .ca-portada--abriendo .ca-cab--ventana .ca-cab__b > span,
+  .ca-portada--abriendo .ca-cab--ventana .ca-cab__y,
+  .ca-portada--abriendo .ca-cab--ventana .ca-cab__fecha {
+    animation: none !important;
+  }
+}

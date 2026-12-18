@@ -37,5 +37,5 @@ export const ORDEN = {
 
 // Tiempos de las portadas, en milisegundos desde el toque
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3200 } // "Ventana arqueada"
+export const APERTURA_PREMIUM = { total: 3400 } // "Ventana arqueada"
 export const APERTURA_PRO = { total: 3600 } // "Papel festoneado"

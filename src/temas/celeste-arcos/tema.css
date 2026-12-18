@@ -32,6 +32,8 @@
 
   font-family: var(--t-fuente-texto);
   font-weight: 400;
+  /* cifras lining en todo el tema: en Cormorant las de texto hacen que "11" se lea "II" */
+  font-variant-numeric: lining-nums;
   color: var(--t-celeste-texto);
 }
 

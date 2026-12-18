@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
+import './secciones/premium.css'
 
 // Imágenes del tema (en assets/, ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -15,7 +16,7 @@ const buscar = (nombre) => {
 const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' })
 const musica = Object.values(audios)[0] ?? null
 
-const IMAGENES = ['pareja', 'parejaRecorte', 'manos', 'lugar', 'glorieta', 'papelCeleste', 'papelBlanco']
+const IMAGENES = ['historia', 'pareja', 'parejaRecorte', 'manos', 'lugar', 'glorieta', 'papelCeleste', 'papelBlanco']
 const ARCHIVO = (n) => n.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
 
 const tema = {
@@ -34,10 +35,10 @@ const tema = {
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
-    // sin diseñar todavía (Premium y Pro): solo el título
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
+    // sin diseñar todavía (Pro): solo el título
     hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
     mesa: lazy(() => import('./secciones/Mesa.jsx')),
     album: lazy(() => import('./secciones/Album.jsx')),
@@ -76,10 +77,18 @@ const tema = {
     confirmar: 'Confirmar',
     noPodemos: 'No podemos ir',
     pie: 'Invitación hecha por OESTACK',
-    // Premium y Pro (solo el título por ahora)
-    cuentaRegresiva: 'Cuenta regresiva',
+    // Premium
+    faltan: 'Faltan',
+    cuentaLlego: '¡Llegó el día!',
     programa: 'Programa del día',
     historia: 'Nuestra historia',
+    // texto de la historia (editable): evento.historia lo reemplaza
+    historiaTexto: 'Nos conocimos entre risas y cafés, y desde entonces no dejamos de elegirnos. Hoy, rodeados de quienes más queremos, damos juntos el próximo paso.',
+    playlist: 'Playlist',
+    playlistTexto: 'Sumá la canción que no puede faltar en la pista.',
+    sumarCancion: 'Sumar canción',
+    agendar: 'Agregar al calendario',
+    // Pro (solo el título por ahora)
     hospedaje: 'Hospedaje',
     mesa: 'Tu mesa',
     album: 'Álbum de fotos',
