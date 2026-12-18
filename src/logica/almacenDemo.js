@@ -4,7 +4,9 @@ import { useMemo, useSyncExternalStore } from 'react'
 // invitados agregados desde el panel y mesas editadas. Una clave por evento. Todo con try/catch
 // (modo privado o almacenamiento lleno: la demo sigue funcionando sin guardar).
 const EVENTO_CAMBIO = 'demo-almacen'
-const claveDe = (evento) => `demo:${evento.nombres.join('-')}:${evento.fecha}`
+// Casamiento conserva la clave de siempre (para no perder los datos ya guardados); el resto lleva su categoría
+const claveDe = (evento) =>
+  `demo:${evento.categoria && evento.categoria !== 'casamiento' ? `${evento.categoria}:` : ''}${evento.nombres.join('-')}:${evento.fecha}`
 const VACIO = '{}'
 
 const leerCrudo = (evento) => {

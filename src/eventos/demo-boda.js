@@ -1,5 +1,6 @@
 const demoBoda = {
-  tipo: 'casamiento',
+  categoria: 'casamiento', // categoría de la URL (/:plan/:categoria): separa los datos guardados de cada evento
+  tipo: 'pareja', // 'pareja' (muestra "&" entre los nombres) | 'persona'
   nombres: ['Camila', 'Joaquín'],
   iniciales: ['C', 'J'],
   fecha: '2027-03-20',
