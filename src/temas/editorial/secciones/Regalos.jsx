@@ -19,7 +19,9 @@ export default function Regalos({ evento, tema, funciones }) {
           <Regalo className="ed-icono" />
         </div>
       )}
-      {!funciones?.portadaAnimada && <Ramita className="ed-ramita" />}
+      <div data-aparece>
+        <Ramita className="ed-ramita" />
+      </div>
       <h2 className="ed-regalos__titulo">{textos.regalos}</h2>
       <p>{textos.regaloTexto}</p>
       <p>{textos.regaloCierre}</p>

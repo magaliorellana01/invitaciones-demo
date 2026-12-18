@@ -8,7 +8,6 @@ export default function Lugar({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const { ceremonia, recepcion } = evento
   const [a, b] = evento.nombres
-  const adornos = !funciones?.portadaAnimada
   const agendar = (nombre, horaInicio, horaFin, lugar) =>
     funciones?.calendario ? linkCalendario({ titulo: `${nombre}: boda de ${a} y ${b}`, fecha: evento.fecha, horaInicio, horaFin, lugar }) : null
   const agendaFiesta = agendar(textos.fiesta, recepcion.hora, evento.finFiesta, `${recepcion.lugar}, ${recepcion.direccion}, ${recepcion.localidad}`)
@@ -16,7 +15,9 @@ export default function Lugar({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="ed-lugar" funciones={funciones}>
-      {adornos && <DivisorAnillos className="ed-divisor" />}
+      <div data-aparece>
+        <DivisorAnillos className="ed-divisor" />
+      </div>
       <h2 className="ed-titulo">{textos.lugar}</h2>
       <p>{recepcion.localidad}</p>
       <p className="ed-lugar__nombre">{recepcion.lugar}</p>
@@ -37,7 +38,7 @@ export default function Lugar({ evento, tema, funciones }) {
               {textos.agendar}
             </a>
           )}
-          {adornos && <RamitaEsquina className="ed-ramita-esquina" />}
+          <RamitaEsquina className="ed-ramita-esquina" />
         </MarcoAbierto>
       </div>
 

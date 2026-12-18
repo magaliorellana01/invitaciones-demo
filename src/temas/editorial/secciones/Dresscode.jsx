@@ -11,7 +11,9 @@ export default function Dresscode({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="ed-dresscode" funciones={funciones}>
-      {!funciones?.portadaAnimada && <DivisorAnillos className="ed-divisor" />}
+      <div data-aparece>
+        <DivisorAnillos className="ed-divisor" />
+      </div>
       <div className="ed-dresscode__cabeza" data-aparece>
         <h2 className="ed-dresscode__titulo">{textos.dressCode}</h2>
         {assets.escalera && (

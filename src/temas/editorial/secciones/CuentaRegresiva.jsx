@@ -1,3 +1,4 @@
+import { RamitasPar } from '../Adornos.jsx'
 import { fechaLarga } from '../../../logica/fechas.js'
 import { instanteEvento, useCuentaRegresiva } from '../../../logica/useCuentaRegresiva.js'
 import Seccion from './Seccion.jsx'
@@ -16,6 +17,7 @@ export default function CuentaRegresiva({ evento, tema, funciones }) {
     <Seccion clase="ed-cuenta" funciones={funciones}>
       <div data-aparece>
         <span className="ed-raya ed-dibuja" aria-hidden="true" />
+        <RamitasPar className="ed-cuenta__ramitas" />
         <h2 className="ed-titulo">{llego ? textos.cuentaLlego : textos.faltan}</h2>
         {!llego && (
           <div className="ed-cuenta__numeros" role="timer" aria-live="off" aria-label="Tiempo que falta para la boda">

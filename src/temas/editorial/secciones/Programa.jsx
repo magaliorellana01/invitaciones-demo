@@ -1,4 +1,4 @@
-import { MarcoAbierto } from '../Adornos.jsx'
+import { MarcoAbierto, RamitaEsquina } from '../Adornos.jsx'
 import Seccion from './Seccion.jsx'
 
 export default function Programa({ evento, tema, funciones }) {
@@ -21,6 +21,7 @@ export default function Programa({ evento, tema, funciones }) {
               </li>
             ))}
           </ol>
+          <RamitaEsquina className="ed-ramita-esquina" />
         </MarcoAbierto>
       </div>
     </Seccion>
