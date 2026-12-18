@@ -20,6 +20,7 @@
   --t-fuente-serif: "Bodoni Moda", Georgia, serif;
   --t-fuente-texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --t-fuente-invitado: "Courier Prime", "Courier New", monospace;
+  --t-fuente-script: "Pinyon Script", cursive; /* solo acentos chicos */
 
   font-family: var(--t-fuente-texto);
   font-weight: 300;

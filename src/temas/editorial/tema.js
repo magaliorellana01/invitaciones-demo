@@ -27,7 +27,7 @@ const tema = {
   categoria: 'casamiento',
   coloresMuestra: ['--t-blanco', '--t-gris-deco', '--t-texto-suave', '--t-negro'],
   fuentes: [
-    'https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Courier+Prime&family=Italiana&family=Montserrat:wght@300;400;600&display=swap',
+    'https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Courier+Prime&family=Italiana&family=Montserrat:wght@300;400;600&family=Pinyon+Script&display=swap',
   ],
   Portada: lazy(() => import('./Portada.jsx')),
   precargarPortada: () => {
@@ -121,6 +121,7 @@ const tema = {
     confirmaAntes: 'Confirmá tu asistencia antes del',
     porSeparado: 'Que cada persona confirme por separado, así sabemos las preferencias de cada una.',
     irConfirmacion: 'Ir a la confirmación',
+    teEsperamos: 'Te esperamos',
     // Plan Pro (formulario)
     formularioTexto: 'Completen el formulario de a uno, así conocemos las preferencias de cada persona.',
     completarFormulario: 'Completar formulario',

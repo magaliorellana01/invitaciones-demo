@@ -1,4 +1,5 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
+import { Ramita } from '../Adornos.jsx'
 import { Regalo } from '../Iconos.jsx'
 import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
@@ -18,6 +19,7 @@ export default function Regalos({ evento, tema, funciones }) {
           <Regalo className="ed-icono" />
         </div>
       )}
+      {!funciones?.portadaAnimada && <Ramita className="ed-ramita" />}
       <h2 className="ed-regalos__titulo">{textos.regalos}</h2>
       <p>{textos.regaloTexto}</p>
       <p>{textos.regaloCierre}</p>
