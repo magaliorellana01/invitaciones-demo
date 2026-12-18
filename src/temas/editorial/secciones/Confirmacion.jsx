@@ -1,6 +1,6 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
-import { Monograma } from '../Adornos.jsx'
+import { Anillos, DivisorAnillos, Monograma } from '../Adornos.jsx'
 import MonogramaTrazo from '../MonogramaTrazo.jsx'
 import FormularioRsvp from './FormularioRsvp.jsx'
 import Seccion from './Seccion.jsx'
@@ -10,6 +10,7 @@ const externo = { target: '_blank', rel: 'noopener noreferrer' }
 export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const [a, b] = evento.nombres
+  const adornos = !funciones?.portadaAnimada
   const pareja = `${a} y ${b}`
   const confirmar = linkWhatsapp(`¡Hola! Confirmo mi asistencia a la boda de ${pareja} (${fechaLarga(evento.fecha)}).`)
   const rechazar = linkWhatsapp(`¡Hola! Lamentablemente no vamos a poder acompañarlos en la boda de ${pareja}.`)
@@ -17,6 +18,12 @@ export default function Confirmacion({ evento, tema, funciones }) {
   return (
     <>
       <Seccion clase="ed-confirmacion" id="ed-confirmacion" funciones={funciones}>
+        {adornos && (
+          <>
+            <DivisorAnillos className="ed-divisor" />
+            <p className="ed-acento">{textos.teEsperamos}</p>
+          </>
+        )}
         <h2 className="ed-titulo" tabIndex="-1">
           {textos.confirmacion}
         </h2>
@@ -54,7 +61,10 @@ export default function Confirmacion({ evento, tema, funciones }) {
             </div>
           </Seccion>
         )}
-        <p className="ed-pie__marca">{textos.pie}</p>
+        <p className="ed-pie__marca">
+          {adornos && <Anillos />}
+          {textos.pie}
+        </p>
       </footer>
     </>
   )

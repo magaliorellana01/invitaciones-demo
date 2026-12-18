@@ -1,7 +1,7 @@
 import { lugaresTexto } from '../../../comun/formato.js'
 import { fechaDiaMes } from '../../../logica/fechas.js'
 import { useInvitado } from '../../../logica/useInvitado.js'
-import { LineaVertical } from '../Adornos.jsx'
+import { Corona, LineaVertical, Monograma } from '../Adornos.jsx'
 import Cabecera from '../Cabecera.jsx'
 import Seccion from './Seccion.jsx'
 
@@ -10,6 +10,7 @@ export default function Bienvenida({ evento, tema, funciones }) {
   const conCodigo = useInvitado(evento)
   const invitado = funciones?.invitadoPersonal ? conCodigo : null
   const grupo = invitado?.lugares > 1
+  const adornos = !funciones?.portadaAnimada // adornos de boda: por ahora, solo Estándar
   const [dia, mes] = fechaDiaMes(evento.fechaLimiteConfirmacion).split(' de ')
 
   // sin cambiar la dirección de la página: baja y deja el foco en el título de Confirmación
@@ -26,10 +27,16 @@ export default function Bienvenida({ evento, tema, funciones }) {
     <>
       {/* lo que aparece detrás de la portada */}
       <header>
-        <Cabecera evento={evento} tema={tema} titulo="h1" letras={funciones?.portadaAnimada} className="ed-tapa" />
+        <Cabecera evento={evento} tema={tema} titulo="h1" letras={funciones?.portadaAnimada} adornos={adornos} className="ed-tapa" />
       </header>
 
       <Seccion clase="ed-bienvenida" funciones={funciones}>
+        {adornos && (
+          <div className="ed-corona">
+            <Corona />
+            <Monograma iniciales={evento.iniciales} tam={32} />
+          </div>
+        )}
         <h2 className="ed-bienvenida__saludo">{invitado ? textos.hola.replace('{nombre}', invitado.nombre) : textos.bienvenida}</h2>
         <p>{grupo ? textos.bienvenidaTextoGrupal : textos.bienvenidaTexto}</p>
         {invitado && <p className="ed-bienvenida__lugares">{(grupo ? textos.reservaGrupal : textos.reserva).replace('{lugares}', lugaresTexto(invitado.lugares))}</p>}

@@ -91,7 +91,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
           <span className="ed-portada__tocar">{textos.tocar}</span>
         </>
       ) : (
-        <Cabecera evento={evento} tema={tema}>
+        <Cabecera evento={evento} tema={tema} adornos>
           <span className="ed-portada__tocar">{textos.tocar}</span>
         </Cabecera>
       )}

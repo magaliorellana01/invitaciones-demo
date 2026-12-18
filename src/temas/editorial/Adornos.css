@@ -35,3 +35,111 @@
 .ed-monograma__y {
   font-size: 0.800em;
 }
+
+/* ---- adornos de boda ---- */
+.ed-deco {
+  display: block;
+  flex: none;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+/* el trazo se mantiene fino a cualquier tamaño */
+.ed-deco * {
+  vector-effect: non-scaling-stroke;
+}
+.ed-par {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+}
+.ed-par > .ed-deco {
+  width: 19cqw;
+  margin: 0;
+}
+
+/* entre secciones */
+.ed-divisor {
+  width: min(230px, 80%);
+  margin-bottom: 36px;
+  color: var(--t-negro);
+}
+
+/* corona con las iniciales */
+.ed-corona {
+  position: relative;
+  width: 124px;
+  margin: 0 auto 18px;
+  color: var(--t-negro);
+}
+.ed-corona > .ed-deco {
+  width: 100%;
+}
+.ed-corona .ed-monograma {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+/* ramita en la esquina inferior derecha del marco de Lugar */
+.ed-lugar__marco {
+  position: relative;
+}
+.ed-ramita-esquina {
+  position: absolute;
+  right: -34px;
+  bottom: 8px;
+  width: 104px;
+  rotate: -45deg;
+  color: var(--t-negro);
+  pointer-events: none;
+}
+
+.ed-regalos .ed-ramita {
+  width: 96px;
+  margin-bottom: 14px;
+  color: var(--t-blanco);
+}
+
+.ed-pie__marca .ed-deco {
+  width: 48px;
+  margin-bottom: 8px;
+}
+
+/* acentos en cursiva */
+.ed-s p.ed-acento {
+  margin-bottom: 6px;
+  font-family: var(--t-fuente-script);
+  font-size: 36px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.ed-cabecera__subtitulo {
+  margin-bottom: 1cqw;
+  font-family: var(--t-fuente-script);
+  font-size: 7.500cqw;
+  line-height: 1.3;
+}
+/* con el subtítulo encima, la fecha no necesita tanto aire */
+.ed-cabecera__subtitulo + .ed-par {
+  width: 100%;
+}
+.ed-cabecera__subtitulo + .ed-par .ed-cabecera__fecha {
+  margin-top: 0;
+}
+.ed-cabecera__subtitulo {
+  margin-top: 4cqw;
+}
+
+/* con los adornos el bloque es más alto: en pantallas bajas los nombres suben y el velo empieza antes */
+@media (max-height: 760px) {
+  .ed-cabecera--adornos .ed-cabecera__velo {
+    background: linear-gradient(
+      transparent 8%,
+      color-mix(in srgb, var(--t-negro) 60%, transparent) 26%,
+      color-mix(in srgb, var(--t-negro) 60%, transparent)
+    );
+  }
+}
