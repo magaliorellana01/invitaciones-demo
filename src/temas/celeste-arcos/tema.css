@@ -1,0 +1,35 @@
+[data-tema="celeste-arcos"] {
+  /* celeste cielo: paneles con arco y festoneados */
+  --t-celeste: #a8c3e0;
+  --t-celeste-claro: #dbe7f3;
+  /* azul oscuro para los textos sobre los paneles (5,7:1 sobre el celeste, 10,5:1 sobre blanco) */
+  --t-celeste-texto: #27415f;
+  /* solo para títulos grandes en caligrafía sobre blanco (3,9:1; usarlo desde 24 px) */
+  --t-azul-titulo: #5f84b3;
+  --t-blanco: #ffffff;
+
+  /* dress code: 5 colores */
+  --t-oliva: #bcc29c;
+  --t-crema: #efe8c4;
+  --t-celeste-vestido: #b9d8f4;
+  --t-rosa: #e8bcbc;
+  --t-malva: #d0bcc9;
+
+  /* formas */
+  --t-arco: 999px; /* radio del arco de los paneles (se redondea hasta la mitad del ancho) */
+  --t-base-foto: 50% 50% 0 0 / 38% 38% 0 0; /* base redondeada de la foto de la portada; se ajusta al diseñar la portada */
+  --t-feston: 14px; /* diámetro de cada semicírculo del borde festoneado */
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-blanco);
+  --t-fondo-2: var(--t-celeste-claro);
+  --t-texto: var(--t-celeste-texto);
+
+  --t-fuente-nombres: "Great Vibes", "Parisienne", "Snell Roundhand", cursive;
+  --t-fuente-serif: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 400;
+  color: var(--t-celeste-texto);
+}
