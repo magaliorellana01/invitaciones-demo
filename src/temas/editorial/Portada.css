@@ -17,7 +17,7 @@
   outline: 2px solid var(--t-blanco);
   outline-offset: -10px;
 }
-.ed-portada .ed-cabecera {
+.ed-portada:not(.ed-portada--animada) .ed-cabecera {
   height: 100%;
 }
 .ed-portada__tocar {
@@ -27,14 +27,148 @@
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
-.ed-portada--abriendo {
+.ed-portada--fundido {
   opacity: 0;
   outline: none;
-  transition: opacity var(--ed-fundido) ease;
+  transition: opacity var(--ed-simple) ease;
 }
 /* con movimiento reducido el fundido se mantiene (el estilo global anula las transiciones) */
 @media (prefers-reduced-motion: reduce) {
-  .ed-portada--abriendo {
-    transition-duration: var(--ed-fundido) !important;
+  .ed-portada--fundido {
+    transition-duration: var(--ed-simple) !important;
+  }
+}
+
+/* ---- animada: el obturador ---- */
+.ed-portada--animada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--t-blanco); /* debajo de la foto queda el blanco de la invitación */
+}
+.ed-portada--animada .ed-cabecera {
+  flex: none;
+}
+.ed-obturador {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ed-obturador__latido {
+  display: block;
+  width: min(62%, 270px);
+  animation: ed-latir 2400ms ease-in-out infinite alternate;
+}
+.ed-obturador svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ed-obturador__negro,
+.ed-obturador__tapon {
+  fill: var(--t-negro);
+}
+.ed-obturador__lineas {
+  fill: none;
+  stroke: var(--t-blanco);
+  stroke-width: 1px;
+}
+.ed-obturador__lineas * {
+  vector-effect: non-scaling-stroke;
+}
+@keyframes ed-latir {
+  to {
+    transform: scale(1.04);
+  }
+}
+.ed-destello {
+  position: absolute;
+  inset: 0;
+  background: var(--t-blanco);
+  opacity: 0;
+  pointer-events: none;
+}
+.ed-portada--animada .ed-portada__tocar {
+  position: absolute;
+  right: 0;
+  bottom: 6%;
+  left: 0;
+  color: var(--t-blanco);
+}
+
+/* ---- apertura ---- */
+.ed-portada--obturador {
+  opacity: 0;
+  outline: none;
+  transition: opacity var(--ed-fundido) ease var(--ed-fundidoDesde);
+}
+.ed-portada--obturador .ed-obturador__latido {
+  animation: none;
+}
+.ed-portada--obturador .ed-obturador__giro {
+  animation: ed-abrir var(--ed-obturador) cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+}
+.ed-portada--obturador .ed-obturador__tapon {
+  animation: ed-desvanecer 300ms ease forwards;
+}
+.ed-portada--obturador .ed-obturador__lineas {
+  animation: ed-desvanecer var(--ed-obturador) ease-in forwards;
+}
+.ed-portada--obturador .ed-portada__tocar {
+  animation: ed-desvanecer 200ms ease forwards;
+}
+.ed-portada--obturador .ed-destello {
+  animation: ed-destellar var(--ed-destello) ease-out 150ms;
+}
+.ed-portada--obturador .ed-cabecera__foto {
+  animation: ed-enfocar var(--ed-enfoque) ease-out var(--ed-enfoqueDesde) both;
+}
+.ed-portada--obturador .ed-cabecera__nombres i {
+  animation: ed-juntar var(--ed-nombres) cubic-bezier(0.2, 0.7, 0.2, 1) var(--ed-nombresDesde) both;
+}
+.ed-portada--obturador .ed-cabecera__fecha,
+.ed-portada--obturador .ed-cabecera__flecha {
+  animation: ed-subir var(--ed-fecha) ease-out var(--ed-fechaDesde) both;
+}
+@keyframes ed-abrir {
+  to {
+    transform: rotate(120deg) scale(24);
+  }
+}
+@keyframes ed-desvanecer {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ed-destellar {
+  40% {
+    opacity: 0.7;
+  }
+}
+@keyframes ed-enfocar {
+  from {
+    filter: blur(18px);
+    transform: scale(1.08);
+  }
+  to {
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+@keyframes ed-juntar {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--ed-i) * 0.5em));
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes ed-subir {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
   }
 }

@@ -61,3 +61,10 @@
   flex: none;
   margin-top: 12px;
 }
+.ed-cabecera--suelta .ed-cabecera__nombres {
+  font-kerning: none;
+}
+.ed-cabecera__nombres i {
+  display: inline-block;
+  font-style: normal;
+}

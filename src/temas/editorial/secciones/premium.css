@@ -1,0 +1,300 @@
+/* Estilos propios de Premium y Pro. Las animaciones solo valen con .ed-anima (funciones.animaciones). */
+
+/* ---- líneas horizontales ---- */
+.ed-raya {
+  display: block;
+  height: 1px;
+  background: var(--t-linea);
+}
+.ed-raya--corta {
+  width: 60px;
+  margin: 0 auto 28px;
+}
+
+/* ---- cuenta regresiva ---- */
+.ed-s.ed-cuenta {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.ed-cuenta .ed-titulo {
+  margin: 26px 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+}
+.ed-cuenta__numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-bottom: 24px;
+  font-family: var(--t-fuente-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ed-cuenta__numeros b {
+  display: block;
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.ed-cuenta__numeros em {
+  font-style: normal;
+  color: var(--t-gris-deco);
+}
+.ed-cuenta__numeros div > span {
+  display: block;
+  font-family: var(--t-fuente-texto);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.ed-anima .ed-cuenta__segundos {
+  animation: ed-segundo 500ms ease;
+}
+@keyframes ed-segundo {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- programa ---- */
+.ed-s.ed-programa {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.ed-programa .ed-marco {
+  padding: 0 14px 22px 0;
+}
+.ed-programa__lista {
+  display: grid;
+  gap: 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  text-align: left;
+  list-style: none;
+}
+.ed-programa__lista li {
+  position: relative;
+  padding-left: 14px;
+}
+.ed-programa__linea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--t-linea);
+}
+.ed-programa__momento {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ed-programa__momento time {
+  font-family: var(--t-fuente-serif);
+  font-size: 17px;
+}
+
+/* ---- historia: el texto va debajo, o al costado si hay ancho ---- */
+.ed-historia {
+  container-type: inline-size;
+}
+.ed-historia__cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.ed-historia__marco {
+  width: min(100%, 260px);
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--t-linea);
+}
+.ed-historia__marco img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+/* el ancho del contenido, sin el padding de la sección */
+@container (min-width: 360px) {
+  .ed-historia__cuerpo {
+    flex-direction: row;
+  }
+  .ed-historia__marco {
+    flex: none;
+    width: 58%;
+  }
+  .ed-historia__cuerpo p {
+    text-align: left;
+  }
+}
+.ed-playlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 48px;
+}
+.ed-playlist .ed-raya {
+  align-self: center;
+}
+.ed-playlist .ed-titulo {
+  margin: 10px 0 8px;
+}
+.ed-playlist .ed-boton {
+  margin-top: 18px;
+}
+
+/* ---- lugar y dress code ---- */
+.ed-pildora--borde {
+  background: transparent;
+  color: var(--t-negro);
+}
+.ed-lugar__agendar {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
+.ed-vestimenta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 8px 0 0;
+  list-style: none;
+}
+.ed-vestimenta li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--t-negro);
+}
+
+/* ---- música ---- */
+.ed-musica {
+  position: fixed;
+  right: max(16px, calc(50vw - 214px));
+  bottom: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--t-negro);
+  border-radius: 50%;
+  background: var(--t-blanco);
+  color: var(--t-negro);
+  cursor: pointer;
+}
+.ed-musica--pausada {
+  opacity: 0.8;
+}
+
+/* ---- animaciones al entrar en pantalla (logica/useAparecer.js) ---- */
+/* las transiciones van solo en "visto": al ocultar es instantáneo */
+.ed-anima [data-aparece="visto"] :is(.ed-dibuja, .ed-enfoca, .ed-lugar__circulo, .ed-dresscode__titulo, .ed-colores li),
+.ed-anima [data-aparece="visto"] > .ed-marco::after,
+.ed-anima [data-aparece="visto"] > .ed-marco::before {
+  transition:
+    transform 900ms ease var(--aparece-retraso, 0ms),
+    translate 800ms ease var(--aparece-retraso, 0ms),
+    opacity 700ms ease var(--aparece-retraso, 0ms),
+    filter 1200ms ease var(--aparece-retraso, 0ms),
+    clip-path 1100ms ease var(--aparece-retraso, 0ms);
+}
+
+/* las líneas se dibujan solas */
+.ed-dibuja {
+  transform-origin: left top;
+}
+.ed-anima [data-aparece="oculto"] .ed-dibuja {
+  transform: scaleX(0);
+}
+.ed-anima [data-aparece="oculto"] .ed-dibuja--vertical {
+  transform: scaleY(0);
+}
+/* los dos lados del marco, como líneas aparte para poder dibujarlos */
+.ed-anima .ed-marco {
+  position: relative;
+  border-color: transparent;
+}
+.ed-anima .ed-marco::after,
+.ed-anima .ed-marco::before {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  background: var(--t-linea);
+}
+.ed-anima .ed-marco::after {
+  top: 0;
+  width: 1px;
+  transform-origin: top;
+}
+.ed-anima .ed-marco::before {
+  left: 0;
+  height: 1px;
+  transform-origin: right;
+}
+.ed-anima [data-aparece="oculto"] > .ed-marco::after {
+  transform: scaleY(0);
+}
+.ed-anima [data-aparece="oculto"] > .ed-marco::before {
+  transform: scaleX(0);
+}
+
+/* fotos: de borrosas a nítidas (el borde del desenfoque queda dentro de la caja) */
+span.ed-enfoca {
+  display: block;
+  overflow: hidden;
+}
+.ed-anima [data-aparece="oculto"] .ed-enfoca {
+  filter: blur(14px);
+  opacity: 0.4;
+}
+
+/* la foto redonda del lugar se abre desde un punto */
+.ed-lugar__circulo {
+  display: block;
+  width: min(100%, 230px);
+  clip-path: circle(75% at 50% 50%);
+}
+.ed-lugar__circulo .ed-lugar__foto {
+  width: 100%;
+}
+.ed-anima [data-aparece="oculto"] .ed-lugar__circulo {
+  clip-path: circle(0 at 50% 50%);
+}
+
+/* "DRESS CODE" entra deslizando */
+.ed-anima [data-aparece="oculto"] .ed-dresscode__titulo {
+  translate: -48px 0;
+  opacity: 0;
+}
+.ed-dresscode__ventana {
+  width: 73%;
+}
+.ed-dresscode__ventana .ed-dresscode__foto {
+  width: 100%;
+}
+
+/* los círculos de color, uno por uno */
+.ed-anima [data-aparece="oculto"] .ed-colores li {
+  transform: scale(0);
+}
+.ed-anima [data-aparece="visto"] .ed-colores li {
+  transition-delay: calc(var(--ed-turno) * 250ms);
+}
+
+/* secciones que son solo una foto a todo el ancho */
+.ed-s.ed-franja {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-anima .ed-cuenta__segundos {
+    animation: none;
+  }
+}
