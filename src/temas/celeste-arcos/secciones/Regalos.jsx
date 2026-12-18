@@ -1,5 +1,7 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
+import { IconoRegalo } from '../Adornos.jsx'
 import Panel from './Panel.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 // "Deseos": panel celeste con arco con los regalos (alias y CBU) y los pedidos de la fiesta, y la glorieta debajo
@@ -15,8 +17,19 @@ export default function Regalos({ evento, tema, funciones }) {
   return (
     <>
       <Panel clase="ca-deseos" funciones={funciones}>
+        {funciones?.iconosAnimados && (
+          <div data-aparece>
+            <IconoRegalo className="ca-icono ca-traza" />
+          </div>
+        )}
         <h2 className="ca-caligrafia">{textos.deseos}</h2>
         <p className="ca-deseos__texto">{evento.fraseRegalos}</p>
+        {funciones?.regaloDinero && (
+          <>
+            <RegaloDinero evento={evento} texto={textos.regaloDinero} />
+            <p className="ca-chico ca-deseos__transferencia">{textos.transferencia}</p>
+          </>
+        )}
         {datos.map(([nombre, valor]) => (
           <div key={nombre} className="ca-deseos__dato">
             <p className="ca-deseos__nombre">{nombre}</p>

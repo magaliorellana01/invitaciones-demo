@@ -1,0 +1,407 @@
+/* Pro: pases, formulario, regalo en dinero, hospedaje, mesa, álbum y sus efectos */
+
+/* ---- piezas comunes ---- */
+.ca-chico {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ca-icono {
+  display: block;
+  margin: 0 auto 4px;
+  color: var(--t-celeste-texto);
+}
+.ca-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+/* sobre un panel celeste la píldora celeste se perdería: se vuelve azul oscuro */
+.ca-deseos .ca-boton:not(.ca-boton--borde),
+.ca-album .ca-boton:not(.ca-boton--borde) {
+  border-color: var(--t-celeste-texto);
+  background: var(--t-celeste-texto);
+  color: var(--t-blanco);
+}
+.ca-campo {
+  margin: 0 0 16px;
+  text-align: left;
+}
+.ca-campo > label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ca-inp {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--t-celeste-texto);
+  border-radius: 0;
+  background: transparent;
+  color: var(--t-celeste-texto);
+  font-family: var(--t-fuente-texto);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+textarea.ca-inp {
+  min-height: 80px;
+  padding: 8px 10px;
+  border: 1px solid var(--t-celeste-texto);
+  border-radius: 4px;
+  resize: vertical;
+}
+select.ca-inp {
+  appearance: none;
+  padding-right: 22px;
+}
+.ca-inp::placeholder {
+  color: var(--t-celeste-texto);
+  opacity: 1;
+}
+.ca-inp:focus-visible,
+.ca-chip:focus-visible {
+  outline: 2px solid var(--t-celeste-texto);
+  outline-offset: 2px;
+}
+.ca-inp[readonly] {
+  opacity: 0.85;
+}
+.ca-desplegable {
+  position: relative;
+  display: block;
+}
+.ca-desplegable::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--t-celeste-texto);
+  border-bottom: 1px solid var(--t-celeste-texto);
+  pointer-events: none;
+  rotate: 45deg;
+  translate: 0 -75%;
+}
+.ca-error {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.ca-error::before {
+  content: "• ";
+}
+
+/* ---- pases ---- */
+.ca-pases {
+  padding: 34px 30px 12px;
+}
+.ca-pases__circulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  margin: 16px auto 0 !important;
+  border: 1px solid var(--t-celeste-texto);
+  border-radius: 50%;
+}
+.ca-pases__num {
+  font-family: var(--t-fuente-serif);
+  font-size: 58px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* ---- confirmación con formulario (dentro del marco festoneado) ---- */
+.ca-rsvp {
+  margin: 18px auto 0;
+  max-width: 300px;
+}
+.ca-rsvp > p {
+  margin-bottom: 8px;
+}
+.ca-rsvp__reserva {
+  font-weight: 600;
+}
+.ca-form {
+  margin-top: 18px;
+}
+.ca-rsvp__opciones {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.ca-rsvp__opciones legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ca-rsvp__opciones label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.ca-rsvp__opciones input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--t-celeste-texto);
+}
+.ca-rsvp__respuesta {
+  margin: 6px 0 12px;
+  color: var(--t-azul-titulo);
+  font-family: var(--t-fuente-nombres);
+  font-size: 34px;
+  line-height: 1.2;
+}
+.ca-rsvp--resumen .ca-boton {
+  margin-top: 16px;
+}
+
+/* ---- regalo en dinero (dentro del panel "Deseos") ---- */
+.ca-dinero {
+  max-width: 300px;
+  margin: 18px auto 0;
+}
+.ca-dinero__montos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.ca-chip {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--t-celeste-texto);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-celeste-texto);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.ca-chip[aria-pressed="true"] {
+  background: var(--t-celeste-texto);
+  color: var(--t-blanco);
+}
+.ca-deseos__transferencia {
+  margin-top: 26px !important;
+}
+
+/* ---- hospedaje: panel blanco con arco de borde fino celeste ---- */
+.ca-panel--blanco {
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+  box-shadow: inset 0 0 0 1px var(--t-celeste);
+}
+.ca-hospedaje {
+  padding-bottom: 20px;
+}
+.ca-hospedaje__lista {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-hospedaje__lista li {
+  padding: 20px 0 24px;
+}
+.ca-hospedaje__lista li + li {
+  border-top: 1px solid var(--t-celeste);
+}
+.ca-hospedaje__nombre {
+  margin: 0;
+  font-family: var(--t-fuente-serif);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.ca-hospedaje__texto {
+  max-width: 260px;
+  margin: 6px auto 16px !important;
+}
+
+/* ---- mesa ---- */
+.ca-mesa {
+  padding: 44px 30px 20px;
+}
+.ca-mesa__texto {
+  max-width: 260px;
+  margin: 0 auto 10px !important;
+}
+.ca-mesa__form {
+  max-width: 280px;
+  margin: 0 auto;
+}
+.ca-mesa__resultado {
+  min-height: 190px;
+  padding-top: 20px;
+}
+.ca-mesa__circulo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 10px !important;
+}
+.ca-mesa__circulo svg {
+  overflow: visible;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: var(--t-celeste);
+}
+.ca-mesa__num {
+  font-family: var(--t-fuente-serif);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.ca-mesa__nombre {
+  font-family: var(--t-fuente-nombres);
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+/* ---- álbum ---- */
+.ca-album {
+  padding-bottom: 40px;
+  margin-bottom: 56px; /* aire antes del cierre festoneado, que también es celeste */
+}
+.ca-album__texto {
+  max-width: 260px;
+  margin: 8px auto 18px !important;
+}
+.ca-album__qr {
+  width: 188px;
+  margin: 0 auto 12px;
+  padding: 12px;
+  background: var(--t-blanco);
+}
+.ca-album__qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ca-album__enlace {
+  color: var(--t-celeste-texto);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ca-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.ca-dialogo {
+  width: min(92vw, 380px);
+  max-height: 86vh;
+  padding: 24px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--t-blanco);
+  color: var(--t-celeste-texto);
+  font-family: var(--t-fuente-texto);
+  text-align: center;
+  overflow-y: auto;
+}
+.ca-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-celeste-texto) 60%, transparent);
+}
+
+/* ---- efectos (solo con funciones.animaciones: .ca-anima) ---- */
+/* el panel blanco también sube y crece: su fondo es blanco con el borde fino */
+.ca-panel--blanco .ca-panel__fondo {
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+  box-shadow: inset 0 0 0 1px var(--t-celeste);
+}
+.ca-anima.ca-panel--blanco {
+  box-shadow: none;
+}
+/* íconos que se dibujan al entrar y después laten muy suave */
+.ca-traza * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ca-anima [data-aparece="oculto"] .ca-traza * {
+  stroke-dashoffset: 1;
+}
+.ca-anima [data-aparece="visto"] .ca-traza * {
+  transition: stroke-dashoffset 1500ms ease calc(var(--aparece-retraso, 0ms) + 400ms);
+}
+.ca-anima [data-aparece="visto"] .ca-traza {
+  animation: ca-latido 3600ms ease-in-out 2200ms infinite;
+}
+@keyframes ca-latido {
+  50% {
+    transform: scale(1.07);
+  }
+}
+/* los números de pases y de mesa entran con un pequeño rebote */
+.ca-anima [data-aparece="oculto"].ca-pases__circulo {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.ca-anima [data-aparece="visto"].ca-pases__circulo,
+.ca-anima .ca-mesa__circulo {
+  animation: ca-rebote 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes ca-rebote {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ca-anima [data-aparece="visto"] .ca-traza,
+  .ca-anima [data-aparece="visto"].ca-pases__circulo,
+  .ca-anima .ca-mesa__circulo {
+    animation: none;
+  }
+}

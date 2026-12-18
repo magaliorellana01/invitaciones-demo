@@ -38,4 +38,9 @@ export const ORDEN = {
 // Tiempos de las portadas, en milisegundos desde el toque
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3400 } // "Ventana arqueada"
-export const APERTURA_PRO = { total: 3600 } // "Papel festoneado"
+export const APERTURA_PRO = { total: 3800 } // "Papel festoneado"
+
+// "Papel festoneado": las dos hojas se solapan arriba, en el centro, con un arco (A = 14 % del ancho, alto V = 22 % del
+// alto). Al separarse, el hueco que queda tiene forma de arco: se abre primero abajo y la cima al final.
+export const HOJA_IZQ = 'polygon(0% 0%, 100.0% 0.0%, 99.81% 2.87%, 99.25% 5.69%, 98.33% 8.42%, 97.07% 11.0%, 95.48% 13.39%, 93.59% 15.56%, 91.44% 17.45%, 89.06% 19.05%, 86.5% 20.33%, 83.79% 21.25%, 80.98% 21.81%, 78.12% 22.0%, 78.12% 100%, 0% 100%)'
+export const HOJA_DER = 'polygon(100% 0%, 0.0% 0.0%, 0.19% 2.87%, 0.75% 5.69%, 1.67% 8.42%, 2.93% 11.0%, 4.52% 13.39%, 6.41% 15.56%, 8.56% 17.45%, 10.94% 19.05%, 13.5% 20.33%, 16.21% 21.25%, 19.02% 21.81%, 21.88% 22.0%, 21.88% 100%, 100% 100%)'
