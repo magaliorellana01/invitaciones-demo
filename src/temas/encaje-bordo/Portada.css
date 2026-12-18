@@ -189,7 +189,7 @@
 
 /* apertura: lacre (0-0,6 s), solapa (0,25-1,05 s), piezas (0,65-3,25 s), el sobre baja y se va (2,8-3,5 s) */
 .eb-portada--abriendo .eb-sobre__lacre {
-  animation: eb-lacre-va 700ms cubic-bezier(0.4, 0, 0.9, 0.6) both;
+  animation: eb-lacre-va 700ms cubic-bezier(0.4, 0, 0.9, 0.6) var(--eb-pre, 0ms) both;
 }
 @keyframes eb-lacre-va {
   to {
@@ -200,7 +200,7 @@
   }
 }
 .eb-portada--abriendo .eb-sobre__solapa {
-  animation: eb-solapa 800ms cubic-bezier(0.5, 0, 0.3, 1) 250ms both;
+  animation: eb-solapa 800ms cubic-bezier(0.5, 0, 0.3, 1) calc(250ms + var(--eb-pre, 0ms)) both;
 }
 @keyframes eb-solapa {
   to {
@@ -217,7 +217,7 @@
   }
 }
 .eb-portada--abriendo .eb-sobre--animado {
-  animation: eb-sobre-baja 700ms ease-in 2800ms both;
+  animation: eb-sobre-baja 700ms ease-in calc(2800ms + var(--eb-pre, 0ms)) both;
 }
 @keyframes eb-sobre-baja {
   from {
@@ -231,7 +231,7 @@
 }
 /* cada pieza sale de la boca del sobre, sube, gira y cae en su lugar */
 .eb-obj--sale {
-  animation: eb-sale var(--eb-vuelo) cubic-bezier(0.3, 0.7, 0.25, 1) var(--eb-retraso) both paused;
+  animation: eb-sale var(--eb-vuelo) cubic-bezier(0.3, 0.7, 0.25, 1) calc(var(--eb-retraso) + var(--eb-pre, 0ms)) both paused;
 }
 .eb-portada--abriendo .eb-obj--sale {
   animation-play-state: running;
@@ -261,7 +261,7 @@
 }
 /* la sombra: grande y tenue en el aire, más chica y marcada al apoyar */
 .eb-obj--sale .eb-obj__sombra {
-  animation: eb-sombra var(--eb-vuelo) ease-in-out var(--eb-retraso) both paused;
+  animation: eb-sombra var(--eb-vuelo) ease-in-out calc(var(--eb-retraso) + var(--eb-pre, 0ms)) both paused;
 }
 .eb-portada--abriendo .eb-obj--sale .eb-obj__sombra {
   animation-play-state: running;
@@ -278,7 +278,7 @@
   }
 }
 .eb-tarjeta.eb-obj--sale {
-  animation: eb-sale var(--eb-vuelo) cubic-bezier(0.3, 0.7, 0.25, 1) var(--eb-retraso) both paused, eb-sombra-css var(--eb-vuelo) ease-in-out var(--eb-retraso) both paused;
+  animation: eb-sale var(--eb-vuelo) cubic-bezier(0.3, 0.7, 0.25, 1) calc(var(--eb-retraso) + var(--eb-pre, 0ms)) both paused, eb-sombra-css var(--eb-vuelo) ease-in-out calc(var(--eb-retraso) + var(--eb-pre, 0ms)) both paused;
 }
 .eb-portada--abriendo .eb-tarjeta.eb-obj--sale {
   animation-play-state: running;
@@ -302,11 +302,225 @@
   .eb-portada--animada .eb-sobre--animado,
   .eb-portada--animada .eb-sobre__lacre,
   .eb-portada--animada .eb-sobre__solapa,
-  .eb-portada--animada .eb-portada__tocar {
+  .eb-portada--animada .eb-portada__tocar,
+  .eb-portada--pro .eb-pro-grupo,
+  .eb-portada--pro .eb-etiqueta,
+  .eb-portada--pro .eb-etiqueta__papel,
+  .eb-portada--pro .eb-etiqueta__nombre,
+  .eb-portada--pro .eb-pro-carpeta,
+  .eb-portada--pro .eb-hilo {
     animation: none !important;
+  }
+  .eb-portada--pro .eb-etiqueta__nombre {
+    clip-path: none;
   }
   .eb-portada--abriendo {
     opacity: 0;
     transition: opacity var(--eb-fundido) ease !important;
+  }
+}
+
+/* ---- Pro: "Carpeta con moño" ---- */
+/* la escena mide lo mismo que el sobre (74cqw x 51,8cqw) y queda centrada: la carpeta (78cqw) y la etiqueta se apoyan sobre ella */
+.eb-escena {
+  position: relative;
+  display: block;
+  width: 74cqw;
+  aspect-ratio: 10 / 7;
+  margin: 14cqw 0;
+}
+.eb-escena .eb-sobre {
+  width: 100%;
+}
+.eb-portada--pro .eb-sobre--animado {
+  opacity: 0;
+}
+.eb-pro-grupo {
+  position: absolute;
+  top: -13.2cqw;
+  left: -10cqw; /* la carpeta queda a la izquierda para que la etiqueta cuelgue a su derecha sin tapar la foto */
+  z-index: 0;
+  display: block;
+  width: 78cqw;
+  height: 78.3cqw;
+  transform-origin: 43.6% 29%; /* el moño */
+  animation: eb-mono 6s ease-in-out infinite alternate;
+}
+@keyframes eb-mono {
+  from {
+    rotate: -0.8deg;
+  }
+  to {
+    rotate: 0.8deg;
+  }
+}
+.eb-pro-carpeta {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.eb-pro-carpeta__sombra,
+.eb-pro-carpeta__img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+.eb-pro-carpeta__img {
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+}
+.eb-pro-carpeta__sombra {
+  top: -5.7%;
+  left: -5.7%;
+  width: 111.4%;
+}
+.eb-hilo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--t-bordo);
+  pointer-events: none;
+}
+.eb-hilo path {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+/* la etiqueta de papel: cuelga del ojal, inclinada, y se balancea apenas */
+.eb-etiqueta {
+  position: absolute;
+  top: 18.5cqw;
+  left: 55cqw;
+  z-index: 3;
+  display: block;
+  width: 38cqw;
+  transform-origin: 50% 3cqw;
+  filter: var(--t-sombra-recorte);
+  animation: eb-etiqueta-balanceo 4.2s ease-in-out infinite alternate;
+}
+@keyframes eb-etiqueta-balanceo {
+  from {
+    rotate: 3deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+.eb-etiqueta__papel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 38cqw;
+  padding: 9.5cqw 3cqw 8cqw;
+  background-color: var(--t-crema-claro);
+  background-image: url("./assets/papel-crema.webp");
+  background-size: 384px 384px;
+  color: var(--t-texto-bordo);
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5cqw), calc(100% - 5cqw) 100%, 5cqw 100%, 0 calc(100% - 5cqw));
+}
+.eb-etiqueta__papel::after {
+  content: "";
+  position: absolute;
+  inset: 1.6cqw;
+  border: 1px solid color-mix(in srgb, var(--t-bordo) 45%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4cqw), calc(100% - 4cqw) 100%, 4cqw 100%, 0 calc(100% - 4cqw));
+}
+.eb-etiqueta__ojal {
+  position: absolute;
+  top: 3.2cqw;
+  left: 50%;
+  width: 3cqw;
+  height: 3cqw;
+  border: 1px solid var(--t-bordo);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--t-bordo) 22%, var(--t-crema));
+  translate: -50% 0;
+}
+.eb-etiqueta__para {
+  font-size: 3.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.eb-etiqueta__nombre {
+  display: block;
+  max-width: 100%;
+  padding: 1cqw 1.5cqw;
+  font-family: var(--t-fuente-nombres);
+  font-size: 7.2cqw;
+  line-height: 1.12;
+  color: var(--t-bordo);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  /* se escribe a mano al cargar: se revela de izquierda a derecha */
+  animation: eb-escribe 1800ms cubic-bezier(0.45, 0.1, 0.35, 1) 500ms both;
+}
+@keyframes eb-escribe {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -5% -20% 0);
+  }
+}
+
+/* apertura Pro (0-0,6 s): la etiqueta se suelta y cae, la carpeta se achica y se funde, el sobre aparece en su lugar */
+.eb-portada--pro.eb-portada--abriendo .eb-etiqueta {
+  animation: eb-etiqueta-cae 750ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+@keyframes eb-etiqueta-cae {
+  from {
+    translate: 0 0;
+    rotate: 5deg;
+    opacity: 1;
+  }
+  to {
+    translate: 8cqw 90cqw;
+    rotate: 62deg;
+    opacity: 0;
+  }
+}
+.eb-portada--pro.eb-portada--abriendo .eb-hilo {
+  animation: eb-hilo-va 250ms ease both;
+}
+@keyframes eb-hilo-va {
+  to {
+    opacity: 0;
+  }
+}
+.eb-portada--pro.eb-portada--abriendo .eb-pro-carpeta {
+  animation: eb-carpeta-va 600ms ease-in 100ms both;
+}
+@keyframes eb-carpeta-va {
+  to {
+    scale: 0.8;
+    opacity: 0;
+  }
+}
+.eb-portada--pro.eb-portada--abriendo .eb-sobre--animado {
+  animation:
+    eb-sobre-entra 500ms ease-out 100ms both,
+    eb-sobre-baja 700ms ease-in calc(2800ms + var(--eb-pre, 0ms)) forwards;
+}
+@keyframes eb-sobre-entra {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-portada--pro.eb-portada--abriendo .eb-sobre--animado {
+    animation: none !important;
   }
 }

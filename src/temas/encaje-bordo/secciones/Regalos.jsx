@@ -1,5 +1,8 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import Adorno from './Adorno.jsx'
+import IconoAnimado from './IconoAnimado.jsx'
+import { IconoRegalo } from './Iconos.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 // Regalos sobre seda: título en crema y el marco de encaje ovalado con el texto, el alias y el CBU (con "Copiar")
@@ -37,6 +40,12 @@ export default function Regalos({ evento, tema, funciones }) {
           </span>
         </div>
       </div>
+      {funciones?.regaloDinero && (
+        <div className="eb-tarjeta-claro eb-regalos__dinero" data-aparece>
+          <IconoAnimado icono={IconoRegalo} funciones={funciones} />
+          <RegaloDinero evento={evento} texto={textos.regaloDinero} />
+        </div>
+      )}
       <Adorno recorte="cisnes" assets={assets} clase="eb-adorno--cisnes" />
     </Seccion>
   )

@@ -98,3 +98,34 @@ const POR_ACTIVIDAD = [
   [/cierre|salida|despedida|traslado|auto/i, IconoAuto],
 ]
 export const iconoDe = (texto) => POR_ACTIVIDAD.find(([re]) => re.test(texto))?.[1] ?? IconoCoctel
+
+// Íconos de Pro
+export const IconoPase = (p) => (
+  <Icono {...p}>
+    <path d="M4 10 H30 V14.5 A2.5 2.5 0 0 0 30 19.5 V24 H4 V19.5 A2.5 2.5 0 0 0 4 14.5 Z" {...L} />
+    <path d="M22 10 V12.5 M22 15.5 V18.5 M22 21.5 V24" {...L} />
+  </Icono>
+)
+export const IconoValija = (p) => (
+  <Icono {...p}>
+    <path d="M4 5 H8 L11 23 H28" {...L} />
+    <rect x="13" y="10" width="14" height="10" rx="1.5" {...L} />
+    <path d="M17 10 V7.5 H23 V10" {...L} />
+    <circle cx="14" cy="27.5" r="1.8" {...L} />
+    <circle cx="25" cy="27.5" r="1.8" {...L} />
+  </Icono>
+)
+export const IconoMesa = (p) => (
+  <Icono {...p}>
+    <ellipse cx="17" cy="13" rx="12" ry="4.5" {...L} />
+    <path d="M17 17.5 V28 M11 28 H23" {...L} />
+  </Icono>
+)
+export const IconoRegalo = (p) => (
+  <Icono {...p}>
+    <rect x="5" y="13" width="24" height="15" rx="1" {...L} />
+    <rect x="3.5" y="9" width="27" height="4" rx="1" {...L} />
+    <path d="M17 9 V28" {...L} />
+    <path d="M17 9 C13 9 9.5 7.5 11 5 C13 3 16 6 17 9 C18 6 21 3 23 5 C24.5 7.5 21 9 17 9 Z" {...L} />
+  </Icono>
+)

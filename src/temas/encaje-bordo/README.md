@@ -7,8 +7,8 @@ encaje, relicario, lacre, tira de fotos, sobre RSVP, cisnes, corazón de encaje,
 van sobre seda bordó/crema o crema, con encaje y filetes de plata. Títulos y nombres en Pinyon Script; textos, fecha y números
 en Cormorant Garamond (cifras lining).
 
-**Estado:** planes Estándar y Premium hechos (Premium: portada "Sobre de recuerdos", cuenta regresiva, Nuestro día, historia, calendario, íconos de dress code, playlist, música y animaciones) y
-tema registrado en `src/temas/index.js`. Pro todavía muestra solo el título de sus secciones nuevas (`secciones/Pendientes.jsx`).
+**Estado:** planes Estándar, Premium y Pro hechos (Pro: portada "Carpeta con moño", pases, hospedaje, tu mesa, álbum, regalo en dinero, formulario de confirmación e íconos animados) y
+tema registrado en `src/temas/index.js`.
 El plano está en `composicion.js`.
 
 ## Estructura
@@ -45,7 +45,7 @@ cisnes en Regalos, sobre RSVP en Confirmación y el corazón de encaje como cier
 
 - **Estándar:** portada simple: sobre bordó con lacre y monograma, "Tocá para abrir"; se funde (600 ms) y deja ver el collage.
 - **Premium:** "Sobre de recuerdos": los objetos salen del sobre y caen en su lugar del collage.
-- **Pro:** "Etiqueta con moño" (recorte `carpeta`), con "Para {nombre}" cuando hay `?i=CODIGO`.
+- **Pro:** "Carpeta con moño" (recorte `carpeta`): etiqueta de papel colgada del moño con "Para" y el nombre del invitado (`?i=CODIGO`) escrito a mano, o "Con amor". Al tocar cae, la carpeta se va y sigue la apertura de Premium (~4,2 s).
 
 ## Planes
 
@@ -53,4 +53,4 @@ cisnes en Regalos, sobre RSVP en Confirmación y el corazón de encaje como cier
   (sobre RSVP + WhatsApp), pie con el corazón de encaje.
 - **Premium:** suma "Nuestro día" (línea de tiempo con íconos), historia, cuenta regresiva, calendario, íconos de dress code,
   playlist, música y animaciones.
-- **Pro:** suma hospedaje, mesa, álbum (con la tira de fotos), formulario, regalo en dinero, íconos animados e invitado personalizado.
+- **Pro:** suma pases (tarjeta bordó dentro de la bienvenida), hospedaje, tu mesa, álbum (QR sobre seda), regalo en dinero (en Regalos), formulario de confirmación, íconos animados e invitado personalizado.
