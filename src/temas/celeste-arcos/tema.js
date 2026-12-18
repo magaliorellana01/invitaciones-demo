@@ -3,6 +3,7 @@ import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
 import './secciones/premium.css'
+import './secciones/pro.css'
 
 // Imágenes del tema (en assets/, ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -38,7 +39,7 @@ const tema = {
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
-    // sin diseñar todavía (Pro): solo el título
+    // Pro
     hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
     mesa: lazy(() => import('./secciones/Mesa.jsx')),
     album: lazy(() => import('./secciones/Album.jsx')),
@@ -88,10 +89,29 @@ const tema = {
     playlistTexto: 'Sumá la canción que no puede faltar en la pista.',
     sumarCancion: 'Sumar canción',
     agendar: 'Agregar al calendario',
-    // Pro (solo el título por ahora)
+    // Pro
+    para: 'Para {nombre}',
+    conAmor: 'Con amor', // portada Pro sin ?i=CODIGO válido
+    pases: 'Pases',
+    pasesReservados: 'Tenemos reservados para vos',
+    pasesLugar: 'lugar',
+    pasesLugares: 'lugares',
+    pasesPorDefecto: 2, // sin ?i=CODIGO
+    reserva: 'Reservamos {lugares} para vos.',
+    reservaGrupal: 'Reservamos {lugares} para ustedes.',
+    formularioTexto: 'Completen el formulario de a uno, así conocemos las preferencias de cada persona.',
+    rsvpSi: '¡Sí, voy a estar!',
+    rsvpNo: 'No voy a poder ir',
+    rsvpGracias: '¡Gracias! Tu respuesta les llegó a los novios.',
+    regaloDinero: 'Si querés ayudarnos con la luna de miel, elegí un monto o escribí el tuyo.',
+    transferencia: 'O, si preferís, por transferencia:',
     hospedaje: 'Hospedaje',
+    verMapa: 'Ver mapa',
     mesa: 'Tu mesa',
-    album: 'Álbum de fotos',
+    mesaTexto: 'Escribí tu nombre y te contamos dónde te sentás.',
+    album: 'Álbum',
+    albumTexto: 'Escaneá el código y compartí tus fotos de la fiesta con nosotros.',
+    verFotos: 'Ver fotos',
   },
 }
 

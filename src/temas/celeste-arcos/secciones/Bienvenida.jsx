@@ -1,5 +1,6 @@
 import Cabecera from '../Cabecera.jsx'
 import Panel from './Panel.jsx'
+import Pases from './Pases.jsx'
 
 const DIAS = ['lu', 'ma', 'mi', 'ju', 'vi', 'sá', 'do']
 
@@ -58,6 +59,8 @@ export default function Bienvenida({ evento, tema, funciones }) {
         <p className="ca-bienvenida__texto">{evento.fraseBienvenida ?? textos.invitacion}</p>
         <Calendario fecha={evento.fecha} trazo={Boolean(funciones?.animaciones)} />
       </Panel>
+
+      {funciones?.invitadoPersonal && <Pases evento={evento} tema={tema} funciones={funciones} />}
     </>
   )
 }

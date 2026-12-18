@@ -150,13 +150,14 @@
 .ca-lugar__foto {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 0.92;
+  height: auto;
+  aspect-ratio: 1 / 1.05;
   object-fit: cover;
-  object-position: 50% 75%;
+  object-position: 50% 0%;
 }
 .ca-lugar__tarjeta {
   position: relative;
-  margin: -64px 20px 0;
+  margin: -24% 20px 0; /* la tarjeta tapa ~23 % inferior de la foto (alto de la foto = 105 % del ancho) */
   padding: 26px 24px 30px;
   background-color: var(--t-blanco);
   background-image: url("../assets/papel-blanco.webp");

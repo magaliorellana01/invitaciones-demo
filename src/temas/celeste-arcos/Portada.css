@@ -335,3 +335,121 @@
     animation: none !important;
   }
 }
+
+/* ---- Pro: "Papel festoneado" (solo transform, opacity, clip-path y mask) ---- */
+.ca-hoja {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+/* dos hojas de papel celeste que se solapan arriba con un arco y se abren hacia los costados */
+.ca-hoja__mitad {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64%;
+  overflow: hidden;
+  background-color: var(--t-celeste);
+  background-image: url("./assets/papel-celeste.webp");
+  background-size: 384px 384px;
+  will-change: transform;
+}
+.ca-hoja__mitad--izq {
+  left: 0;
+  transform-origin: 0 50%;
+}
+.ca-hoja__mitad--der {
+  right: 0;
+  transform-origin: 100% 50%;
+  background-position: -36cqw 0;
+}
+/* el borde festoneado blanco, a 18 px del borde de la pantalla */
+.ca-hoja__marco {
+  --ca-r: 16px;
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: calc(100cqw - 36px);
+  box-sizing: border-box;
+  border: 7px solid var(--t-blanco);
+  -webkit-mask:
+    linear-gradient(black, black) center / calc(100% - var(--ca-r)) calc(100% - var(--ca-r)) no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 100% / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) no-repeat round,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 100% 0 / var(--ca-r) var(--ca-r) no-repeat round;
+  mask:
+    linear-gradient(black, black) center / calc(100% - var(--ca-r)) calc(100% - var(--ca-r)) no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 100% / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) no-repeat round,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 100% 0 / var(--ca-r) var(--ca-r) no-repeat round;
+}
+.ca-hoja__mitad--izq .ca-hoja__marco {
+  left: 18px;
+}
+.ca-hoja__mitad--der .ca-hoja__marco {
+  right: 18px;
+}
+.ca-hoja__centro {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  translate: 0 -50%;
+}
+/* "Para {nombre}" (o "Con amor") se escribe de izquierda a derecha */
+.ca-hoja__para {
+  max-width: 82%;
+  color: var(--t-celeste-texto);
+  font-family: var(--t-fuente-nombres);
+  font-size: min(44px, 11cqw);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.ca-hoja__para > span {
+  display: inline-block;
+  clip-path: inset(-30% 110% -30% -10%);
+  animation: ca-escribe 1800ms cubic-bezier(0.45, 0, 0.35, 1) 400ms forwards;
+}
+.ca-hoja__centro .ca-portada__tocar {
+  margin: 0;
+  color: var(--t-celeste-texto);
+}
+
+/* al abrir: las hojas se separan hacia los costados con una leve rotación en Y y detrás corre la apertura de Premium */
+.ca-portada--abriendo .ca-hoja__mitad--izq {
+  animation: ca-hoja-izq 1900ms cubic-bezier(0.55, 0, 0.3, 1) 100ms both;
+}
+.ca-portada--abriendo .ca-hoja__mitad--der {
+  animation: ca-hoja-der 1900ms cubic-bezier(0.55, 0, 0.3, 1) 100ms both;
+}
+.ca-portada--abriendo .ca-hoja__centro {
+  animation: ca-sale 500ms ease both;
+}
+@keyframes ca-hoja-izq {
+  to {
+    transform: perspective(1400px) translateX(-108%) rotateY(32deg);
+  }
+}
+@keyframes ca-hoja-der {
+  to {
+    transform: perspective(1400px) translateX(108%) rotateY(-32deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* el papel se funde con la portada (600 ms) y el nombre ya está escrito */
+  .ca-hoja__para > span {
+    clip-path: none;
+    animation: none;
+  }
+  .ca-portada--abriendo .ca-hoja__mitad--izq,
+  .ca-portada--abriendo .ca-hoja__mitad--der,
+  .ca-portada--abriendo .ca-hoja__centro {
+    animation: none !important;
+  }
+}

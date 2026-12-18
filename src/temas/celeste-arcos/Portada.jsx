@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Cabecera from './Cabecera.jsx'
-import { APERTURA_PREMIUM, APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_PREMIUM, APERTURA_PRO, APERTURA_SIMPLE, HOJA_DER, HOJA_IZQ } from './composicion.js'
 import './Portada.css'
 
 // Portada.
@@ -11,7 +11,7 @@ import './Portada.css'
 //   exactamente en la cabecera de la tapa. Con prefers-reduced-motion: fundido de 600 ms.
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
-export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const [abriendo, setAbriendo] = useState(false)
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
@@ -19,6 +19,9 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
   const { textos } = tema
   const [a, b] = evento.nombres
   const animada = Boolean(funciones?.portadaAnimada)
+  const pro = animada && Boolean(funciones?.invitadoPersonal)
+  const para = pro ? (invitado ? textos.para.replace('{nombre}', invitado.nombre) : textos.conAmor) : null
+  const total = pro ? APERTURA_PRO.total : APERTURA_PREMIUM.total
   const reducido = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -28,7 +31,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     yaTocada.current = true
     onGesto?.() // dentro del gesto: acá arranca la música
     setAbriendo(true)
-    timer.current = setTimeout(onAbierta, animada && !reducido() ? APERTURA_PREMIUM.total : APERTURA_SIMPLE.fundido)
+    timer.current = setTimeout(onAbierta, animada && !reducido() ? total : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -47,7 +50,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     } else if (Math.hypot(dx, dy) > SALTO_DESLIZAR) abrir()
   }
 
-  const clases = ['ca-portada', animada ? 'ca-portada--animada' : abriendo && 'ca-portada--fundido', animada && abriendo && 'ca-portada--abriendo']
+  const clases = ['ca-portada', animada ? 'ca-portada--animada' : abriendo && 'ca-portada--fundido', pro && 'ca-portada--pro', animada && abriendo && 'ca-portada--abriendo']
     .filter(Boolean)
     .join(' ')
 
@@ -55,8 +58,8 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     <button
       type="button"
       className={clases}
-      style={{ '--ca-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--ca-total': `${APERTURA_PREMIUM.total}ms` }}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
+      style={{ '--ca-fundido': `${APERTURA_SIMPLE.fundido}ms`, '--ca-total': `${total}ms` }}
+      aria-label={`${textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}${invitado && para ? `. ${para}` : ''}`}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
@@ -67,6 +70,22 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
           <Cabecera evento={evento} tema={tema} ventana />
           <span className="ca-marco" aria-hidden="true" />
           <span className="ca-portada__tocar ca-portada__tocar--ventana">{textos.tocar}</span>
+          {pro && (
+            <span className="ca-hoja" aria-hidden="true">
+              <span className="ca-hoja__mitad ca-hoja__mitad--izq" style={{ clipPath: HOJA_IZQ }}>
+                <span className="ca-hoja__marco" />
+              </span>
+              <span className="ca-hoja__mitad ca-hoja__mitad--der" style={{ clipPath: HOJA_DER }}>
+                <span className="ca-hoja__marco" />
+              </span>
+              <span className="ca-hoja__centro">
+                <span className="ca-hoja__para">
+                  <span>{para}</span>
+                </span>
+                <span className="ca-portada__tocar">{textos.tocar}</span>
+              </span>
+            </span>
+          )}
         </>
       ) : (
         <>

@@ -1,10 +1,12 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 
+import FormularioRsvp from './FormularioRsvp.jsx'
+
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
 // Cierre en marco festoneado celeste con el interior blanco: texto, fecha y los dos botones de WhatsApp; y el pie
-export default function Confirmacion({ evento, tema }) {
+export default function Confirmacion({ evento, tema, funciones }) {
   const { textos } = tema
   const [a, b] = evento.nombres
   const pareja = `${a} y ${b}`
@@ -20,15 +22,21 @@ export default function Confirmacion({ evento, tema }) {
             <p className="ca-cierre__texto">{textos.cierre}</p>
             <p className="ca-cierre__fecha">{fecha}</p>
             <p className="ca-cierre__texto">{textos.teEsperamos}</p>
-            <p className="ca-cierre__aviso">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
-            <div className="ca-cierre__botones">
-              <a className="ca-boton" href={confirmar} {...externo}>
-                {textos.confirmar}
-              </a>
-              <a className="ca-boton ca-boton--borde" href={rechazar} {...externo}>
-                {textos.noPodemos}
-              </a>
-            </div>
+            {funciones?.formulario ? (
+              <FormularioRsvp evento={evento} tema={tema} />
+            ) : (
+              <>
+                <p className="ca-cierre__aviso">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+                <div className="ca-cierre__botones">
+                  <a className="ca-boton" href={confirmar} {...externo}>
+                    {textos.confirmar}
+                  </a>
+                  <a className="ca-boton ca-boton--borde" href={rechazar} {...externo}>
+                    {textos.noPodemos}
+                  </a>
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
