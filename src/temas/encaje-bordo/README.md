@@ -7,8 +7,8 @@ encaje, relicario, lacre, tira de fotos, sobre RSVP, cisnes, corazón de encaje,
 van sobre seda bordó/crema o crema, con encaje y filetes de plata. Títulos y nombres en Pinyon Script; textos, fecha y números
 en Cormorant Garamond (cifras lining).
 
-**Estado:** plan Estándar hecho (portada simple, tapa collage, bienvenida, lugar, dress code, regalos, confirmación y pie) y
-tema registrado en `src/temas/index.js`. Premium y Pro todavía muestran solo el título de sus secciones nuevas (`secciones/Pendientes.jsx`).
+**Estado:** planes Estándar y Premium hechos (Premium: portada "Sobre de recuerdos", cuenta regresiva, Nuestro día, historia, calendario, íconos de dress code, playlist, música y animaciones) y
+tema registrado en `src/temas/index.js`. Pro todavía muestra solo el título de sus secciones nuevas (`secciones/Pendientes.jsx`).
 El plano está en `composicion.js`.
 
 ## Estructura

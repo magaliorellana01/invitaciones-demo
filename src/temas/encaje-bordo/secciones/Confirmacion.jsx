@@ -1,11 +1,12 @@
 import Adorno from './Adorno.jsx'
+import Seccion from './Seccion.jsx'
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
 // Confirmación: el sobre RSVP, el aviso con la fecha límite y los dos botones de WhatsApp; y el pie con el corazón de encaje.
-export default function Confirmacion({ evento, tema }) {
+export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const [a, b] = evento.nombres
   const pareja = `${a} y ${b}`
@@ -14,7 +15,7 @@ export default function Confirmacion({ evento, tema }) {
 
   return (
     <>
-      <section className="eb-s eb-confirmacion" id="eb-confirmacion">
+      <Seccion clase="eb-confirmacion" id="eb-confirmacion" funciones={funciones}>
         <h2 className="eb-solo-lector">{textos.confirmacion}</h2>
         <div className="eb-confirmacion__adornos">
           <Adorno recorte="sobreRsvp" assets={assets} clase="eb-adorno--sobre" />
@@ -28,11 +29,11 @@ export default function Confirmacion({ evento, tema }) {
             {textos.noPodemos}
           </a>
         </div>
-      </section>
-      <footer className="eb-pie">
+      </Seccion>
+      <Seccion como="footer" base="eb-pie" funciones={funciones}>
         <Adorno recorte="corazonEncaje" assets={assets} clase="eb-adorno--corazon" />
         <p>{textos.pie}</p>
-      </footer>
+      </Seccion>
     </>
   )
 }

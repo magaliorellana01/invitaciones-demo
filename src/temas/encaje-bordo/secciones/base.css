@@ -253,7 +253,14 @@
 /* ---- lugar (sobre seda) ---- */
 .eb-lugar,
 .eb-regalos {
+  isolation: isolate;
   background-color: var(--t-bordo);
+}
+/* la seda va en su propia capa (Premium la desplaza apenas al hacer scroll) */
+.eb-seda {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-image: var(--eb-seda);
   background-size: cover;
   background-position: 30% 40%;
@@ -335,6 +342,12 @@
 }
 .eb-lugar__hora {
   font-weight: 600;
+}
+.eb-lugar__botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4cqw;
 }
 .eb-lugar .eb-boton {
   min-width: 0;

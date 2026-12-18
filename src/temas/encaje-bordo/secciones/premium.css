@@ -1,0 +1,398 @@
+/* Premium: cuenta regresiva, "Nuestro día", historia, playlist, íconos de dress code, botón de música y animaciones */
+.eb-icono {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+.eb-boton--claro {
+  border-color: var(--t-texto-claro);
+  color: var(--t-texto-claro);
+}
+
+/* ---- cuenta regresiva: tarjeta bordó con las esquinas recortadas ---- */
+.eb-cuenta {
+  padding: 36px 28px;
+}
+.eb-cuenta__tarjeta {
+  max-width: 330px;
+  margin: 0 auto;
+  filter: var(--t-sombra-recorte);
+}
+.eb-cuenta__cuerpo {
+  --eb-corte: 15px;
+  position: relative;
+  padding: 30px 16px 30px;
+  background-color: var(--t-bordo);
+  background-image: url("../assets/damasco-bordo.webp");
+  background-size: 128px 128px;
+  color: var(--t-texto-claro);
+  -webkit-mask:
+    radial-gradient(circle var(--eb-corte) at 0 0, transparent 97%, black) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 0, transparent 97%, black) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 0 100%, transparent 97%, black) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 100%, transparent 97%, black) bottom right / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--eb-corte) at 0 0, transparent 97%, black) top left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 0, transparent 97%, black) top right / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 0 100%, transparent 97%, black) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle var(--eb-corte) at 100% 100%, transparent 97%, black) bottom right / 51% 51% no-repeat;
+}
+.eb-cuenta__cuerpo::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid color-mix(in srgb, var(--t-crema) 70%, transparent);
+  pointer-events: none;
+}
+.eb-cuenta__titulo {
+  margin: 0;
+  font-family: var(--t-fuente-nombres);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.eb-cuenta__numeros {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+.eb-cuenta__numeros b {
+  display: block;
+  min-width: 2ch;
+  font-family: var(--t-fuente-serif);
+  font-size: 44px;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+}
+.eb-cuenta__numeros span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---- nuestro día: línea de tiempo (iconos a la izquierda, hora y actividad a la derecha) ---- */
+.eb-programa {
+  padding-bottom: 28px;
+}
+.eb-it {
+  position: relative;
+  max-width: 340px;
+  margin: 26px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.eb-it::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  width: 1px;
+  background: var(--t-bordo);
+  transform-origin: 50% 0;
+  translate: -50% 0;
+}
+.eb-it li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  align-items: center;
+  margin: 0;
+  padding: 11px 0;
+}
+.eb-it__icono {
+  justify-self: end;
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  color: var(--t-bordo);
+}
+.eb-it__punto {
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--t-bordo);
+}
+.eb-it__texto {
+  margin: 0 0 0 8px;
+  text-align: left;
+}
+.eb-it__hora {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
+}
+.eb-it__actividad {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* ---- historia: bordó con damasco ---- */
+.eb-historia {
+  background-color: var(--t-bordo);
+  background-image: url("../assets/damasco-bordo.webp");
+  background-size: 128px 128px;
+  color: var(--t-texto-claro);
+}
+.eb-historia__titulo {
+  margin: 0;
+  font-family: var(--t-fuente-nombres);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.eb-historia__texto {
+  max-width: 320px;
+  margin: 14px auto 0 !important;
+}
+.eb-historia__foto {
+  display: block;
+  width: 62%;
+  height: auto;
+  margin: 24px auto 0;
+  border: 8px solid var(--t-crema-claro);
+  box-shadow: var(--t-sombra-objeto);
+  filter: grayscale(1);
+  rotate: -2deg;
+}
+.eb-playlist {
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid color-mix(in srgb, var(--t-crema) 40%, transparent);
+}
+.eb-playlist__icono {
+  margin: 0 auto 4px;
+  color: var(--t-texto-claro);
+}
+.eb-playlist__titulo {
+  margin: 0 0 6px;
+  font-family: var(--t-fuente-nombres);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.eb-playlist p {
+  max-width: 280px;
+  margin: 0 auto 16px;
+}
+
+/* ---- dress code: íconos ---- */
+.eb-siluetas {
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  margin: 8px 0 4px !important;
+  padding: 0;
+  list-style: none;
+}
+.eb-siluetas li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--t-bordo);
+}
+.eb-siluetas .eb-icono {
+  width: 42px;
+  height: 42px;
+}
+.eb-siluetas li > span:not(.eb-solo-lector) {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-texto-bordo);
+}
+
+/* lugar: con el botón de calendario, ambos botones en una línea y un poco más chicos */
+.eb-lugar__botones .eb-boton {
+  white-space: nowrap;
+}
+.eb-lugar__botones .eb-boton + .eb-boton {
+  font-size: 3.4cqw;
+  letter-spacing: 0.14em;
+}
+
+/* ---- adornos de Premium ---- */
+.eb-adorno--disco {
+  --eb-w: 54%;
+  --eb-rot: -4deg;
+  margin: 18px 0 0 -14%;
+}
+.eb-adorno--calas {
+  --eb-w: 28%;
+  --eb-rot: 8deg;
+  margin: 18px -6% 0 auto;
+}
+.eb-historia .eb-adorno--calas {
+  margin-bottom: 0;
+}
+
+/* ---- botón de música: discreto ---- */
+.eb-musica {
+  position: fixed;
+  right: max(14px, calc(50vw - 216px));
+  bottom: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--t-crema) 60%, transparent);
+  border-radius: 50%;
+  background: var(--t-bordo);
+  color: var(--t-texto-claro);
+  cursor: pointer;
+  opacity: 0.92;
+}
+.eb-musica svg {
+  width: 20px;
+  height: 20px;
+}
+.eb-musica--pausada {
+  opacity: 0.7;
+}
+.eb-musica:focus-visible {
+  outline: 2px solid var(--t-bordo);
+  outline-offset: 3px;
+}
+
+/* ---- animaciones al entrar en pantalla (logica/useAparecer.js): solo con .eb-anima ---- */
+/* adornos: caída suave desde arriba, el giro se corrige y la sombra se ajusta al apoyar */
+.eb-anima .eb-adorno[data-aparece="oculto"] {
+  opacity: 0;
+  translate: 0 -46px;
+  rotate: -9deg;
+}
+.eb-anima .eb-adorno[data-aparece="visto"] {
+  transition:
+    opacity 600ms ease var(--aparece-retraso, 0ms),
+    translate 1000ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--aparece-retraso, 0ms),
+    rotate 1000ms cubic-bezier(0.3, 1.35, 0.5, 1) var(--aparece-retraso, 0ms);
+}
+.eb-anima .eb-adorno[data-aparece="oculto"] .eb-obj__sombra {
+  scale: 1.22;
+  opacity: 0.4;
+}
+.eb-anima .eb-adorno[data-aparece="visto"] .eb-obj__sombra {
+  transition:
+    scale 1000ms ease var(--aparece-retraso, 0ms),
+    opacity 1000ms ease var(--aparece-retraso, 0ms);
+}
+/* la tarjeta ornamental y el óvalo: fundido con una escala leve */
+.eb-anima .eb-lugar__tarjeta[data-aparece="oculto"],
+.eb-anima .eb-marco[data-aparece="oculto"] {
+  opacity: 0;
+  scale: 0.94;
+}
+.eb-anima .eb-lugar__tarjeta[data-aparece="visto"],
+.eb-anima .eb-marco[data-aparece="visto"] {
+  transition:
+    opacity 900ms ease var(--aparece-retraso, 0ms),
+    scale 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--aparece-retraso, 0ms);
+}
+/* muestras del dress code: crecen desde abajo, una por una */
+.eb-muestras li {
+  transform-origin: 50% 100%;
+}
+.eb-anima .eb-muestras li[data-aparece="oculto"] {
+  opacity: 0;
+  scale: 1 0.05;
+}
+.eb-anima .eb-muestras li[data-aparece="visto"] {
+  transition:
+    opacity 400ms ease calc(var(--aparece-retraso, 0ms) + var(--eb-turno) * 220ms),
+    scale 800ms cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--eb-turno) * 220ms);
+}
+.eb-anima .eb-siluetas[data-aparece="oculto"] {
+  opacity: 0;
+}
+.eb-anima .eb-siluetas[data-aparece="visto"] {
+  transition: opacity 900ms ease var(--aparece-retraso, 0ms);
+}
+/* nuestro día: la línea se dibuja y cada horario aparece en orden con su ícono dibujándose */
+.eb-anima .eb-it[data-aparece="oculto"]::before {
+  scale: 1 0;
+}
+.eb-anima .eb-it[data-aparece="visto"]::before {
+  transition: scale 2600ms ease-in-out var(--aparece-retraso, 0ms);
+}
+.eb-traza {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.eb-anima li[data-aparece="oculto"] .eb-it__texto {
+  opacity: 0;
+  translate: 14px 0;
+}
+.eb-anima li[data-aparece="oculto"] .eb-it__punto {
+  scale: 0;
+}
+.eb-anima li[data-aparece="oculto"] .eb-traza {
+  stroke-dashoffset: 1;
+}
+.eb-anima li[data-aparece="visto"] .eb-it__texto {
+  transition:
+    opacity 700ms ease calc(300ms + var(--eb-turno) * 420ms),
+    translate 800ms ease calc(300ms + var(--eb-turno) * 420ms);
+}
+.eb-anima li[data-aparece="visto"] .eb-it__punto {
+  transition: scale 500ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(300ms + var(--eb-turno) * 420ms);
+}
+.eb-anima li[data-aparece="visto"] .eb-traza {
+  transition: stroke-dashoffset 1100ms ease-in-out calc(300ms + var(--eb-turno) * 420ms);
+}
+.eb-anima .eb-historia__foto[data-aparece="oculto"] {
+  opacity: 0;
+  translate: 0 24px;
+}
+.eb-anima .eb-historia__foto[data-aparece="visto"] {
+  transition:
+    opacity 1000ms ease var(--aparece-retraso, 0ms),
+    translate 1200ms ease var(--aparece-retraso, 0ms);
+}
+/* los segundos de la cuenta regresiva se desvanecen al cambiar */
+.eb-anima .eb-cuenta__segundos {
+  animation: eb-segundo 600ms ease;
+}
+@keyframes eb-segundo {
+  from {
+    opacity: 0;
+  }
+}
+/* la seda se desplaza apenas al hacer scroll (parallax suave, solo transform; donde no hay animation-timeline queda quieta) */
+.eb-anima .eb-seda {
+  inset: -10% 0;
+}
+@supports (animation-timeline: view()) {
+  .eb-anima .eb-seda {
+    animation: eb-parallax linear both;
+    animation-timeline: view();
+  }
+  @keyframes eb-parallax {
+    from {
+      translate: 0 -7%;
+    }
+    to {
+      translate: 0 7%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eb-anima .eb-cuenta__segundos,
+  .eb-anima .eb-seda {
+    animation: none;
+  }
+}
