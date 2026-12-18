@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import Cabecera from './Cabecera.jsx'
 import { APERTURA_ANIMADA, APERTURA_INVITADO, APERTURA_SIMPLE } from './composicion.js'
-import AnillosPortada from './AnillosPortada.jsx'
+import PortonPortada from './PortonPortada.jsx'
 import './Portada.css'
 
 // Portada. Estándar: la foto a pantalla completa, que se funde al tocar, Enter, Espacio o deslizar.
-// Con funciones.portadaAnimada (Premium y Pro): dos anillos sobre negro que se acercan (ver composicion.js);
+// Con funciones.portadaAnimada (Premium y Pro): un portón de papel negro con el monograma que se abre (ver composicion.js);
 // se desliza hacia arriba y, con prefers-reduced-motion, todo se reemplaza por el fundido.
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
@@ -39,22 +39,31 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
   const animada = Boolean(funciones?.portadaAnimada)
   const para = animada && invitado ? tema.textos.para.replace('{nombre}', invitado.nombre) : null
   const tiempos = para ? { ...APERTURA_ANIMADA, ...APERTURA_INVITADO } : APERTURA_ANIMADA
-  const [apertura, setApertura] = useState(null) // null | 'fundido' | 'anillos'
+  const [apertura, setApertura] = useState(null) // null | 'fundido' | 'abriendo'
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
   const timer = useRef(0)
+  const timerHojas = useRef(0)
+  const [hojasFuera, setHojasFuera] = useState(false) // las hojas se quitan del DOM cuando ya salieron de pantalla
   const { textos } = tema
   const [a, b] = evento.nombres
 
-  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current)
+      clearTimeout(timerHojas.current)
+    },
+    [],
+  )
 
   const abrir = () => {
     if (yaTocada.current) return
     yaTocada.current = true
     onGesto?.() // dentro del gesto: acá arranca la música
-    const conAnillos = animada && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    setApertura(conAnillos ? 'anillos' : 'fundido')
-    timer.current = setTimeout(onAbierta, conAnillos ? tiempos.fundidoDesde + tiempos.fundido : APERTURA_SIMPLE.fundido)
+    const conPorton = animada && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setApertura(conPorton ? 'abriendo' : 'fundido')
+    if (conPorton) timerHojas.current = setTimeout(() => setHojasFuera(true), tiempos.hojasDesde + tiempos.hojas + 100)
+    timer.current = setTimeout(onAbierta, conPorton ? tiempos.fundidoDesde + tiempos.fundido : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -82,9 +91,9 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto, i
     >
       {animada ? (
         <>
-          <Cabecera evento={evento} tema={tema} letras adornos className="ed-tapa" />
+          <Cabecera evento={evento} tema={tema} letras adornos brillo className="ed-tapa" />
           {para && <Para texto={para} />}
-          <AnillosPortada />
+          {!hojasFuera && <PortonPortada iniciales={evento.iniciales} />}
           {/* con movimiento reducido no hay escritura: el nombre se lee antes de tocar */}
           {para && <span className="ed-para-quieto">{para}</span>}
           <span className="ed-destello" aria-hidden="true" />

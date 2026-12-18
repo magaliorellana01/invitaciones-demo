@@ -7,6 +7,12 @@
   /* solo para números grandes decorativos (el último dígito de la cuenta regresiva) */
   --t-gris-deco: #949494;
 
+  /* metales de la portada animada (foil plateado del monograma y filete de las hojas) */
+  --t-metal-claro: #d4d4d4;
+  --t-metal-blanco: #f7f7f7;
+  --t-metal-medio: #8a8a8a;
+  --t-metal-sombra: #000000;
+
   /* nombres que usan el contenedor y la capa de la portada */
   --t-fondo: var(--t-blanco);
   --t-fondo-2: var(--t-blanco);
