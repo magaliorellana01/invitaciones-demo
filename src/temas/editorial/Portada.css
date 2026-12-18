@@ -39,7 +39,7 @@
   }
 }
 
-/* ---- animada: los anillos ---- */
+/* ---- animada: portón de papel negro ---- */
 .ed-portada--animada {
   position: relative;
   display: flex;
@@ -50,56 +50,199 @@
 .ed-portada--animada .ed-cabecera {
   flex: none;
 }
-.ed-cubierta {
+.ed-porton {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  perspective: 1400px;
+  pointer-events: none;
+}
+/* detrás de las hojas, negro en la franja de abajo (la foto ocupa el 85 %): se va cuando las hojas ya casi salieron */
+.ed-porton__fondo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 15%;
   background: var(--t-negro);
-  color: var(--t-blanco);
 }
-.ed-cubierta__latido {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(86%, 330px);
-  animation: ed-latir 2400ms ease-in-out infinite alternate;
+.ed-portada--abriendo .ed-porton__fondo {
+  animation: ed-desvanecer var(--ed-fondo) ease var(--ed-fondoDesde) both;
 }
-.ed-cubierta__latido > * {
-  grid-area: 1 / 1;
+/* foco visible por encima de las hojas */
+.ed-portada:focus-visible .ed-porton::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--t-metal-blanco);
 }
-.ed-cubierta__corona {
-  width: 100%;
+.ed-hoja {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
 }
-.ed-cubierta__giro {
-  display: block;
-  width: 58%;
+.ed-hoja--izq {
+  left: 0;
+  transform-origin: 0 50%;
 }
-.ed-cubierta__anillos {
-  width: 100%;
+.ed-hoja--der {
+  right: 0;
+  transform-origin: 100% 50%;
 }
-/* los anillos arrancan separados; la corona, sin dibujar */
-.ed-portada--animada .ed-anillo--izq {
-  transform: translateX(-28px);
+/* el papel: viñeta y luz diagonal (del ancho completo, partidas entre las dos hojas), textura de papel y grano */
+.ed-hoja__papel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--t-negro);
+  background-image:
+    radial-gradient(ellipse 85% 75% at 50% 50%, transparent 35%, color-mix(in srgb, var(--t-metal-sombra) 80%, transparent) 100%),
+    linear-gradient(
+      118deg,
+      color-mix(in srgb, var(--t-metal-blanco) 22%, transparent) 0%,
+      color-mix(in srgb, var(--t-metal-blanco) 8%, transparent) 34%,
+      transparent 52%,
+      color-mix(in srgb, var(--t-metal-sombra) 45%, transparent) 100%
+    ),
+    url("./assets/papel-negro.webp");
+  background-size:
+    200% 100%,
+    200% 100%,
+    512px 512px;
 }
-.ed-portada--animada .ed-anillo--der {
-  transform: translateX(28px);
+.ed-hoja--izq .ed-hoja__papel {
+  background-position:
+    0 0,
+    0 0,
+    0 0;
+  box-shadow: inset -18px 0 22px -12px color-mix(in srgb, var(--t-metal-sombra) 85%, transparent);
 }
-.ed-portada--animada .ed-cubierta__corona path {
-  vector-effect: none;
-  stroke-width: 0.700px;
-  stroke-dasharray: 1 1.050;
-  stroke-dashoffset: 1.020;
+.ed-hoja--der .ed-hoja__papel {
+  background-position:
+    100% 0,
+    100% 0,
+    0 0;
+  box-shadow: inset 18px 0 22px -12px color-mix(in srgb, var(--t-metal-sombra) 85%, transparent);
 }
-@keyframes ed-latir {
-  to {
-    transform: scale(1.04);
+.ed-hoja__papel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("./assets/grano.webp") 0 0 / 256px 256px;
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+/* filete plateado en el borde de la unión */
+.ed-hoja__filete {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(transparent, var(--t-metal-claro) 18%, var(--t-metal-medio) 50%, var(--t-metal-claro) 82%, transparent);
+  opacity: 0.8;
+}
+.ed-hoja--izq .ed-hoja__filete {
+  right: 0;
+}
+.ed-hoja--der .ed-hoja__filete {
+  left: 0;
+}
+/* la sombra que la hoja echa sobre la foto cuando se abre: crece desde la unión */
+.ed-hoja__sombra {
+  position: absolute;
+  top: 0;
+  bottom: 15%; /* solo sobre la foto, no sobre la franja blanca de abajo */
+  width: 22cqw;
+  opacity: 0;
+}
+.ed-hoja--izq .ed-hoja__sombra {
+  left: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(to right, color-mix(in srgb, var(--t-metal-sombra) 75%, transparent), transparent);
+}
+.ed-hoja--der .ed-hoja__sombra {
+  right: 100%;
+  transform-origin: 100% 50%;
+  background: linear-gradient(to left, color-mix(in srgb, var(--t-metal-sombra) 75%, transparent), transparent);
+}
+
+/* monograma en foil: cada hoja lleva su mitad (el svg mide el ancho de la portada) */
+.ed-foil {
+  position: absolute;
+  top: 50%;
+  width: 200%;
+  max-width: none;
+  height: auto;
+  translate: 0 -54%;
+  overflow: hidden;
+}
+.ed-hoja--izq .ed-foil {
+  left: 0;
+}
+.ed-hoja--der .ed-foil {
+  left: -100%;
+}
+.ed-foil text {
+  font-family: var(--t-fuente-serif);
+  font-size: 33px;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+.ed-foil__luz {
+  fill: var(--t-metal-blanco);
+  opacity: 0.55;
+}
+.ed-foil__sombra {
+  fill: var(--t-metal-sombra);
+  opacity: 0.9;
+}
+.ed-foil__s1 {
+  stop-color: var(--t-metal-claro);
+}
+.ed-foil__s2 {
+  stop-color: var(--t-metal-blanco);
+}
+.ed-foil__s3 {
+  stop-color: var(--t-metal-medio);
+}
+.ed-foil__b0,
+.ed-cabecera__b0 {
+  stop-color: var(--t-metal-blanco);
+  stop-opacity: 0;
+}
+.ed-foil__b1,
+.ed-cabecera__b1 {
+  stop-color: var(--t-metal-blanco);
+  stop-opacity: 0.95;
+}
+/* brillo que lo barre de izquierda a derecha cada ~4 s: se mueve la banda (transform), el recorte lo hacen las letras */
+.ed-foil__brillo {
+  animation: ed-barrer-lento 4200ms ease-in-out 1200ms infinite;
+}
+@keyframes ed-barrer-lento {
+  0% {
+    transform: translateX(0);
+  }
+  30%,
+  100% {
+    transform: translateX(170px);
   }
 }
+@keyframes ed-barrer {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(170px);
+  }
+}
+
 .ed-destello {
   position: absolute;
   inset: 0;
-  background: var(--t-blanco);
+  background: var(--t-metal-blanco);
   opacity: 0;
   pointer-events: none;
 }
@@ -108,78 +251,131 @@
   right: 0;
   bottom: 6%;
   left: 0;
-  color: var(--t-blanco);
+  margin: 0;
+  color: var(--t-metal-claro);
+  animation: ed-latir 2600ms ease-in-out infinite alternate;
+}
+@keyframes ed-latir {
+  from {
+    opacity: 0.7;
+  }
 }
 
-/* las ramitas y "Nos casamos" de la tapa, antes de aparecer */
-.ed-portada--anillos .ed-cabecera__subtitulo {
-  animation: ed-aparecer-sube var(--ed-subtitulo) ease-out var(--ed-subtituloDesde) both;
+/* "Nos casamos", las ramitas y el brillo de los nombres, antes de aparecer */
+.ed-portada--animada .ed-cabecera__nombres {
+  position: relative;
 }
-.ed-portada--anillos .ed-par .ed-deco path {
+.ed-cabecera__brillo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100cqw;
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ed-cabecera__brillo text {
+  font-family: var(--t-fuente-nombres);
+  font-size: 27px;
+  font-kerning: none;
+  letter-spacing: -1.215px;
+}
+.ed-portada--animada .ed-par .ed-deco path {
   vector-effect: none;
   stroke-width: 2.400px;
   stroke-dasharray: 1 1.050;
-  animation: ed-trazar var(--ed-ramitas) ease-out var(--ed-ramitasDesde) both;
+  stroke-dashoffset: 1.020;
 }
 
 /* ---- apertura ---- */
-.ed-portada--anillos {
+.ed-portada--abriendo {
   opacity: 0;
   outline: none;
   transition: opacity var(--ed-fundido) ease var(--ed-fundidoDesde);
 }
-.ed-portada--anillos .ed-cubierta__latido {
-  animation: ed-girar var(--ed-anillos) ease-in-out forwards;
+.ed-portada--abriendo .ed-foil__brillo {
+  animation: ed-barrer var(--ed-brilloRapido) ease-in-out both;
 }
-.ed-portada--anillos .ed-cubierta__giro {
-  animation: ed-girar-anillos var(--ed-anillos) ease-in-out forwards;
-}
-.ed-portada--anillos .ed-anillo--izq {
-  animation: ed-acercar-izq var(--ed-anillos) ease-in-out forwards;
-}
-.ed-portada--anillos .ed-anillo--der {
-  animation: ed-acercar-der var(--ed-anillos) ease-in-out forwards;
-}
-.ed-portada--anillos .ed-cubierta__corona path {
-  animation: ed-trazar var(--ed-corona) ease-in-out var(--ed-coronaDesde) forwards;
-}
-.ed-portada--anillos .ed-cubierta {
-  animation: ed-desvanecer var(--ed-cubierta) ease var(--ed-cubiertaDesde) forwards;
-}
-.ed-portada--anillos .ed-portada__tocar {
-  animation: ed-desvanecer 200ms ease forwards;
-}
-.ed-portada--anillos .ed-destello {
+.ed-portada--abriendo .ed-destello {
   animation: ed-destellar var(--ed-destello) ease-out var(--ed-destelloDesde);
 }
-.ed-portada--anillos .ed-cabecera__foto {
+.ed-portada--abriendo .ed-hoja {
+  will-change: transform;
+}
+.ed-portada--abriendo .ed-hoja--izq {
+  animation: ed-abrir-izq var(--ed-hojas) cubic-bezier(0.6, 0, 0.8, 0.5) var(--ed-hojasDesde) both;
+}
+.ed-portada--abriendo .ed-hoja--der {
+  animation: ed-abrir-der var(--ed-hojas) cubic-bezier(0.6, 0, 0.8, 0.5) var(--ed-hojasDesde) both;
+}
+.ed-portada--abriendo .ed-hoja__sombra {
+  will-change: transform, opacity;
+  animation: ed-sombra var(--ed-hojas) ease-out var(--ed-hojasDesde) both;
+}
+.ed-portada--abriendo .ed-portada__tocar {
+  animation: ed-desvanecer 200ms ease forwards;
+}
+.ed-portada--abriendo .ed-cabecera__foto {
+  will-change: transform, filter;
   animation: ed-enfocar var(--ed-enfoque) ease-out var(--ed-enfoqueDesde) both;
 }
-.ed-portada--anillos .ed-cabecera__nombres i {
-  animation: ed-juntar var(--ed-nombres) cubic-bezier(0.2, 0.7, 0.2, 1) var(--ed-nombresDesde) both;
+.ed-portada--abriendo .ed-cabecera__subtitulo {
+  animation: ed-aparecer-sube var(--ed-subtitulo) ease-out var(--ed-subtituloDesde) both;
 }
-.ed-portada--anillos .ed-cabecera__fecha,
-.ed-portada--anillos .ed-cabecera__flecha {
+.ed-portada--abriendo .ed-cabecera__nombres i {
+  animation:
+    ed-juntar var(--ed-nombres) cubic-bezier(0.2, 0.7, 0.2, 1) var(--ed-nombresDesde) both,
+    ed-encender 220ms ease-out calc(var(--ed-brilloNombresDesde) + var(--ed-brilloNombres) * ((69 + 11 * var(--ed-i)) / 170)) both;
+}
+.ed-portada--abriendo .ed-cabecera__brillo {
+  opacity: 1;
+}
+.ed-portada--abriendo .ed-cabecera__reflejo {
+  animation: ed-barrer-nombres var(--ed-brilloNombres) linear var(--ed-brilloNombresDesde) both;
+}
+.ed-portada--abriendo .ed-cabecera__fecha,
+.ed-portada--abriendo .ed-cabecera__flecha {
   animation: ed-subir var(--ed-fecha) ease-out var(--ed-fechaDesde) both;
 }
-@keyframes ed-girar {
+.ed-portada--abriendo .ed-par .ed-deco path {
+  animation: ed-trazar var(--ed-ramitas) ease-out var(--ed-ramitasDesde) forwards;
+}
+@keyframes ed-abrir-izq {
   to {
-    transform: scale(1);
+    transform: translateX(-104%) rotateY(14deg);
   }
 }
-@keyframes ed-girar-anillos {
+@keyframes ed-abrir-der {
   to {
-    transform: rotate(-14deg);
+    transform: translateX(104%) rotateY(-14deg);
   }
 }
-@keyframes ed-acercar-izq {
+@keyframes ed-sombra {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  40% {
+    opacity: 1;
+  }
   to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes ed-barrer-nombres {
+  from {
     transform: translateX(0);
   }
-}
-@keyframes ed-acercar-der {
   to {
-    transform: translateX(0);
+    transform: translateX(160px);
+  }
+}
+@keyframes ed-encender {
+  from {
+    filter: brightness(0.7);
   }
 }
 @keyframes ed-trazar {
@@ -200,16 +396,16 @@
 }
 @keyframes ed-destellar {
   40% {
-    opacity: 0.7;
+    opacity: 0.55;
   }
 }
 @keyframes ed-enfocar {
   from {
-    filter: blur(18px);
-    transform: scale(1.08);
+    filter: blur(14px) brightness(0.3);
+    transform: scale(1.25);
   }
   to {
-    filter: blur(0);
+    filter: blur(0) brightness(1);
     transform: scale(1);
   }
 }
@@ -226,6 +422,13 @@
   from {
     opacity: 0;
     transform: translateY(40px);
+  }
+}
+/* con movimiento reducido no hay barridos ni latidos: solo el fundido */
+@media (prefers-reduced-motion: reduce) {
+  .ed-foil__brillo,
+  .ed-portada--animada .ed-portada__tocar {
+    animation: none;
   }
 }
 
@@ -247,7 +450,7 @@
   font-style: normal;
   opacity: 0;
 }
-.ed-portada--anillos .ed-para i {
+.ed-portada--abriendo .ed-para i {
   animation: ed-teclear 1ms linear calc(var(--ed-escribirDesde) + var(--ed-letra) * var(--ed-escribir)) forwards;
 }
 @keyframes ed-teclear {
