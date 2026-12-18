@@ -1,0 +1,100 @@
+import './tema.css'
+
+// Base del tema: todavía sin portada ni secciones, y sin registrar en src/temas/index.js.
+
+// Imágenes del tema (ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
+const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
+const buscar = (nombre) => {
+  const re = new RegExp(`/${nombre}\\.(jpe?g|webp|png)$`)
+  const hallado = Object.entries(archivos).find(([ruta]) => re.test(ruta))
+  return hallado ? hallado[1] : null
+}
+
+// Música de fondo opcional (plan Premium): assets/musica.mp3 (o .m4a/.ogg/.wav). Si no existe, no hay botón.
+const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' })
+const musica = Object.values(audios)[0] ?? null
+
+const IMAGENES = ['portada', 'escalera', 'anillo', 'retrato', 'manos', 'lugar']
+const HISTORIA = [1, 2, 3, 4, 5, 6].map((n) => `historia-${n}`) // fotos propias de Historia (opcionales)
+
+const tema = {
+  id: 'editorial',
+  nombre: 'Editorial',
+  categoria: 'casamiento',
+  coloresMuestra: ['--t-blanco', '--t-gris-deco', '--t-texto-suave', '--t-negro'],
+  fuentes: [
+    'https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Courier+Prime&family=Italiana&family=Montserrat:wght@300;400;600&display=swap',
+  ],
+  secciones: {},
+  assets: {
+    ...Object.fromEntries([...IMAGENES, ...HISTORIA].map((n) => [n, buscar(n)])),
+    miniatura: buscar('miniatura') ?? buscar('portada'),
+    musica,
+  },
+  paletaDressCode: [
+    { variable: '--t-paleta-1', nombre: 'Crema' },
+    { variable: '--t-paleta-2', nombre: 'Chocolate' },
+    { variable: '--t-paleta-3', nombre: 'Negro' },
+  ],
+  textos: {
+    abrirEtiqueta: 'Abrir la invitación de {nombres}',
+    tocar: 'Tocá para abrir',
+    subtitulo: 'Nos casamos',
+    // Portada, solo Pro con ?i= válido
+    para: 'Para {nombre}',
+    bienvenida: '¡Queridos familiares y amigos!',
+    bienvenidaGrupal: '¡Queridos!',
+    bienvenidaTexto: 'Te invitamos a compartir la alegría de un día muy especial para nosotros y a ser parte del comienzo de nuestra historia como familia.',
+    bienvenidaTextoGrupal: 'Los invitamos a compartir la alegría de un día muy especial para nosotros y a ser parte del comienzo de nuestra historia como familia.',
+    lugar: '¿Dónde es?',
+    ceremonia: 'Ceremonia',
+    fiesta: 'Fiesta',
+    comoLlegar: 'Abrir el mapa',
+    agendar: 'Agendar',
+    cuenta: 'Para el casamiento',
+    cuentaSub: 'falta muy poco',
+    cuentaLlego: '¡Llegó el día!',
+    programa: 'Programa del día',
+    // renglón chico de cada actividad, por su texto en el evento
+    programaDetalles: {
+      Ceremonia: 'El momento en que nace nuestra familia.',
+      'Cóctel de bienvenida': 'Un brindis y charlas para ir entrando en clima.',
+      'Cena y brindis': 'Comida rica, palabras lindas y copas en alto.',
+      'Baile y mesa dulce': 'Va a haber mucho baile y diversión.',
+      'Cierre de la noche': 'Un último abrazo antes de volver a casa.',
+    },
+    historia: 'Nuestra historia',
+    historiaTexto: 'Algunos momentos que nos trajeron hasta acá.',
+    dressCode: 'Dress code',
+    paleta: 'Colores principales:',
+    dressCodeTexto: 'Nos encantaría que acompañes la paleta de colores de la celebración.',
+    regalos: 'Detalles',
+    regaloTexto: 'No queremos complicarte con la elección del regalo, así que vamos a agradecer tu aporte a nuestro fondo familiar.',
+    regaloCierre: 'Lo más importante para nosotros es que estés; cualquier regalo en un sobre nos va a hacer felices.',
+    verDatos: 'Ver datos',
+    ocultarDatos: 'Ocultar datos',
+    transferencia: 'O por transferencia:',
+    regaloDinero: 'Si querés sumar a nuestro fondo familiar, elegí un monto o escribí el tuyo.',
+    hospedaje: 'Hospedaje',
+    mesa: 'Tu mesa',
+    mesaTexto: 'Escribí tu nombre y te decimos dónde te sentás.',
+    album: 'Álbum de fotos',
+    albumTexto: 'Escaneá el código en la fiesta y compartí tus fotos con nosotros.',
+    playlist: 'Playlist',
+    sumarCancion: 'Sumar canción',
+    confirmacion: 'Confirmá tu asistencia',
+    confirmacionTexto: 'Confirmá tu asistencia antes del {fecha}.',
+    // Plan Pro (formulario)
+    formularioTexto: 'Completen el formulario de a uno, así conocemos las preferencias de cada persona.',
+    completarFormulario: 'Completar formulario',
+    confirmar: 'Confirmar',
+    noPodemos: 'No podemos ir',
+    rsvpSi: '¡Sí, voy a estar!',
+    rsvpNo: 'No voy a poder ir',
+    rsvpGracias: '¡Gracias! Tu respuesta les llegó a los novios.',
+    frase: '¡Los esperamos!',
+    pie: 'Invitación hecha por OESTACK',
+  },
+}
+
+export default tema

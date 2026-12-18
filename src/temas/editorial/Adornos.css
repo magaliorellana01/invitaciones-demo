@@ -1,0 +1,37 @@
+/* línea vertical */
+.ed-linea {
+  display: block;
+  width: 1px;
+  margin: 0 auto;
+  background: currentColor;
+}
+
+/* marco abierto en dos lados */
+.ed-marco {
+  padding: 28px;
+  border: 0 solid var(--t-linea);
+}
+.ed-marco--arriba-izq {
+  border-width: 1px 0 0 1px;
+}
+.ed-marco--arriba-der {
+  border-width: 1px 1px 0 0;
+}
+.ed-marco--abajo-izq {
+  border-width: 0 0 1px 1px;
+}
+.ed-marco--abajo-der {
+  border-width: 0 1px 1px 0;
+}
+
+/* monograma: las iniciales y el & apretados, sobre la misma línea */
+.ed-monograma {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--t-fuente-serif);
+  line-height: 1;
+  letter-spacing: -0.050em;
+}
+.ed-monograma__y {
+  font-size: 0.800em;
+}
