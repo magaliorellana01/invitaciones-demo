@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useAlbum } from '../../../comun/useAlbum.js'
+import { Corona } from '../Adornos.jsx'
 import { Camara } from '../Iconos.jsx'
 import DialogoDemo from './DialogoDemo.jsx'
 import Seccion from './Seccion.jsx'
@@ -35,11 +36,14 @@ export default function Album({ tema, funciones }) {
       </div>
       <h2 className="ed-titulo">{textos.album}</h2>
       <p>{textos.albumTexto}</p>
-      <div className="ed-album__marco">
-        <svg viewBox={qr.viewBox} role="img" aria-label="Código QR del álbum compartido">
-          <rect x="-2" y="-2" width={qr.lado + 4} height={qr.lado + 4} fill="var(--t-blanco)" />
-          <path d={qr.ruta} fill="var(--t-negro)" shapeRendering="crispEdges" />
-        </svg>
+      <div className="ed-album__corona" data-aparece>
+        <Corona />
+        <div className="ed-album__marco">
+          <svg viewBox={qr.viewBox} role="img" aria-label="Código QR del álbum compartido">
+            <rect x="-2" y="-2" width={qr.lado + 4} height={qr.lado + 4} fill="var(--t-blanco)" />
+            <path d={qr.ruta} fill="var(--t-negro)" shapeRendering="crispEdges" />
+          </svg>
+        </div>
       </div>
       <a className="ed-enlace" href={enlace} target="_blank" rel="noopener noreferrer" aria-label="Abrir el álbum compartido (se abre en una pestaña nueva)">
         Abrir el álbum
