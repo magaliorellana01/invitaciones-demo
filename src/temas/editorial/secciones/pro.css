@@ -393,3 +393,141 @@ button.ed-boton:not(.ed-boton--lleno) {
     opacity 700ms ease 150ms,
     transform 900ms cubic-bezier(0.3, 1.6, 0.5, 1) 150ms;
 }
+
+/* ---- adornos de boda en las secciones de Pro ---- */
+/* hospedaje: el divisor ya trae su estilo; la ramita de esquina usa el del marco de Lugar */
+.ed-hospedaje .ed-marco {
+  text-align: left;
+}
+/* mesa: ramitas a los lados del ícono; el número va en un círculo fino con una ramita abajo */
+.ed-mesa__ramitas {
+  gap: 6px;
+  margin-bottom: 14px;
+  color: var(--t-negro);
+  --ed-trazo: 1.9;
+}
+.ed-mesa__ramitas > .ed-deco {
+  width: 76px;
+}
+.ed-mesa__ramitas .ed-icono {
+  margin: 0;
+}
+.ed-s p.ed-mesa__circulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  border: 1px solid var(--t-negro);
+  border-radius: 50%;
+}
+.ed-mesa__circulo b {
+  font-size: 72px;
+  line-height: 1;
+}
+.ed-mesa__circulo .ed-rotulo {
+  margin-bottom: 2px;
+}
+.ed-mesa__marco .ed-mesa__ramita {
+  width: 70px;
+  margin: 16px auto 0;
+  color: var(--t-negro);
+  --ed-trazo: 2.4;
+}
+/* el resultado aparece al buscar, no al llegar a la pantalla: se dibuja solo al montarse */
+.ed-anima .ed-mesa__ramita path {
+  vector-effect: none;
+  stroke-width: var(--ed-trazo);
+  stroke-dasharray: 1 1.050;
+  animation: ed-dibujar 1400ms ease-in-out 300ms both;
+}
+.ed-anima .ed-mesa__circulo {
+  animation: ed-aparecer 700ms ease both;
+}
+@keyframes ed-dibujar {
+  from {
+    stroke-dashoffset: 1.020;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ed-aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+/* álbum: la corona rodea al código QR */
+.ed-album__corona {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 164 / 160;
+  margin: 18px auto 4px;
+  color: var(--t-negro);
+  --ed-trazo: 0.7;
+}
+.ed-album__corona > .ed-deco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ed-album__corona .ed-album__marco {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  translate: -50% -50%;
+}
+
+/* formulario enviado: anillos chicos sobre el agradecimiento */
+.ed-rsvp__anillos {
+  width: 56px;
+  margin: 18px auto 10px;
+  color: var(--t-negro);
+}
+.ed-anima .ed-rsvp__anillos .ed-anillo--izq {
+  animation: ed-juntar-izq 1300ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.ed-anima .ed-rsvp__anillos .ed-anillo--der {
+  animation: ed-juntar-der 1300ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes ed-juntar-izq {
+  from {
+    transform: translateX(-26px);
+  }
+}
+@keyframes ed-juntar-der {
+  from {
+    transform: translateX(26px);
+  }
+}
+
+/* íconos de Pro: después de entrar, un pulso suave y lento */
+.ed-anima.ed-vivos.ed-hospedaje [data-aparece="visto"] .ed-icono,
+.ed-anima.ed-vivos.ed-mesa [data-aparece="visto"] .ed-icono,
+.ed-anima.ed-vivos.ed-album [data-aparece="visto"] .ed-icono,
+.ed-anima.ed-vivos.ed-regalos [data-aparece="visto"] .ed-icono {
+  animation: ed-latido 4200ms ease-in-out 1500ms infinite;
+}
+@keyframes ed-latido {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-anima .ed-mesa__ramita path,
+  .ed-anima .ed-mesa__circulo,
+  .ed-anima .ed-rsvp__anillos .ed-anillo,
+  .ed-anima.ed-vivos .ed-icono {
+    animation: none;
+  }
+}

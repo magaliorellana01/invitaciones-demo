@@ -1,4 +1,4 @@
-import { MarcoAbierto } from '../Adornos.jsx'
+import { DivisorAnillos, MarcoAbierto, RamitaEsquina } from '../Adornos.jsx'
 import { Cama } from '../Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
@@ -7,6 +7,9 @@ export default function Hospedaje({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="ed-hospedaje" funciones={funciones}>
+      <div data-aparece>
+        <DivisorAnillos className="ed-divisor" />
+      </div>
       <div data-aparece>
         <Cama className="ed-icono" />
       </div>
@@ -27,6 +30,7 @@ export default function Hospedaje({ evento, tema, funciones }) {
               </li>
             ))}
           </ul>
+          <RamitaEsquina className="ed-ramita-esquina" />
         </MarcoAbierto>
       </div>
     </Seccion>

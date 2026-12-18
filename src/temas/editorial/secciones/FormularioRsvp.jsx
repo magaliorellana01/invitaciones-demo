@@ -1,4 +1,5 @@
 import { lugaresTexto } from '../../../comun/formato.js'
+import { Anillos } from '../Adornos.jsx'
 import { useCamposRsvp, useFormularioRsvp } from '../../../comun/useFormularioRsvp.js'
 
 // Confirmación del plan Pro (en la demo se guarda en el navegador)
@@ -10,6 +11,7 @@ export default function FormularioRsvp({ evento, tema }) {
     const pedido = guardada.menu && guardada.menu !== 'Ninguno' ? guardada.menu : ''
     return (
       <div className="ed-rsvp ed-rsvp--resumen">
+        {guardada.asiste && <Anillos className="ed-rsvp__anillos" />}
         <p role="status">{enviado && textos.rsvpGracias}</p>
         <p className="ed-rotulo">Tu respuesta</p>
         <p className="ed-rsvp__respuesta">{guardada.asiste ? textos.rsvpSi : textos.rsvpNo}</p>

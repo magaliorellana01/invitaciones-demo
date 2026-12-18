@@ -1,5 +1,5 @@
 import { useMesa } from '../../../comun/useMesa.js'
-import { MarcoAbierto } from '../Adornos.jsx'
+import { MarcoAbierto, Ramita, RamitasPar } from '../Adornos.jsx'
 import { Copas } from '../Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
@@ -12,7 +12,9 @@ export default function Mesa({ evento, tema, funciones }) {
   return (
     <Seccion clase="ed-mesa" funciones={funciones}>
       <div data-aparece>
-        <Copas className="ed-icono" />
+        <RamitasPar className="ed-mesa__ramitas">
+          <Copas className="ed-icono" />
+        </RamitasPar>
       </div>
       <h2 className="ed-titulo">{textos.mesa}</h2>
       <p>{textos.mesaTexto}</p>
@@ -26,9 +28,12 @@ export default function Mesa({ evento, tema, funciones }) {
         {estado === 'mesa' && (
           <MarcoAbierto className="ed-mesa__marco">
             {numero ? (
-              <p>
-                <span className="ed-rotulo">Mesa</span> <b>{numero}</b>
-              </p>
+              <>
+                <p className="ed-mesa__circulo">
+                  <span className="ed-rotulo">Mesa</span> <b>{numero}</b>
+                </p>
+                <Ramita className="ed-ramita ed-mesa__ramita" />
+              </>
             ) : (
               <p>
                 <b className="ed-mesa__nombre">{mesa}</b>
