@@ -1,1 +1,130 @@
-/* Portada de "Celeste arcos": se diseña en las tareas siguientes (ver composicion.js). */
+/* ---- cabecera: foto con base en arco, nombres y fecha (portada y tapa) ---- */
+.ca-cab {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 7;
+  overflow: hidden;
+  background: var(--t-celeste);
+  border-radius: var(--t-base-foto);
+  container-type: inline-size;
+  color: var(--t-blanco);
+  text-align: left;
+}
+.ca-cab__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+/* degradé suave arriba y abajo: el blanco se lee sobre el cielo y sobre el trigal */
+.ca-cab__velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--t-celeste-texto) 74%, transparent),
+    color-mix(in srgb, var(--t-celeste-texto) 70%, transparent) 30%,
+    transparent 58%,
+    transparent 56%,
+    color-mix(in srgb, var(--t-celeste-texto) 88%, transparent)
+  );
+}
+.ca-cab__nombres {
+  position: absolute;
+  top: 4%;
+  right: 0;
+  left: 0;
+  height: 36cqw;
+  font-family: var(--t-fuente-nombres);
+  line-height: 1;
+}
+.ca-cab__nombres > span {
+  position: absolute;
+  white-space: nowrap;
+}
+.ca-cab__a {
+  top: 0;
+  left: 9cqw;
+  font-size: 17cqw;
+}
+.ca-cab__b {
+  top: 14cqw;
+  right: 9cqw;
+  font-size: 17cqw;
+}
+/* el "&" grande y muy transparente, detrás de los nombres */
+.ca-cab__y {
+  top: 4cqw;
+  left: 50%;
+  font-size: 40cqw;
+  opacity: 0.24;
+  translate: -50% 0;
+}
+.ca-cab__fecha {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  white-space: nowrap;
+  translate: -50% 0;
+  font-family: var(--t-fuente-serif);
+  font-size: 8.5cqw;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* ---- portada ---- */
+.ca-portada {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 0 12px;
+  border: 0;
+  background-color: var(--t-blanco);
+  background-image: url("./assets/papel-blanco.webp");
+  background-size: 384px 384px;
+  color: var(--t-celeste-texto);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+.ca-portada:focus-visible {
+  outline: 2px solid var(--t-celeste-texto);
+  outline-offset: -8px;
+}
+/* la foto ocupa el alto disponible (con tope de proporción) y "Tocá para abrir" queda debajo */
+.ca-cab--portada {
+  flex: 0 1 auto;
+  aspect-ratio: auto;
+  height: min(calc(100% - 56px), 175cqw);
+  max-height: calc(100% - 56px);
+}
+.ca-portada {
+  container-type: inline-size;
+}
+.ca-portada__tocar {
+  margin: auto;
+  padding-top: 10px;
+  padding-left: 0.3em;
+  color: var(--t-celeste-texto);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.ca-portada--fundido {
+  opacity: 0;
+  outline: none;
+  transition: opacity var(--ca-fundido) ease;
+}
+/* con movimiento reducido el fundido se mantiene (el estilo global anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  .ca-portada--fundido {
+    transition-duration: var(--ca-fundido) !important;
+  }
+}

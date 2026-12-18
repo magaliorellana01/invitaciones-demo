@@ -17,8 +17,9 @@
 
   /* formas */
   --t-arco: 999px; /* radio del arco de los paneles (se redondea hasta la mitad del ancho) */
-  --t-base-foto: 50% 50% 0 0 / 38% 38% 0 0; /* base redondeada de la foto de la portada; se ajusta al diseñar la portada */
-  --t-feston: 14px; /* diámetro de cada semicírculo del borde festoneado */
+  --t-base-foto: 0 0 50% 50% / 0 0 20% 20%; /* base de la foto de la portada y la tapa: arco grande abajo */
+  --t-arco-alto: 84px; /* alto del arco de los paneles celestes */
+  --t-feston: 22px; /* diámetro de cada semicírculo del borde festoneado */
 
   /* nombres que usan el contenedor y la capa de la portada */
   --t-fondo: var(--t-blanco);
@@ -32,4 +33,11 @@
   font-family: var(--t-fuente-texto);
   font-weight: 400;
   color: var(--t-celeste-texto);
+}
+
+/* papel blanco sutil debajo de todo */
+[data-tema="celeste-arcos"] .invitacion {
+  background-color: var(--t-blanco);
+  background-image: url("./assets/papel-blanco.webp");
+  background-size: 384px 384px;
 }

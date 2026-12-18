@@ -1,2 +1,322 @@
-/* Estilos comunes de las secciones de "Celeste arcos". Todo va dentro de [data-tema="celeste-arcos"] o con prefijo ca-.
-   Todavía vacío: la tarjeta se construye en las tareas siguientes. */
+/* Estilos de las secciones de "Celeste arcos": blanco y celeste, caligrafía, arcos y festones */
+.ca-tapa,
+.ca-panel,
+.ca-lugar,
+.ca-dresscode,
+.ca-cierre,
+.ca-pie,
+.ca-s {
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--t-celeste-texto);
+}
+:where(.ca-tapa, .ca-panel, .ca-lugar, .ca-dresscode, .ca-cierre, .ca-pie, .ca-s) :where(p, h1, h2) {
+  margin: 0;
+}
+.ca-solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* títulos en caligrafía: en los paneles celestes van en el azul oscuro del texto; sobre blanco, en el azul de título (desde 24 px) */
+.ca-caligrafia {
+  font-family: var(--t-fuente-nombres);
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.ca-caligrafia--titulo {
+  color: var(--t-azul-titulo);
+  font-size: 40px;
+}
+.ca-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  min-height: 44px;
+  padding: 10px 28px;
+  border: 1px solid var(--t-celeste);
+  border-radius: 999px;
+  background: var(--t-celeste);
+  color: var(--t-celeste-texto);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.ca-boton--borde {
+  border-color: var(--t-celeste-texto);
+  background: transparent;
+}
+.ca-boton:focus-visible,
+.ca-copiar:focus-visible {
+  outline: 2px solid var(--t-celeste-texto);
+  outline-offset: 3px;
+}
+
+/* ---- paneles celestes con arco arriba ---- */
+.ca-panel {
+  position: relative;
+  margin-top: 14px;
+  padding: calc(var(--t-arco-alto) * 0.7) 30px 0;
+  overflow: hidden;
+  background-color: var(--t-celeste);
+  background-image: url("../assets/papel-celeste.webp");
+  background-size: 384px 384px;
+  border-radius: 50% 50% 0 0 / var(--t-arco-alto) var(--t-arco-alto) 0 0;
+}
+.ca-tapa {
+  position: relative;
+}
+
+/* ---- bienvenida ---- */
+.ca-bienvenida__texto {
+  max-width: 290px;
+  margin: 12px auto 22px !important;
+}
+.ca-cal {
+  max-width: 320px;
+  margin: 0 auto;
+}
+.ca-cal__cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.ca-cal__mes {
+  font-family: var(--t-fuente-nombres);
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.ca-cal__anio {
+  font-family: var(--t-fuente-serif);
+  font-size: 26px;
+  font-weight: 500;
+}
+.ca-cal__dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-cal__semana {
+  font-family: var(--t-fuente-nombres);
+  font-size: 18px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+.ca-cal__dia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  font-family: var(--t-fuente-serif);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.ca-cal__dia--marcado {
+  border: 1px solid var(--t-celeste-texto);
+  border-radius: 50%;
+}
+/* las manos van pegadas al final del panel; el fondo blanco se funde con el celeste */
+.ca-manos {
+  display: block;
+  width: calc(100% + 60px);
+  max-width: none;
+  height: auto;
+  margin: 10px -30px 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ---- lugar ---- */
+.ca-lugar {
+  position: relative;
+  padding-bottom: 32px;
+}
+.ca-lugar__foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  object-fit: cover;
+  object-position: 50% 75%;
+}
+.ca-lugar__tarjeta {
+  position: relative;
+  margin: -64px 20px 0;
+  padding: 26px 24px 30px;
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+}
+.ca-lugar__bloque + .ca-lugar__bloque {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--t-celeste) 80%, transparent);
+}
+.ca-lugar__hora {
+  margin-top: 2px !important;
+  font-family: var(--t-fuente-serif);
+  font-size: 20px;
+  font-weight: 500;
+}
+.ca-lugar__nombre {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ca-lugar__direccion {
+  margin-bottom: 18px !important;
+}
+
+/* ---- dress code ---- */
+.ca-dresscode__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ca-dresscode__cuerpo {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 26px 20px 34px;
+}
+.ca-dresscode__cuerpo > p {
+  margin-top: 6px !important;
+}
+.ca-colores {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ca-colores li {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+/* ---- deseos y glorieta ---- */
+.ca-deseos {
+  margin-top: 0;
+  padding-bottom: 34px;
+}
+.ca-deseos > p {
+  max-width: 290px;
+  margin: 12px auto 0 !important;
+}
+.ca-deseos__dato {
+  margin-top: 14px;
+}
+.ca-deseos__nombre {
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ca-deseos > .ca-deseos__pedido {
+  margin-top: 20px !important;
+}
+.ca-copiar {
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 6px 22px;
+  border: 1px solid var(--t-celeste-texto);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-celeste-texto);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ca-glorieta {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* ---- cierre: marco festoneado celeste con el interior blanco ---- */
+.ca-cierre {
+  padding: 0 14px;
+}
+.ca-cierre__marco {
+  --ca-r: var(--t-feston);
+  position: relative;
+  padding: calc(var(--ca-r) + 12px);
+  background-color: var(--t-celeste);
+  background-image: url("../assets/papel-celeste.webp");
+  background-size: 384px 384px;
+  /* festón: una fila de semicírculos en cada borde, más el centro liso */
+  -webkit-mask:
+    linear-gradient(black, black) center / calc(100% - var(--ca-r)) calc(100% - var(--ca-r)) no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 100% / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) no-repeat round,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 100% 0 / var(--ca-r) var(--ca-r) no-repeat round;
+  mask:
+    linear-gradient(black, black) center / calc(100% - var(--ca-r)) calc(100% - var(--ca-r)) no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 100% / var(--ca-r) var(--ca-r) round no-repeat,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 0 0 / var(--ca-r) var(--ca-r) no-repeat round,
+    radial-gradient(circle closest-side, black 97%, transparent 100%) 100% 0 / var(--ca-r) var(--ca-r) no-repeat round;
+}
+.ca-cierre__interior {
+  padding: 34px 20px 32px;
+  border-radius: 6px;
+  background-color: var(--t-blanco);
+  background-image: url("../assets/papel-blanco.webp");
+  background-size: 384px 384px;
+}
+.ca-cierre__texto {
+  max-width: 240px;
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+.ca-cierre__fecha {
+  margin: 10px 0 !important;
+  color: var(--t-azul-titulo);
+  font-family: var(--t-fuente-serif);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.ca-cierre__aviso {
+  margin: 18px 0 14px !important;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ca-cierre__botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ca-pie {
+  padding: 22px 0 28px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+/* ---- secciones de Premium y Pro todavía sin diseño ---- */
+.ca-marcador {
+  padding: 64px 32px;
+}

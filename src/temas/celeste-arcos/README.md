@@ -6,8 +6,7 @@ Tarjeta de casamiento (categoría `casamiento`). Referencia: `docs/referencia/ce
 festoneado sobre un fondo blanco; nombres y títulos en caligrafía (Great Vibes); fecha, calendario y horas en Cormorant
 Garamond; textos en Montserrat.
 
-**Estado:** solo la base. `tema.js` está completo pero todas las secciones son `Pendiente` (no muestran nada) y el tema
-**todavía no está registrado** en `src/temas/index.js`. La estructura por plan está en `composicion.js`.
+**Estado:** Estándar hecho y registrado en `src/temas/index.js`. Premium y Pro: las secciones propias (`CuentaRegresiva`, `Programa`, `Historia`, `Hospedaje`, `Mesa`, `Album`) son marcadores con solo el título. La estructura por plan está en `composicion.js`.
 
 ## Estructura
 
