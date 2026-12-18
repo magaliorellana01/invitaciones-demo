@@ -25,7 +25,7 @@ export default function Seccion({ clase, funciones, id, children }) {
   useAparecer(raiz, animar && cerca)
 
   return (
-    <section className={`ed-s ${clase}${animar ? ' ed-anima' : ''}`} id={id} ref={raiz}>
+    <section className={`ed-s ${clase}${animar ? ' ed-anima' : ''}${funciones?.iconosAnimados ? ' ed-vivos' : ''}`} id={id} ref={raiz}>
       {children}
     </section>
   )

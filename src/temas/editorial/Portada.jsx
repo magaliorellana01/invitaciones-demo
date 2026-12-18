@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import Cabecera from './Cabecera.jsx'
-import { APERTURA_ANIMADA, APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_ANIMADA, APERTURA_INVITADO, APERTURA_SIMPLE } from './composicion.js'
 import Obturador from './Obturador.jsx'
 import './Portada.css'
 
@@ -10,10 +10,35 @@ import './Portada.css'
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
 // duración (--ed-x) de cada etapa de la animada
-const VARIABLES_ANIMADA = Object.fromEntries(Object.entries(APERTURA_ANIMADA).map(([etapa, ms]) => [`--ed-${etapa}`, `${ms}ms`]))
+const variables = (tiempos) => Object.fromEntries(Object.entries(tiempos).map(([etapa, ms]) => [`--ed-${etapa}`, `${ms}ms`]))
 
-export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+// "Para {nombre}" letra por letra. Cada palabra va entera, para que un nombre largo corte bien.
+function Para({ texto }) {
+  const total = texto.length
+  const desde = (palabra, palabras) => palabras.slice(0, palabra).join(' ').length + (palabra ? 1 : 0)
+
+  return (
+    <span className="ed-para" aria-hidden="true">
+      {texto.split(' ').map((palabra, i, palabras) => (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span>
+            {[...palabra].map((letra, k) => (
+              <i key={k} style={{ '--ed-letra': (desde(i, palabras) + k) / total }}>
+                {letra}
+              </i>
+            ))}
+          </span>
+        </Fragment>
+      ))}
+    </span>
+  )
+}
+
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto, invitado }) {
   const animada = Boolean(funciones?.portadaAnimada)
+  const para = animada && invitado ? tema.textos.para.replace('{nombre}', invitado.nombre) : null
+  const tiempos = para ? { ...APERTURA_ANIMADA, ...APERTURA_INVITADO } : APERTURA_ANIMADA
   const [apertura, setApertura] = useState(null) // null | 'fundido' | 'obturador'
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
@@ -29,7 +54,7 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     onGesto?.() // dentro del gesto: acá arranca la música
     const conObturador = animada && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setApertura(conObturador ? 'obturador' : 'fundido')
-    timer.current = setTimeout(onAbierta, conObturador ? APERTURA_ANIMADA.fundidoDesde + APERTURA_ANIMADA.fundido : APERTURA_SIMPLE.fundido)
+    timer.current = setTimeout(onAbierta, conObturador ? tiempos.fundidoDesde + tiempos.fundido : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -49,8 +74,8 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
     <button
       type="button"
       className={`ed-portada${animada ? ' ed-portada--animada' : ''}${apertura ? ` ed-portada--${apertura}` : ''}`}
-      style={{ ...(animada && VARIABLES_ANIMADA), '--ed-simple': `${APERTURA_SIMPLE.fundido}ms` }}
-      aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
+      style={{ ...(animada && variables(tiempos)), '--ed-simple': `${APERTURA_SIMPLE.fundido}ms` }}
+      aria-label={`${textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}${para ? `. ${para}` : ''}`}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
@@ -58,7 +83,10 @@ export default function Portada({ evento, tema, funciones, onAbierta, onGesto })
       {animada ? (
         <>
           <Cabecera evento={evento} tema={tema} letras className="ed-tapa" />
+          {para && <Para texto={para} />}
           <Obturador />
+          {/* con movimiento reducido no hay escritura: el nombre se lee antes de tocar */}
+          {para && <span className="ed-para-quieto">{para}</span>}
           <span className="ed-destello" aria-hidden="true" />
           <span className="ed-portada__tocar">{textos.tocar}</span>
         </>

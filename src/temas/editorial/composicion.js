@@ -17,3 +17,6 @@ export const APERTURA_ANIMADA = {
   fundidoDesde: 2700,
   fundido: 300,
 }
+
+// Pro con ?i= válido: después de enfocarse la foto se escribe "Para {nombre}" y recién ahí se retira (~3,5 s)
+export const APERTURA_INVITADO = { escribirDesde: 2000, escribir: 1100, fundidoDesde: 3200 }

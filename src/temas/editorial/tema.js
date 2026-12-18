@@ -4,9 +4,7 @@ import './tema.css'
 import './Cabecera.css'
 import './secciones/base.css'
 import './secciones/premium.css'
-
-// Diseñadas la Estándar y la Premium. Las secciones propias de Pro son solo el título (secciones/Pendientes.jsx).
-const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
+import './secciones/pro.css'
 
 // Imágenes del tema (ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -49,10 +47,10 @@ const tema = {
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
-    hospedaje: pendiente('Hospedaje'),
-    mesa: pendiente('Mesa'),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
-    album: pendiente('Album'),
+    album: lazy(() => import('./secciones/Album.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
   },
   assets: {
@@ -72,6 +70,10 @@ const tema = {
     // Portada, solo Pro con ?i= válido
     para: 'Para {nombre}',
     bienvenida: '¡Queridos familiares y amigos!',
+    // Solo Pro con ?i= válido
+    hola: '¡Hola, {nombre}!',
+    reserva: 'Reservamos {lugares} para vos.',
+    reservaGrupal: 'Reservamos {lugares} para ustedes.',
     bienvenidaGrupal: '¡Queridos!',
     bienvenidaTexto: 'Te invitamos a compartir la alegría de un día muy especial para nosotros y a ser parte del comienzo de nuestra historia como familia.',
     bienvenidaTextoGrupal: 'Los invitamos a compartir la alegría de un día muy especial para nosotros y a ser parte del comienzo de nuestra historia como familia.',

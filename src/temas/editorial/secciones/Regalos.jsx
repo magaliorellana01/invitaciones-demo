@@ -1,6 +1,9 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
+import { Regalo } from '../Iconos.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
+import Seccion from './Seccion.jsx'
 
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos } = tema
   const datos = [
@@ -9,10 +12,21 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <section className="ed-s ed-regalos">
+    <Seccion clase="ed-regalos" funciones={funciones}>
+      {funciones?.iconosAnimados && (
+        <div data-aparece>
+          <Regalo className="ed-icono" />
+        </div>
+      )}
       <h2 className="ed-regalos__titulo">{textos.regalos}</h2>
       <p>{textos.regaloTexto}</p>
       <p>{textos.regaloCierre}</p>
+      {funciones?.regaloDinero && (
+        <>
+          <RegaloDinero evento={evento} texto={textos.regaloDinero} />
+          <p className="ed-regalos__transferencia">{textos.transferencia}</p>
+        </>
+      )}
       {datos.map(([nombre, valor]) => (
         <div key={nombre} className="ed-regalos__dato">
           <p className="ed-regalos__nombre">{nombre}</p>
@@ -27,6 +41,6 @@ export default function Regalos({ evento, tema }) {
       <span className="ed-solo-lector" role="status">
         {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
       </span>
-    </section>
+    </Seccion>
   )
 }

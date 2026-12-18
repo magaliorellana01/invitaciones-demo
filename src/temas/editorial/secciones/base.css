@@ -151,6 +151,9 @@
   background: var(--t-negro);
   color: var(--t-blanco);
 }
+.ed-regalos .ed-icono {
+  color: var(--t-blanco);
+}
 .ed-regalos__titulo {
   margin: 0 0 20px;
   padding-left: 0.18em;
