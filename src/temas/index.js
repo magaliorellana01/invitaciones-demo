@@ -3,6 +3,7 @@ import cisnesLago from './cisnes-lago/tema.js'
 import jardinNoche from './jardin-noche/tema.js'
 import atardecer from './atardecer/tema.js'
 import vinoLino from './vino-lino/tema.js'
+import editorial from './editorial/tema.js'
 
 export const categorias = {
   casamiento: 'Casamiento',
@@ -17,6 +18,7 @@ export const temas = {
   'jardin-noche': jardinNoche,
   atardecer,
   'vino-lino': vinoLino,
+  editorial,
 }
 
 export const temasDeCategoria = (categoria) =>
