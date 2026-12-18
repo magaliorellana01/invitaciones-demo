@@ -168,58 +168,91 @@
   background: linear-gradient(to left, color-mix(in srgb, var(--t-metal-sombra) 75%, transparent), transparent);
 }
 
-/* monograma en foil: cada hoja lleva su mitad (el svg mide el ancho de la portada) */
-.ed-foil {
+/* las alianzas: una sola imagen entera, por encima de las hojas y centrada sobre la unión */
+.ed-anillos {
+  --ed-anillos-ancho: min(60cqw, 300px, 38svh);
   position: absolute;
   top: 50%;
-  width: 200%;
-  max-width: none;
-  height: auto;
-  translate: 0 -54%;
-  overflow: hidden;
+  left: 50%;
+  width: var(--ed-anillos-ancho);
+  aspect-ratio: 557 / 570;
+  translate: -50% -52%;
+  pointer-events: none;
 }
-.ed-hoja--izq .ed-foil {
-  left: 0;
+.ed-anillos__lienzo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease; /* aparecen recién cuando las imágenes están decodificadas */
 }
-.ed-hoja--der .ed-foil {
-  left: -100%;
+.ed-anillos--listos .ed-anillos__lienzo {
+  opacity: 1;
 }
-.ed-foil text {
-  font-family: var(--t-fuente-serif);
-  font-size: 33px;
-  font-weight: 400;
-  letter-spacing: -1px;
+/* un halo muy suave de luz detrás, para separarlas del papel negro */
+.ed-anillos__halo {
+  position: absolute;
+  inset: -45%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--t-metal-blanco) 38%, transparent) 0%, color-mix(in srgb, var(--t-metal-blanco) 15%, transparent) 36%, transparent 66%);
 }
-.ed-foil__luz {
-  fill: var(--t-metal-blanco);
-  opacity: 0.55;
+.ed-anillos img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
-.ed-foil__sombra {
-  fill: var(--t-metal-sombra);
+/* sombra de contacto: negra, corrida abajo a la derecha; se achica cuando los anillos suben */
+.ed-anillos__sombra {
+  position: absolute;
+  inset: 0;
+  translate: 3.500% 5%;
+  animation: ed-sombra-flota 5000ms ease-in-out infinite alternate;
+}
+.ed-anillos__sombra img {
+  filter: brightness(0);
   opacity: 0.9;
+  /* la imagen llega cortada en los bordes: se desvanece hacia ellos para que no se vea el rectángulo */
+  -webkit-mask: radial-gradient(closest-side, black 62%, transparent 100%);
+  mask: radial-gradient(closest-side, black 62%, transparent 100%);
 }
-.ed-foil__s1 {
-  stop-color: var(--t-metal-claro);
+.ed-anillos__flota {
+  position: absolute;
+  inset: 0;
+  animation: ed-flotar 5000ms ease-in-out infinite alternate;
 }
-.ed-foil__s2 {
-  stop-color: var(--t-metal-blanco);
+.ed-anillos__brillo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: url("./assets/anillos.webp") center / 100% 100% no-repeat;
+  mask: url("./assets/anillos.webp") center / 100% 100% no-repeat;
 }
-.ed-foil__s3 {
-  stop-color: var(--t-metal-medio);
-}
-.ed-foil__b0,
-.ed-cabecera__b0 {
-  stop-color: var(--t-metal-blanco);
-  stop-opacity: 0;
-}
-.ed-foil__b1,
-.ed-cabecera__b1 {
-  stop-color: var(--t-metal-blanco);
-  stop-opacity: 0.95;
-}
-/* brillo que lo barre de izquierda a derecha cada ~4 s: se mueve la banda (transform), el recorte lo hacen las letras */
-.ed-foil__brillo {
+/* banda de luz diagonal: se mueve la banda (transform) y la máscara la deja solo sobre el metal */
+.ed-anillos__brillo::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -50%;
+  width: 40%;
+  background: linear-gradient(105deg, transparent 20%, color-mix(in srgb, var(--t-metal-blanco) 90%, transparent) 50%, transparent 80%);
   animation: ed-barrer-lento 4200ms ease-in-out 1200ms infinite;
+}
+@keyframes ed-flotar {
+  from {
+    transform: translateY(6px) rotate(-1.200deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(1.200deg);
+  }
+}
+@keyframes ed-sombra-flota {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.94);
+    opacity: 0.7;
+  }
 }
 @keyframes ed-barrer-lento {
   0% {
@@ -227,7 +260,7 @@
   }
   30%,
   100% {
-    transform: translateX(170px);
+    transform: translateX(450%);
   }
 }
 @keyframes ed-barrer {
@@ -235,8 +268,22 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(170px);
+    transform: translateX(450%);
   }
+}
+@keyframes ed-acercar {
+  to {
+    opacity: 0;
+    transform: translateY(-4%) scale(1.12);
+  }
+}
+.ed-cabecera__b0 {
+  stop-color: var(--t-metal-blanco);
+  stop-opacity: 0;
+}
+.ed-cabecera__b1 {
+  stop-color: var(--t-metal-blanco);
+  stop-opacity: 0.95;
 }
 
 .ed-destello {
@@ -295,8 +342,13 @@
   outline: none;
   transition: opacity var(--ed-fundido) ease var(--ed-fundidoDesde);
 }
-.ed-portada--abriendo .ed-foil__brillo {
+.ed-portada--abriendo .ed-anillos__brillo::after {
   animation: ed-barrer var(--ed-brilloRapido) ease-in-out both;
+}
+/* los anillos suben un poco y se desvanecen, acercándose a cámara, mientras se abren las hojas */
+.ed-portada--abriendo .ed-anillos {
+  will-change: transform, opacity;
+  animation: ed-acercar calc(var(--ed-hojas) * 0.7) ease-in var(--ed-hojasDesde) both;
 }
 .ed-portada--abriendo .ed-destello {
   animation: ed-destellar var(--ed-destello) ease-out var(--ed-destelloDesde);
@@ -426,9 +478,14 @@
 }
 /* con movimiento reducido no hay barridos ni latidos: solo el fundido */
 @media (prefers-reduced-motion: reduce) {
-  .ed-foil__brillo,
+  .ed-anillos__flota,
+  .ed-anillos__sombra,
+  .ed-anillos__brillo::after,
   .ed-portada--animada .ed-portada__tocar {
     animation: none;
+  }
+  .ed-anillos__brillo {
+    display: none;
   }
 }
 
