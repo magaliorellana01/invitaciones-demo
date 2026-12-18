@@ -244,12 +244,28 @@
   gap: 8px;
 }
 .az-fecha__lado {
+  position: relative;
   flex: 1;
   padding: 4px 0;
-  border-block: 1px solid var(--t-texto);
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+/* las dos líneas finas de cada lado (arriba y abajo); en Premium se dibujan solas */
+.az-fecha__lado::before,
+.az-fecha__lado::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--t-texto);
+}
+.az-fecha__lado::before {
+  top: 0;
+}
+.az-fecha__lado::after {
+  bottom: 0;
 }
 .az-fecha__dia {
   padding: 0 8px;
@@ -280,6 +296,19 @@
   margin-bottom: 18px;
   font-style: italic;
   letter-spacing: 0.04em;
+}
+
+/* los botones de ubicación y calendario van uno debajo del otro */
+.az-lugar__botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.az-boton--borde {
+  border: 1px solid var(--t-pizarra);
+  background: transparent;
+  color: var(--t-pizarra);
 }
 
 /* ---- vestimenta ---- */

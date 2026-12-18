@@ -1,7 +1,8 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { Regalo } from '../Adornos.jsx'
+import Seccion from './Seccion.jsx'
 
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
   const datos = [
@@ -10,7 +11,7 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <section className="az-s az-regalos">
+    <Seccion clase="az-regalos" funciones={funciones}>
       <Regalo className="az-icono" />
       <h2 className="az-titulo">{textos.regalos}</h2>
       <p className="az-chico az-regalos__texto">{evento.fraseRegalos}</p>
@@ -28,7 +29,7 @@ export default function Regalos({ evento, tema }) {
       <span className="az-solo-lector" role="status">
         {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
       </span>
-      {assets.ramito && <img className="az-ramito" src={assets.ramito} alt="" width="520" height="240" loading="lazy" decoding="async" />}
-    </section>
+      {assets.ramito && <img className="az-ramito az-ramo" data-aparece src={assets.ramito} alt="" width="520" height="240" loading="lazy" decoding="async" />}
+    </Seccion>
   )
 }

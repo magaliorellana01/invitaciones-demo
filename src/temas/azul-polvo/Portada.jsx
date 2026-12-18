@@ -2,18 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import { Monograma } from './Adornos.jsx'
 import './Portada.css'
 
-// Portada simple: papel blanco con el ramo en la esquina y el arreglo abajo, el monograma en el centro.
-// Al tocar, Enter, Espacio o deslizar se funde (600 ms, también con prefers-reduced-motion).
+// Portada: papel blanco con el monograma en el centro.
+// - Estándar: ramo en la esquina y arreglo abajo; al tocar, Enter, Espacio o deslizar se funde (600 ms).
+// - Premium (funciones.portadaAnimada) "Las flores despiertan": arranca sin ramos y, al abrir (~3,2 s),
+//   una acuarela celeste se expande desde el centro, los ramos florecen desde sus bordes y todo se funde
+//   hacia la invitación. Con movimiento reducido: fundido simple de 600 ms.
 const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 const FUNDIDO = 600
+const DURACION_ANIMADA = 3200
 
-export default function Portada({ evento, tema, onAbierta, onGesto }) {
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
   const [abriendo, setAbriendo] = useState(false)
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
   const timer = useRef(0)
   const { textos, assets } = tema
   const [a, b] = evento.nombres
+  const animada = Boolean(funciones?.portadaAnimada)
+  const reducido = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
@@ -22,7 +28,7 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     yaTocada.current = true
     onGesto?.()
     setAbriendo(true)
-    timer.current = setTimeout(onAbierta, FUNDIDO)
+    timer.current = setTimeout(onAbierta, animada && !reducido() ? DURACION_ANIMADA : FUNDIDO)
   }
 
   const alEmpezarToque = (e) => {
@@ -33,26 +39,44 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     inicio.current = null
     if (!desde) return
     const hasta = e.changedTouches[0]
-    if (Math.hypot(hasta.clientX - desde.clientX, hasta.clientY - desde.clientY) > SALTO_DESLIZAR) abrir()
+    const dx = hasta.clientX - desde.clientX
+    const dy = hasta.clientY - desde.clientY
+    if (animada) {
+      // la portada animada pide deslizar hacia arriba
+      if (-dy > SALTO_DESLIZAR && -dy > Math.abs(dx)) abrir()
+    } else if (Math.hypot(dx, dy) > SALTO_DESLIZAR) abrir()
   }
+
+  const clases = ['az-portada', animada && 'az-portada--animada', abriendo && 'az-portada--abriendo', abriendo && !animada && 'az-portada--fundido']
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <button
       type="button"
-      className={`az-portada${abriendo ? ' az-portada--fundido' : ''}`}
+      className={clases}
       style={{ '--az-fundido': `${FUNDIDO}ms` }}
       aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
     >
-      {assets.ramoEsquina && <img className="az-portada__esquina" src={assets.ramoEsquina} alt="" width="680" height="787" />}
+      {animada && assets.acuarelaCeleste && (
+        <img className="az-portada__tinta" src={assets.acuarelaCeleste} alt="" width="1080" height="760" />
+      )}
+      {assets.ramoEsquina && <img className="az-portada__esquina az-portada__ramo" src={assets.ramoEsquina} alt="" width="680" height="787" />}
+      {animada && assets.ramoNombresDer && (
+        <img className="az-portada__der az-portada__ramo" src={assets.ramoNombresDer} alt="" width="560" height="1732" />
+      )}
+      {animada && assets.ramoNombresIzq && (
+        <img className="az-portada__izq az-portada__ramo" src={assets.ramoNombresIzq} alt="" width="640" height="692" />
+      )}
       <span className="az-portada__centro">
         <Monograma iniciales={evento.iniciales} />
         <span className="az-portada__nos">{textos.nosCasamos}</span>
         <span className="az-portada__tocar">{textos.tocar}</span>
       </span>
-      {assets.ramoPie && <img className="az-portada__pie" src={assets.ramoPie} alt="" width="1100" height="360" />}
+      {assets.ramoPie && <img className="az-portada__pie az-portada__ramo" src={assets.ramoPie} alt="" width="1100" height="360" />}
     </button>
   )
 }

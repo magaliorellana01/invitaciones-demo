@@ -1,11 +1,12 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import { Whatsapp } from '../Adornos.jsx'
+import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
 // Confirmación por WhatsApp, aviso, agradecimiento y pie. (El formulario de Pro todavía no está diseñado en este tema.)
-export default function Confirmacion({ evento, tema }) {
+export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const [a, b] = evento.nombres
   const pareja = `${a} y ${b}`
@@ -14,7 +15,7 @@ export default function Confirmacion({ evento, tema }) {
 
   return (
     <>
-      <section className="az-s az-confirmacion" id="az-confirmacion">
+      <Seccion clase="az-confirmacion" id="az-confirmacion" funciones={funciones}>
         <Whatsapp className="az-icono" />
         <h2 className="az-titulo">{textos.confirmacion}</h2>
         <p className="az-chico">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
@@ -26,18 +27,18 @@ export default function Confirmacion({ evento, tema }) {
             {textos.noPodemos}
           </a>
         </div>
-      </section>
+      </Seccion>
 
-      <section className="az-s az-cierre">
+      <Seccion clase="az-cierre" funciones={funciones}>
         <p className="az-chico">{evento.aviso ?? textos.aviso}</p>
         <p className="az-chico az-cierre__esperamos">{textos.esperamos}</p>
         <p className="az-cierre__gracias">{textos.gracias}</p>
-      </section>
+      </Seccion>
 
-      <footer className="az-pie">
-        {assets.ramoPie && <img className="az-pie__ramo" src={assets.ramoPie} alt="" width="1100" height="360" loading="lazy" decoding="async" />}
+      <Seccion como="footer" base="" clase="az-pie" funciones={funciones}>
+        {assets.ramoPie && <img className="az-pie__ramo az-ramo" data-aparece src={assets.ramoPie} alt="" width="1100" height="360" loading="lazy" decoding="async" />}
         <p className="az-pie__marca">{textos.pie}</p>
-      </footer>
+      </Seccion>
     </>
   )
 }
