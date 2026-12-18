@@ -1,0 +1,27 @@
+[data-tema="editorial"] {
+  --t-blanco: #ffffff;
+  --t-negro: #111111;
+  --t-texto: #2b2b2b;
+  --t-texto-suave: #5f5f5f;
+  --t-linea: #111111;
+  /* solo para números grandes decorativos (el último dígito de la cuenta regresiva) */
+  --t-gris-deco: #949494;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-blanco);
+  --t-fondo-2: var(--t-blanco);
+
+  /* Paleta del dress code: crema, chocolate, negro */
+  --t-paleta-1: #f6e7cf;
+  --t-paleta-2: #6b4a22;
+  --t-paleta-3: #111111;
+
+  --t-fuente-nombres: "Italiana", Georgia, serif;
+  --t-fuente-serif: "Bodoni Moda", Georgia, serif;
+  --t-fuente-texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --t-fuente-invitado: "Courier Prime", "Courier New", monospace;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 300;
+  color: var(--t-texto);
+}
