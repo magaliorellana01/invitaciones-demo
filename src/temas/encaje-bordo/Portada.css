@@ -1,1 +1,100 @@
-/* Portada de "Encaje bordó": se diseña en las tareas siguientes (ver composicion.js). */
+/* Portada simple de "Encaje bordó": sobre bordó cerrado con lacre y monograma, sobre papel crema. */
+.eb-portada {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9cqw;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 0 12px;
+  border: 0;
+  background-color: var(--t-crema);
+  background-image: url("./assets/papel-crema.webp");
+  background-size: 384px 384px;
+  color: var(--t-texto-bordo);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+.eb-portada:focus-visible {
+  outline: 2px solid var(--t-bordo);
+  outline-offset: -8px;
+}
+.eb-sobre {
+  position: relative;
+  display: block;
+  width: 74cqw;
+  aspect-ratio: 10 / 7;
+  background-color: var(--t-bordo);
+  background-image: url("./assets/damasco-bordo.webp");
+  background-size: 128px 128px;
+  border-radius: var(--t-radio);
+  box-shadow: var(--t-sombra-objeto);
+  color: var(--t-texto-claro);
+}
+/* solapa y pliegues: filetes finos crema */
+.eb-sobre__lineas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: color-mix(in srgb, var(--t-crema) 55%, transparent);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+.eb-sobre__lineas path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+}
+.eb-sobre__monograma {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  font-family: var(--t-fuente-nombres);
+  font-size: 11cqw;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.eb-sobre__monograma i {
+  padding: 0 0.15em;
+  font-size: 0.7em;
+  font-style: normal;
+}
+/* el lacre cae sobre la punta de la solapa */
+.eb-sobre__lacre {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 17cqw;
+  height: auto;
+  transform: translateX(-50%);
+  filter: var(--t-sombra-recorte);
+}
+.eb-portada__tocar {
+  padding-left: 0.3em;
+  color: var(--t-texto-bordo);
+  font-family: var(--t-fuente-serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.eb-portada--fundido {
+  opacity: 0;
+  outline: none;
+  transition: opacity var(--eb-fundido) ease;
+}
+/* con movimiento reducido el fundido se mantiene (el estilo global anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  .eb-portada--fundido {
+    transition-duration: var(--eb-fundido) !important;
+  }
+}

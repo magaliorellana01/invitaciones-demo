@@ -7,58 +7,66 @@
 // y disco. Las secciones van sobre seda bordó/crema o sobre crema, con tarjetas y filetes de plata.
 
 // ---- COLLAGE DE LA TAPA ----
-// Posiciones medidas sobre la columna izquierda de la referencia (aprox. 370 px de ancho). TODO en % del ANCHO del collage
-// (también y, para que no dependa del alto): x e y = esquina superior izquierda, ancho = ancho del objeto, rot = grados,
-// z = capa. El collage completo mide ~353 % de su ancho de alto (a 390 px: ~1380 px). Son valores de partida: se afinan
-// cuando estén los assets reales (los números son estimados de la imagen).
+// La tapa es simple: solo sobre con foto y calas, la tarjeta de nombres con el lacre, y la tarjeta de fecha. Posiciones en % del
+// ANCHO del collage (también y, para que no dependa del alto): x e y = esquina superior izquierda, ancho = ancho del objeto,
+// rot = grados, z = capa. Los demás objetos (marco ovalado, tira de fotos, relicario, cisnes, corazón y sobre RSVP)
+// no están en la tapa: son adornos sin texto en el borde de cada sección (ver ADORNOS).
 export const COLLAGE = {
-  sobreFoto: { x: 21, y: 1, ancho: 58, rot: 0, z: 2 }, // sobre bordó con la foto de la pareja y el monograma
-  calasArriba: { x: 5, y: 38, ancho: 30, rot: 0, z: 3 }, // asset "calas", sobre el borde izquierdo del sobre
-  tarjetaNombres: { x: 5, y: 71, ancho: 41, rot: 0, z: 2 }, // bordó con damasco: "Te invitamos a la boda de" + nombres en Pinyon
-  marcoOvalo: { x: 43, y: 59, ancho: 51, rot: 2, z: 3 }, // encaje ovalado; "foto-corriendo" (B/N) va dentro, recortada al óvalo
-  fotoEnMarco: { x: 12, y: 11, ancho: 76 }, // % del ancho del marco: ventana ovalada de la foto
-  tarjetaFecha: { x: 54, y: 117, ancho: 41, rot: 0, z: 2 }, // bordó con esquinas recortadas: fecha en Pinyon + hora y lugar
-  relicario: { x: 1, y: 134, ancho: 51, rot: -2, z: 3 }, // con el moño bordó
-  lacre: { x: 36, y: 168, ancho: 16, rot: 0, z: 4 }, // sello de cera, sobre el borde del relicario / la tira
-  tiraFotos: { x: 5, y: 182, ancho: 32, rot: -3, z: 2 },
-  sobreRsvp: { x: 29, y: 186, ancho: 64, rot: 0, z: 3 }, // sobre sobre la bandeja de plata, "Rsvp"
-  cisnes: { x: 0, y: 264, ancho: 54, rot: 0, z: 2 }, // dos cisnes bordó enfrentados
-  corazonEncaje: { x: 50, y: 255, ancho: 50, rot: 0, z: 3 }, // "Nuestra historia"
-  calasAbajo: { x: 1, y: 296, ancho: 31, rot: 0, z: 4 }, // asset "calas" (ramo con follaje), sobre la funda del disco
-  disco: { x: 23, y: 306, ancho: 58, rot: 0, z: 3 }, // funda bordó "Detalles de la boda" con el disco asomando
+  sobreFoto: { x: 30, y: 5, ancho: 58, rot: 0, z: 2 }, // sobre bordó con la foto de la pareja y el monograma
+  calasArriba: { x: 4, y: 38, ancho: 26, rot: -4, z: 3 }, // asset "calas", a un costado del sobre
+  tarjetaNombres: { x: 12, y: 96, ancho: 50, rot: -1.5, z: 2 }, // bordó con damasco: "Te invitamos a la boda de" + nombres en Pinyon
+  lacre: { x: 55, y: 163, ancho: 14, rot: 0, z: 4 }, // sello de cera apoyado en la esquina inferior derecha de la tarjeta de nombres
+  tarjetaFecha: { x: 46, y: 190, ancho: 46, rot: 1.5, z: 2 }, // bordó con esquinas recortadas: fecha en Pinyon + hora y lugar
 }
 
 // Alto del collage en % del ancho (para reservar el espacio antes de que carguen las imágenes)
-export const COLLAGE_ALTO = 353
+export const COLLAGE_ALTO = 264
 
-// ---- ATAJOS ----
-// Objetos del collage que son botones: llevan a una sección (scroll suave + foco en su título).
-// Los demás objetos son decorativos (aria-hidden) o parte de un texto (tarjetas de nombres y de fecha).
-export const ATAJOS = {
-  corazonEncaje: 'historia', // en Estándar (no tiene historia): 'bienvenida'
-  disco: 'lugar',
-  sobreRsvp: 'confirmacion',
+// ---- ADORNOS DE SECCIÓN (sin texto, aria-hidden; posición y rotación en secciones/base.css) ----
+//   Bienvenida: marco-ovalo con foto-corriendo, debajo del texto, saliendo por la derecha.
+//   Lugar: tira-fotos asomando por un costado de la seda, detrás de la tarjeta.
+//   Dress code: relicario debajo de las muestras, saliendo por la derecha.
+//   Regalos: cisnes debajo del óvalo de encaje.
+//   Confirmación: sobre-rsvp arriba de los botones.
+//   Pie: corazon-encaje (vacío) centrado como cierre, y debajo "Invitación hecha por OESTACK".
+//   (disco y calas, que no se usan en Estándar, quedan disponibles para Premium y Pro)
+// Un objeto grande por sección como máximo.
+
+// Tamaño en px de cada recorte (ancho, alto) y margen de su "-sombra.webp" por lado (la sombra mide el recorte + 2 márgenes)
+export const DIMENSIONES = {
+  sobreFoto: [700, 899],
+  calas: [620, 890],
+  marcoOvalo: [640, 821],
+  relicario: [620, 723],
+  lacre: [240, 240],
+  tiraFotos: [300, 994],
+  sobreRsvp: [700, 889],
+  cisnes: [760, 407],
+  corazonEncaje: [680, 662],
+  disco: [760, 567],
+  tarjetaOrnamental: [760, 1119],
 }
-export const ATAJOS_ESTANDAR = { ...ATAJOS, corazonEncaje: 'bienvenida' }
+export const MARGEN_SOMBRA = { default: 40, lacre: 30 }
+// Ventana ovalada del marco donde va la foto (en % del marco: izquierda, arriba, ancho, alto)
+export const OVALO = { x: 17, y: 13, ancho: 66, alto: 71 }
 
 // ---- POR PLAN ----
 //
 // ESTÁNDAR
 //   Portada simple: sobre bordó cerrado con lacre y monograma sobre crema; "Tocá para abrir". Se funde al tocar,
 //     Enter, Espacio o deslizar (600 ms).
-//   Tapa collage (la sección "bienvenida"): todos los objetos de COLLAGE en su lugar, con los atajos de arriba.
+//   Tapa (la sección "bienvenida"): sobre con foto y calas, tarjeta de nombres con el lacre y tarjeta de fecha; después el texto
+//     de invitación con el marco ovalado como adorno. Sin atajos con texto: todos los objetos son adornos.
 //   Lugar: fondo de seda + "tarjeta-ornamental" con Ceremonia y Recepción (hora, lugar, dirección) + VER UBICACIÓN.
 //   Dress code: texto y muestras de color en arco (--t-radio-arco), sin íconos.
 //   Regalos: seda + marco de encaje ovalado (marco-ovalo) con alias y CBU con "Copiar".
-//   Confirmación: sobre-rsvp + preguntas frecuentes + dos botones de WhatsApp (Confirmar / No podemos ir).
-//     Las preguntas frecuentes NO son una sección propia (planes.js no se toca): van como bloque dentro de Confirmación,
-//     arriba de los botones (en Pro, arriba del formulario), en los 3 planes.
-//   Pie.
+//   Confirmación: sobre-rsvp + dos botones de WhatsApp (Confirmar / No podemos ir).
+//   Pie: el corazón de encaje (vacío) como cierre y "Invitación hecha por OESTACK".
 //
 // PREMIUM (suma programa, historia, cuentaRegresiva)
 //   Portada "Sobre de recuerdos": los objetos salen del sobre y caen en su lugar del collage (portadaAnimada).
 //   "Nuestro día" (programa): línea de tiempo vertical con íconos y horarios.
-//   Historia (atajo del corazón de encaje), cuenta regresiva.
+//   Historia, cuenta regresiva.
 //   Funciones: calendario ("Agregar al calendario"), iconosDressCode, enlaces (playlist), musica, animaciones.
 //
 // PRO (suma hospedaje, mesa, album)

@@ -7,15 +7,16 @@ encaje, relicario, lacre, tira de fotos, sobre RSVP, cisnes, corazón de encaje,
 van sobre seda bordó/crema o crema, con encaje y filetes de plata. Títulos y nombres en Pinyon Script; textos, fecha y números
 en Cormorant Garamond (cifras lining).
 
-**Estado:** solo la base. `tema.js` está completo pero todas las secciones son `Pendiente` (no muestran nada), la portada es
-provisoria y el tema **todavía no está registrado** en `src/temas/index.js`. El plano está en `composicion.js`.
+**Estado:** plan Estándar hecho (portada simple, tapa collage, bienvenida, lugar, dress code, regalos, confirmación y pie) y
+tema registrado en `src/temas/index.js`. Premium y Pro todavía muestran solo el título de sus secciones nuevas (`secciones/Pendientes.jsx`).
+El plano está en `composicion.js`.
 
 ## Estructura
 
 - `tema.js`: contrato del tema (id, fuentes, portada, secciones, assets, paleta de dress code, textos).
 - `tema.css`: variables `--t-*` bajo `[data-tema="encaje-bordo"]`. Es el único lugar con colores en hexadecimal.
 - `secciones/base.css`: estilos comunes de las secciones.
-- `composicion.js`: posiciones del collage, atajos, estructura por plan y tiempos de las portadas.
+- `composicion.js`: posiciones de la tapa, adornos de sección, estructura por plan y tiempos de las portadas.
 - `assets/`: recortes, fotos y texturas (ver `assets/README.md`).
 
 ## Colores
@@ -34,10 +35,11 @@ provisoria y el tema **todavía no está registrado** en `src/temas/index.js`. E
 Sombras: `--t-sombra-objeto` (box-shadow, tarjetas) y `--t-sombra-recorte` (drop-shadow, recortes con alpha). Radios: `--t-radio`,
 `--t-radio-boton`, `--t-radio-arco`.
 
-## Atajos del collage
+## Adornos
 
-Algunos objetos de la tapa son botones: **corazón de encaje → historia** (en Estándar, que no tiene historia, → bienvenida),
-**disco → lugar**, **sobre RSVP → confirmación**.
+La tapa es simple (sobre con foto y calas, tarjeta de nombres con el lacre y tarjeta de fecha). Los demás objetos son adornos sin
+texto (`aria-hidden`) en el borde de cada sección: marco ovalado en Bienvenida, tira de fotos en Lugar, relicario en Dress code,
+cisnes en Regalos, sobre RSVP en Confirmación y el corazón de encaje como cierre del pie.
 
 ## Portadas
 
@@ -48,9 +50,7 @@ Algunos objetos de la tapa son botones: **corazón de encaje → historia** (en 
 ## Planes
 
 - **Estándar:** tapa collage, lugar, dress code (muestras en arco), regalos (marco de encaje), confirmación
-  (sobre RSVP + preguntas frecuentes + WhatsApp), pie.
+  (sobre RSVP + WhatsApp), pie con el corazón de encaje.
 - **Premium:** suma "Nuestro día" (línea de tiempo con íconos), historia, cuenta regresiva, calendario, íconos de dress code,
   playlist, música y animaciones.
 - **Pro:** suma hospedaje, mesa, álbum (con la tira de fotos), formulario, regalo en dinero, íconos animados e invitado personalizado.
-
-Las preguntas frecuentes no son una sección propia: van como bloque dentro de Confirmación (arriba de los botones o del formulario), en los 3 planes.
