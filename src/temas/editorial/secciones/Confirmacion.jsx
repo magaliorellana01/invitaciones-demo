@@ -1,6 +1,8 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import { Monograma } from '../Adornos.jsx'
+import MonogramaTrazo from '../MonogramaTrazo.jsx'
+import FormularioRsvp from './FormularioRsvp.jsx'
 import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
@@ -18,8 +20,9 @@ export default function Confirmacion({ evento, tema, funciones }) {
         <h2 className="ed-titulo" tabIndex="-1">
           {textos.confirmacion}
         </h2>
-        {/* el formulario (Pro) todavía no está diseñado */}
-        {!funciones?.formulario && (
+        {funciones?.formulario ? (
+          <FormularioRsvp evento={evento} tema={tema} />
+        ) : (
           <>
             <p>{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
             <div className="ed-confirmacion__botones">
@@ -32,7 +35,13 @@ export default function Confirmacion({ evento, tema, funciones }) {
             </div>
           </>
         )}
-        <Monograma iniciales={evento.iniciales} tam={64} className="ed-confirmacion__monograma" />
+        {funciones?.iconosAnimados ? (
+          <div className="ed-confirmacion__monograma" data-aparece>
+            <MonogramaTrazo iniciales={evento.iniciales} />
+          </div>
+        ) : (
+          <Monograma iniciales={evento.iniciales} tam={64} className="ed-confirmacion__monograma" />
+        )}
       </Seccion>
 
       <footer className="ed-pie">

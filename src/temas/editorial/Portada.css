@@ -172,3 +172,45 @@
     transform: translateY(40px);
   }
 }
+
+/* ---- Pro: "Para {nombre}" en la franja blanca de abajo ---- */
+.ed-para {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  column-gap: 1ch;
+  padding: 0 20px;
+  font-family: var(--t-fuente-invitado);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--t-negro);
+}
+.ed-para i {
+  font-style: normal;
+  opacity: 0;
+}
+.ed-portada--obturador .ed-para i {
+  animation: ed-teclear 1ms linear calc(var(--ed-escribirDesde) + var(--ed-letra) * var(--ed-escribir)) forwards;
+}
+@keyframes ed-teclear {
+  to {
+    opacity: 1;
+  }
+}
+.ed-para-quieto {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed-para-quieto {
+    position: absolute;
+    right: 20px;
+    bottom: 13%;
+    left: 20px;
+    display: block;
+    font-family: var(--t-fuente-invitado);
+    font-size: 18px;
+    color: var(--t-blanco);
+  }
+}
