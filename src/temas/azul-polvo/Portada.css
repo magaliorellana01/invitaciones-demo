@@ -1,0 +1,76 @@
+.az-portada {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background-color: var(--t-blanco);
+  background-image: linear-gradient(color-mix(in srgb, var(--t-blanco) 72%, transparent), color-mix(in srgb, var(--t-blanco) 72%, transparent)), url("./assets/papel-acuarela.webp");
+  background-size: 512px 512px;
+  color: var(--t-texto);
+  font: inherit;
+  cursor: pointer;
+  touch-action: none; /* deslizar abre la portada, no desplaza la página */
+  -webkit-tap-highlight-color: transparent;
+}
+.az-portada:focus-visible {
+  outline: 2px solid var(--t-pizarra);
+  outline-offset: -10px;
+}
+/* las acuarelas llegan con fondo blanco: se funden con el papel */
+.az-portada img {
+  position: absolute;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.az-portada__esquina {
+  top: -3%;
+  left: -6%;
+  width: 70%;
+}
+.az-portada__pie {
+  bottom: 0;
+  left: -4%;
+  width: 108%;
+}
+.az-portada__centro {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  translate: 0 -52%;
+}
+.az-portada__nos {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.az-portada__tocar {
+  margin-top: 18px;
+  padding-left: 0.3em;
+  color: var(--t-texto-suave);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.az-portada--fundido {
+  opacity: 0;
+  outline: none;
+  transition: opacity var(--az-fundido) ease;
+}
+/* con movimiento reducido el fundido se mantiene (el estilo global anula las transiciones) */
+@media (prefers-reduced-motion: reduce) {
+  .az-portada--fundido {
+    transition-duration: var(--az-fundido) !important;
+  }
+}

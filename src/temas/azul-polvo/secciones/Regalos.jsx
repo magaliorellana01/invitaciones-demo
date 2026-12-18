@@ -1,0 +1,34 @@
+import { useCopiar } from '../../../comun/useCopiar.js'
+import { Regalo } from '../Adornos.jsx'
+
+export default function Regalos({ evento, tema }) {
+  const { aviso, copiar } = useCopiar()
+  const { textos, assets } = tema
+  const datos = [
+    ['Alias', evento.alias],
+    ['CBU', evento.cbu],
+  ].filter(([, valor]) => valor)
+
+  return (
+    <section className="az-s az-regalos">
+      <Regalo className="az-icono" />
+      <h2 className="az-titulo">{textos.regalos}</h2>
+      <p className="az-chico az-regalos__texto">{evento.fraseRegalos}</p>
+      {datos.map(([nombre, valor]) => (
+        <div key={nombre} className="az-regalos__dato">
+          <p className="az-regalos__nombre">{nombre}</p>
+          <p className="az-regalos__valor">{valor}</p>
+          <button type="button" className="az-copiar" onClick={() => copiar(nombre, valor)} aria-label={`${textos.copiar} ${nombre}`}>
+            {aviso?.clave === nombre && aviso.ok ? '¡Copiado!' : textos.copiar}
+          </button>
+        </div>
+      ))}
+      {evento.titularAlias && <p className="az-chico">Titular: {evento.titularAlias}</p>}
+      {aviso && !aviso.ok && <p className="az-chico">No se pudo copiar: copialo a mano.</p>}
+      <span className="az-solo-lector" role="status">
+        {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
+      </span>
+      {assets.ramito && <img className="az-ramito" src={assets.ramito} alt="" width="520" height="240" loading="lazy" decoding="async" />}
+    </section>
+  )
+}
