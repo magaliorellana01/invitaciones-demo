@@ -172,6 +172,42 @@
   }
 }
 
+/* ---- Premium: los ramos arrancan "dormidos" y difusos (Pro tiene su propio estado, detrás del papel vegetal) ---- */
+.az-portada--animada:not(.az-portada--pro) {
+  --az-dormido-opacidad: 0.45;
+  --az-dormido-escala: 0.8;
+  --az-dormido-giro: -6deg;
+  --az-dormido-blur: 6px;
+}
+.az-portada--animada:not(.az-portada--pro) .az-portada__ramo {
+  opacity: var(--az-dormido-opacidad);
+  transform: scale(var(--az-dormido-escala)) rotate(var(--az-dormido-giro));
+  filter: blur(var(--az-dormido-blur));
+}
+.az-portada--abriendo.az-portada--animada:not(.az-portada--pro) .az-portada__ramo {
+  animation-name: az-despertar;
+}
+@keyframes az-despertar {
+  from {
+    opacity: var(--az-dormido-opacidad);
+    transform: scale(var(--az-dormido-escala)) rotate(var(--az-dormido-giro));
+    filter: blur(var(--az-dormido-blur));
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* sin movimiento: los ramos ya están en su lugar final, nítidos */
+  .az-portada--animada:not(.az-portada--pro) .az-portada__ramo {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
 /* ---- Pro: "Papel vegetal" ---- */
 .az-portada--pro .az-portada__ramo {
   /* los ramos y la acuarela se adivinan, dormidos, detrás del papel */
