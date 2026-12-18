@@ -68,6 +68,103 @@
   outline: none;
   transition: opacity var(--az-fundido) ease;
 }
+
+/* ---- Premium: "Las flores despiertan" (solo transform, opacity y filter) ---- */
+.az-portada--animada {
+  container-type: inline-size;
+}
+.az-portada__der {
+  top: 18%;
+  right: -9%;
+  width: 30%;
+  height: 52cqw;
+  object-fit: cover;
+  object-position: 50% 0;
+  -webkit-mask-image: linear-gradient(black 75%, transparent);
+  mask-image: linear-gradient(black 75%, transparent);
+}
+.az-portada__izq {
+  bottom: 15%;
+  left: -3%;
+  width: 46%;
+}
+.az-portada__tinta {
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  max-width: none;
+  margin: 0;
+  opacity: 0;
+  translate: -50% -50%;
+  transform: scale(0.3);
+}
+.az-portada--animada .az-portada__ramo {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+.az-portada--animada .az-portada__esquina { transform-origin: 0 0; }
+.az-portada--animada .az-portada__der { transform-origin: 100% 40%; }
+.az-portada--animada .az-portada__izq { transform-origin: 0 100%; }
+.az-portada--animada .az-portada__pie { transform-origin: 50% 100%; }
+.az-portada--animada .az-portada__tocar {
+  animation: az-respirar 2.6s ease-in-out infinite;
+}
+.az-portada--animada .az-portada__centro {
+  transition: filter 1200ms ease 400ms;
+}
+.az-portada--abriendo.az-portada--animada {
+  cursor: default;
+  outline: none;
+  transition: opacity 600ms ease 2600ms;
+  opacity: 0;
+}
+.az-portada--abriendo.az-portada--animada .az-portada__ramo {
+  animation: az-florecer 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--az-demora) both;
+}
+.az-portada--abriendo .az-portada__esquina { --az-demora: 300ms; }
+.az-portada--abriendo .az-portada__der { --az-demora: 700ms; }
+.az-portada--abriendo .az-portada__izq { --az-demora: 1100ms; }
+.az-portada--abriendo .az-portada__pie { --az-demora: 1500ms; }
+.az-portada--abriendo.az-portada--animada .az-portada__tinta {
+  animation: az-tinta 2200ms cubic-bezier(0.25, 0.6, 0.3, 1) both;
+}
+.az-portada--abriendo.az-portada--animada .az-portada__centro {
+  animation: az-nitido 1400ms ease 200ms both;
+}
+.az-portada--abriendo.az-portada--animada .az-portada__tocar {
+  animation: az-sale 400ms ease both;
+}
+@keyframes az-respirar {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes az-florecer {
+  from { opacity: 0; transform: scale(0.55) rotate(-6deg); filter: blur(6px); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); }
+}
+@keyframes az-tinta {
+  0% { opacity: 0; transform: scale(0.3); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes az-nitido {
+  from { filter: blur(1.5px); }
+  to { filter: blur(0); }
+}
+@keyframes az-sale {
+  to { opacity: 0; }
+}
+/* con movimiento reducido: ramos fijos y fundido simple */
+@media (prefers-reduced-motion: reduce) {
+  .az-portada--animada .az-portada__ramo { opacity: 1; }
+  .az-portada--animada .az-portada__tocar { animation: none; }
+  .az-portada--abriendo.az-portada--animada {
+    transition: opacity var(--az-fundido) ease 0s !important;
+  }
+  .az-portada--abriendo.az-portada--animada .az-portada__ramo,
+  .az-portada--abriendo.az-portada--animada .az-portada__tinta,
+  .az-portada--abriendo.az-portada--animada .az-portada__centro { animation: none !important; }
+}
 /* con movimiento reducido el fundido se mantiene (el estilo global anula las transiciones) */
 @media (prefers-reduced-motion: reduce) {
   .az-portada--fundido {

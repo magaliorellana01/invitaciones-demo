@@ -1,0 +1,347 @@
+/* Estilos propios de Premium: cuenta regresiva, itinerario, historia, playlist, siluetas, música y las animaciones al entrar en pantalla */
+
+/* ---- cuenta regresiva ---- */
+.az-cuenta {
+  padding-top: 24px;
+}
+.az-cuenta .az-ramito {
+  width: 150px;
+  margin: 0 auto 14px;
+}
+.az-cuenta__numeros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 10px;
+  font-family: var(--t-fuente-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.az-cuenta__numeros b {
+  display: block;
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.az-cuenta__numeros div > span {
+  display: block;
+  color: var(--t-azul-polvo);
+  font-family: var(--t-fuente-texto);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---- itinerario ---- */
+.az-programa {
+  position: relative;
+  padding: 44px 24px 96px;
+}
+.az-programa__fondo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.az-programa__acuarela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.az-programa__rasgado {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+.az-programa__titulo,
+.az-it {
+  position: relative;
+}
+.az-programa__titulo {
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+.az-it {
+  display: grid;
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+/* la línea de tiempo, al centro */
+.az-it::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 1px;
+  background: var(--t-texto);
+  transform-origin: 50% 0;
+}
+.az-it li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 0 18px;
+  min-height: 44px;
+}
+.az-it__icono {
+  justify-self: end;
+  color: var(--t-negro);
+}
+/* trazo corto entre el ícono y la línea de tiempo */
+.az-it li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(50% + 4px);
+  width: 14px;
+  height: 1px;
+  background: var(--t-texto);
+}
+.az-it__punto {
+  position: relative;
+  justify-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-negro);
+}
+.az-it__punto::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--t-negro);
+  border-radius: 50%;
+  opacity: 0;
+}
+.az-it__texto {
+  margin: 0;
+}
+.az-it__hora {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.az-it__actividad {
+  display: block;
+  font-family: var(--t-fuente-serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* ---- historia y playlist ---- */
+.az-historia .az-ramito {
+  width: 170px;
+  margin: 4px auto 18px;
+}
+.az-historia__texto {
+  max-width: 300px;
+  margin: 0 auto;
+  font-family: var(--t-fuente-serif);
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.az-historia__foto {
+  margin: 28px -32px 0;
+}
+.az-playlist {
+  margin-top: 40px;
+}
+.az-playlist .az-chico {
+  max-width: 260px;
+  margin: 0 auto 18px;
+}
+
+/* ---- vestimenta: siluetas ---- */
+.az-siluetas {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: var(--t-negro);
+}
+.az-siluetas li {
+  display: block;
+}
+
+/* ---- botón de música ---- */
+.az-musica {
+  position: fixed;
+  right: max(16px, calc(50vw - 214px));
+  bottom: 16px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--t-pizarra);
+  border-radius: 50%;
+  background: var(--t-blanco);
+  color: var(--t-pizarra);
+  cursor: pointer;
+}
+.az-musica svg {
+  width: 22px;
+  height: 22px;
+}
+.az-musica--pausada {
+  opacity: 0.8;
+}
+
+/* ---- animaciones al entrar en pantalla (logica/useAparecer.js): solo con .az-anima ---- */
+/* los ramos crecen desde su esquina */
+.az-anima .az-ramo {
+  transform-origin: 50% 100%;
+}
+.az-anima .az-tapa__esquina {
+  transform-origin: 0 0;
+}
+.az-anima .az-nombres__der {
+  transform-origin: 100% 0;
+}
+.az-anima .az-nombres__izq {
+  transform-origin: 0 100%;
+}
+.az-anima .az-pie__ramo {
+  transform-origin: 50% 100%;
+}
+.az-anima [data-aparece="oculto"].az-ramo {
+  opacity: 0;
+  transform: scale(0.6) rotate(-5deg);
+  filter: blur(4px);
+}
+.az-anima [data-aparece="visto"].az-ramo {
+  transition:
+    opacity 1100ms ease var(--aparece-retraso, 0ms),
+    transform 1300ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--aparece-retraso, 0ms),
+    filter 1100ms ease var(--aparece-retraso, 0ms);
+}
+
+/* las líneas finas se dibujan solas */
+.az-anima [data-aparece="oculto"] .az-fecha__lado::before,
+.az-anima [data-aparece="oculto"] .az-fecha__lado::after {
+  transform: scaleX(0);
+}
+.az-anima [data-aparece="visto"] .az-fecha__lado::before,
+.az-anima [data-aparece="visto"] .az-fecha__lado::after {
+  transition: transform 1100ms ease calc(var(--aparece-retraso, 0ms) + 200ms);
+}
+.az-fecha__lado:first-child::before,
+.az-fecha__lado:first-child::after {
+  transform-origin: 100% 50%; /* el de la izquierda crece hacia afuera desde el número */
+}
+.az-fecha__lado:last-child::before,
+.az-fecha__lado:last-child::after {
+  transform-origin: 0 50%;
+}
+.az-anima [data-aparece="oculto"].az-it::before {
+  transform: scaleY(0);
+}
+.az-anima [data-aparece="visto"].az-it::before {
+  transition: transform 2200ms ease-in-out var(--aparece-retraso, 0ms);
+}
+.az-anima [data-aparece="oculto"] .az-fecha__dia {
+  opacity: 0;
+}
+.az-anima [data-aparece="visto"] .az-fecha__dia {
+  transition: opacity 900ms ease calc(var(--aparece-retraso, 0ms) + 500ms);
+}
+
+/* los círculos de la paleta, uno por uno */
+.az-anima [data-aparece="oculto"].az-colores li {
+  transform: scale(0);
+}
+.az-anima [data-aparece="visto"].az-colores li {
+  transition: transform 600ms cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--aparece-retraso, 0ms) + var(--az-turno) * 260ms);
+}
+
+/* itinerario: cada horario se marca con un punto que late, uno tras otro */
+.az-anima [data-aparece="oculto"] .az-it__punto {
+  transform: scale(0);
+}
+.az-anima [data-aparece="oculto"].az-it li,
+.az-anima [data-aparece="oculto"] .az-it__icono,
+.az-anima [data-aparece="oculto"] .az-it__texto {
+  opacity: 0;
+}
+.az-anima li[data-aparece="oculto"] .az-it__icono,
+.az-anima li[data-aparece="oculto"] .az-it__texto {
+  opacity: 0;
+}
+.az-anima li[data-aparece="visto"] .az-it__icono,
+.az-anima li[data-aparece="visto"] .az-it__texto {
+  transition: opacity 800ms ease calc(300ms + var(--az-turno) * 450ms);
+}
+.az-anima li[data-aparece="visto"] .az-it__punto {
+  animation: az-marcar 450ms ease-out calc(300ms + var(--az-turno) * 450ms) both;
+}
+.az-anima li[data-aparece="visto"] .az-it__punto::after {
+  animation: az-pulso 3200ms ease-out calc(700ms + var(--az-turno) * 450ms) infinite;
+}
+@keyframes az-marcar {
+  from {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.6);
+  }
+}
+@keyframes az-pulso {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.5);
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* la foto con bordes rasgados pasa de borrosa a nítida */
+.az-foto__lienzo {
+  position: relative;
+  overflow: hidden;
+}
+.az-anima [data-aparece="oculto"] .az-foto__img {
+  filter: blur(14px);
+  transform: scale(1.06);
+}
+.az-anima [data-aparece="visto"] .az-foto__img {
+  transition:
+    filter 1600ms ease var(--aparece-retraso, 0ms),
+    transform 1800ms ease var(--aparece-retraso, 0ms);
+}
+
+/* los segundos de la cuenta regresiva se desvanecen al cambiar */
+.az-anima .az-cuenta__segundos {
+  animation: az-segundo 600ms ease;
+}
+@keyframes az-segundo {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .az-anima .az-cuenta__segundos,
+  .az-anima li .az-it__punto::after {
+    animation: none;
+  }
+}

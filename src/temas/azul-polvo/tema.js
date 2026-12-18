@@ -1,6 +1,8 @@
 import { lazy } from 'react'
+import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
+import './secciones/premium.css'
 
 // Imágenes del tema (en assets/). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -10,7 +12,11 @@ const buscar = (nombre) => {
   return hallado ? hallado[1] : null
 }
 
-const IMAGENES = ['ramoEsquina', 'ramoNombresIzq', 'ramoNombresDer', 'ramoPie', 'ramito', 'pareja', 'rasgadoArriba', 'rasgadoAbajo', 'acuarelaCeleste', 'papelVegetal']
+// Música de fondo opcional (Premium y Pro): assets/musica.mp3 (o .m4a/.ogg/.wav). Si no existe, no hay botón.
+const audios = import.meta.glob('./assets/musica.{mp3,m4a,ogg,wav}', { eager: true, query: '?url', import: 'default' })
+const musica = Object.values(audios)[0] ?? null
+
+const IMAGENES = ['ramoEsquina', 'ramoNombresIzq', 'ramoNombresDer', 'ramoPie', 'ramito', 'pareja', 'rasgadoArriba', 'rasgadoAbajo', 'acuarelaCeleste', 'papelVegetal', 'historia']
 const ARCHIVO = (n) => n.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
 
 const tema = {
@@ -32,16 +38,17 @@ const tema = {
       document.head.appendChild(link)
     }
   },
+  Extras,
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
-    // sin diseñar todavía (Premium y Pro): solo el título
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
+    // sin diseñar todavía (Pro): solo el título
     hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
     mesa: lazy(() => import('./secciones/Mesa.jsx')),
     album: lazy(() => import('./secciones/Album.jsx')),
@@ -49,7 +56,7 @@ const tema = {
   assets: {
     ...Object.fromEntries([...IMAGENES].map((n) => [n, buscar(ARCHIVO(n))])),
     miniatura: buscar('pareja'),
-    musica: null,
+    musica,
   },
   paletaDressCode: [
     { variable: '--t-celeste', nombre: 'Celeste empolvado' },
@@ -85,10 +92,18 @@ const tema = {
     esperamos: 'Esperamos contar con su presencia',
     gracias: 'Muchas gracias',
     pie: 'Invitación hecha por OESTACK',
-    // secciones de Premium y Pro, todavía sin diseño
-    cuentaRegresiva: 'Cuenta regresiva',
+    // Premium
+    faltan: 'Faltan',
+    cuentaLlego: '¡Llegó el día!',
     programa: 'Itinerario de actividades',
     historia: 'Nuestra historia',
+    // texto de la historia (editable): evento.historia lo reemplaza
+    historiaTexto: 'Nos conocimos entre risas y cafés, y desde entonces no dejamos de elegirnos. Hoy, rodeados de quienes más queremos, damos juntos el próximo paso.',
+    playlist: 'Playlist',
+    playlistTexto: 'Sumá la canción que no puede faltar en la pista.',
+    sumarCancion: 'Sumar canción',
+    agendar: 'Agregar al calendario',
+    // secciones de Pro, todavía sin diseño
     hospedaje: 'Hospedaje',
     mesa: 'Tu mesa',
     album: 'Álbum de fotos',
