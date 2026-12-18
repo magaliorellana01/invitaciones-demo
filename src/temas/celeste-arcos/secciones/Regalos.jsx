@@ -1,7 +1,9 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
+import Panel from './Panel.jsx'
+import Seccion from './Seccion.jsx'
 
 // "Deseos": panel celeste con arco con los regalos (alias y CBU) y los pedidos de la fiesta, y la glorieta debajo
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
   const datos = [
@@ -12,9 +14,9 @@ export default function Regalos({ evento, tema }) {
 
   return (
     <>
-      <section className="ca-panel ca-deseos">
+      <Panel clase="ca-deseos" funciones={funciones}>
         <h2 className="ca-caligrafia">{textos.deseos}</h2>
-        <p>{evento.fraseRegalos}</p>
+        <p className="ca-deseos__texto">{evento.fraseRegalos}</p>
         {datos.map(([nombre, valor]) => (
           <div key={nombre} className="ca-deseos__dato">
             <p className="ca-deseos__nombre">{nombre}</p>
@@ -24,18 +26,22 @@ export default function Regalos({ evento, tema }) {
             </button>
           </div>
         ))}
-        {evento.titularAlias && <p>Titular: {evento.titularAlias}</p>}
-        {aviso && !aviso.ok && <p>No se pudo copiar: copialo a mano.</p>}
+        {evento.titularAlias && <p className="ca-deseos__texto">Titular: {evento.titularAlias}</p>}
+        {aviso && !aviso.ok && <p className="ca-deseos__texto">No se pudo copiar: copialo a mano.</p>}
         <span className="ca-solo-lector" role="status">
           {aviso && (aviso.ok ? `${aviso.clave} copiado al portapapeles` : 'No se pudo copiar. Copialo a mano.')}
         </span>
         {pedidos.map((p) => (
-          <p key={p} className="ca-deseos__pedido">
+          <p key={p} className="ca-deseos__texto ca-deseos__pedido">
             {p}
           </p>
         ))}
-      </section>
-      {assets.glorieta && <img className="ca-glorieta" src={assets.glorieta} alt="" width="720" height="862" loading="lazy" decoding="async" />}
+      </Panel>
+      {assets.glorieta && (
+        <Seccion como="div" base="" funciones={funciones}>
+          <img className="ca-glorieta" data-aparece src={assets.glorieta} alt="" width="720" height="862" loading="lazy" decoding="async" />
+        </Seccion>
+      )}
     </>
   )
 }
