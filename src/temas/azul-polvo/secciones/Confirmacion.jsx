@@ -1,11 +1,12 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import { Whatsapp } from '../Adornos.jsx'
+import FormularioRsvp from './FormularioRsvp.jsx'
 import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
-// Confirmación por WhatsApp, aviso, agradecimiento y pie. (El formulario de Pro todavía no está diseñado en este tema.)
+// Confirmación (por WhatsApp, o con el formulario en Pro), aviso, agradecimiento y pie
 export default function Confirmacion({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const [a, b] = evento.nombres
@@ -18,15 +19,21 @@ export default function Confirmacion({ evento, tema, funciones }) {
       <Seccion clase="az-confirmacion" id="az-confirmacion" funciones={funciones}>
         <Whatsapp className="az-icono" />
         <h2 className="az-titulo">{textos.confirmacion}</h2>
-        <p className="az-chico">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
-        <div className="az-confirmacion__botones">
-          <a className="az-boton" href={confirmar} {...externo}>
-            {textos.confirmar}
-          </a>
-          <a className="az-boton" href={rechazar} {...externo}>
-            {textos.noPodemos}
-          </a>
-        </div>
+        {funciones?.formulario ? (
+          <FormularioRsvp evento={evento} tema={tema} />
+        ) : (
+          <>
+            <p className="az-chico">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+            <div className="az-confirmacion__botones">
+              <a className="az-boton" href={confirmar} {...externo}>
+                {textos.confirmar}
+              </a>
+              <a className="az-boton" href={rechazar} {...externo}>
+                {textos.noPodemos}
+              </a>
+            </div>
+          </>
+        )}
       </Seccion>
 
       <Seccion clase="az-cierre" funciones={funciones}>

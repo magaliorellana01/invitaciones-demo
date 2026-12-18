@@ -1,5 +1,6 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import { Regalo } from '../Adornos.jsx'
+import RegaloDinero from './RegaloDinero.jsx'
 import Seccion from './Seccion.jsx'
 
 export default function Regalos({ evento, tema, funciones }) {
@@ -12,9 +13,17 @@ export default function Regalos({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="az-regalos" funciones={funciones}>
-      <Regalo className="az-icono" />
+      <div data-aparece>
+        <Regalo className={`az-icono${funciones?.iconosAnimados ? ' az-traza' : ''}`} />
+      </div>
       <h2 className="az-titulo">{textos.regalos}</h2>
       <p className="az-chico az-regalos__texto">{evento.fraseRegalos}</p>
+      {funciones?.regaloDinero && (
+        <>
+          <RegaloDinero evento={evento} texto={textos.regaloDinero} />
+          <p className="az-chico az-regalos__transferencia">{textos.transferencia}</p>
+        </>
+      )}
       {datos.map(([nombre, valor]) => (
         <div key={nombre} className="az-regalos__dato">
           <p className="az-regalos__nombre">{nombre}</p>

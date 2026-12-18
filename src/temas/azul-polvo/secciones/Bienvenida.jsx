@@ -1,5 +1,6 @@
 import { Monograma } from '../Adornos.jsx'
 import { partesFecha } from '../fecha.js'
+import Pases from './Pases.jsx'
 import Seccion from './Seccion.jsx'
 
 // Tapa (lo que aparece detrás de la portada), foto con el papel rasgado, invitación con los nombres y la fecha
@@ -69,6 +70,8 @@ export default function Bienvenida({ evento, tema, funciones }) {
           </span>
         </div>
       </Seccion>
+
+      {funciones?.invitadoPersonal && <Pases evento={evento} tema={tema} funciones={funciones} />}
     </>
   )
 }
