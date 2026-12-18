@@ -3,20 +3,30 @@
 // Estándar: fundido simple (y también el de Premium y Pro con prefers-reduced-motion)
 export const APERTURA_SIMPLE = { fundido: 600 }
 
-// Premium y Pro, "obturador": el diafragma gira y se abre, la foto se enfoca, se cierran las letras de los
-// nombres y sube la fecha. Al final la portada se funde sobre la invitación, que ya está igual debajo.
+// Premium y Pro, "anillos": los anillos se acercan y se dibuja la corona, un destello, la foto se enfoca,
+// aparecen "Nos casamos", los nombres (letra por letra) y la fecha con sus ramitas.
+// Al final la portada se funde sobre la invitación, que ya está igual debajo.
 export const APERTURA_ANIMADA = {
-  obturador: 1400,
+  anillos: 1100,
+  coronaDesde: 300,
+  corona: 1300,
+  destelloDesde: 1000,
   destello: 400,
-  enfoqueDesde: 300,
-  enfoque: 1700,
-  nombresDesde: 800,
-  nombres: 1600,
-  fechaDesde: 1900,
-  fecha: 700,
-  fundidoDesde: 2700,
+  cubiertaDesde: 1150,
+  cubierta: 450,
+  enfoqueDesde: 1150,
+  enfoque: 1600,
+  subtituloDesde: 1700,
+  subtitulo: 600,
+  nombresDesde: 1500,
+  nombres: 1300,
+  fechaDesde: 2300,
+  fecha: 600,
+  ramitasDesde: 2300,
+  ramitas: 700,
+  fundidoDesde: 2900,
   fundido: 300,
 }
 
-// Pro con ?i= válido: después de enfocarse la foto se escribe "Para {nombre}" y recién ahí se retira (~3,5 s)
-export const APERTURA_INVITADO = { escribirDesde: 2000, escribir: 1100, fundidoDesde: 3200 }
+// Pro con ?i= válido: después de enfocarse la foto se escribe "Para {nombre}" y recién ahí se retira (~3,6 s)
+export const APERTURA_INVITADO = { escribirDesde: 2300, escribir: 900, fundidoDesde: 3300 }

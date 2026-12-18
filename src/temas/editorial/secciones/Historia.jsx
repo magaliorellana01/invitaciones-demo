@@ -1,3 +1,4 @@
+import { Ramita } from '../Adornos.jsx'
 import { Notas } from '../Iconos.jsx'
 import Seccion from './Seccion.jsx'
 
@@ -7,6 +8,9 @@ export default function Historia({ evento, tema, funciones }) {
 
   return (
     <Seccion clase="ed-historia" funciones={funciones}>
+      <div data-aparece>
+        <Ramita className="ed-ramita ed-ramita--titulo" />
+      </div>
       <h2 className="ed-titulo">{textos.historia}</h2>
       <div className="ed-historia__cuerpo">
         {assets.retrato && (

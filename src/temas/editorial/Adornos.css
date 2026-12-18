@@ -143,3 +143,21 @@
     );
   }
 }
+
+/* Premium: ramitas sobre la cuenta regresiva y el título de la historia; el marco del programa lleva la ramita en la esquina */
+.ed-marco {
+  position: relative;
+}
+.ed-ramita--titulo {
+  width: 80px;
+  margin-bottom: 16px;
+  color: var(--t-negro);
+}
+.ed-cuenta__ramitas {
+  gap: 0;
+  margin-top: 22px;
+  color: var(--t-negro);
+}
+.ed-cuenta__ramitas > .ed-deco {
+  width: 84px;
+}

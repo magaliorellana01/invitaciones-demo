@@ -39,7 +39,7 @@
   }
 }
 
-/* ---- animada: el obturador ---- */
+/* ---- animada: los anillos ---- */
 .ed-portada--animada {
   position: relative;
   display: flex;
@@ -50,33 +50,46 @@
 .ed-portada--animada .ed-cabecera {
   flex: none;
 }
-.ed-obturador {
+.ed-cubierta {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  background: var(--t-negro);
+  color: var(--t-blanco);
 }
-.ed-obturador__latido {
-  display: block;
-  width: min(62%, 270px);
+.ed-cubierta__latido {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(86%, 330px);
   animation: ed-latir 2400ms ease-in-out infinite alternate;
 }
-.ed-obturador svg {
+.ed-cubierta__latido > * {
+  grid-area: 1 / 1;
+}
+.ed-cubierta__corona {
   width: 100%;
-  height: auto;
-  overflow: visible;
 }
-.ed-obturador__negro,
-.ed-obturador__tapon {
-  fill: var(--t-negro);
+.ed-cubierta__giro {
+  display: block;
+  width: 58%;
 }
-.ed-obturador__lineas {
-  fill: none;
-  stroke: var(--t-blanco);
-  stroke-width: 1px;
+.ed-cubierta__anillos {
+  width: 100%;
 }
-.ed-obturador__lineas * {
-  vector-effect: non-scaling-stroke;
+/* los anillos arrancan separados; la corona, sin dibujar */
+.ed-portada--animada .ed-anillo--izq {
+  transform: translateX(-28px);
+}
+.ed-portada--animada .ed-anillo--der {
+  transform: translateX(28px);
+}
+.ed-portada--animada .ed-cubierta__corona path {
+  vector-effect: none;
+  stroke-width: 0.700px;
+  stroke-dasharray: 1 1.050;
+  stroke-dashoffset: 1.020;
 }
 @keyframes ed-latir {
   to {
@@ -98,43 +111,86 @@
   color: var(--t-blanco);
 }
 
+/* las ramitas y "Nos casamos" de la tapa, antes de aparecer */
+.ed-portada--anillos .ed-cabecera__subtitulo {
+  animation: ed-aparecer-sube var(--ed-subtitulo) ease-out var(--ed-subtituloDesde) both;
+}
+.ed-portada--anillos .ed-par .ed-deco path {
+  vector-effect: none;
+  stroke-width: 2.400px;
+  stroke-dasharray: 1 1.050;
+  animation: ed-trazar var(--ed-ramitas) ease-out var(--ed-ramitasDesde) both;
+}
+
 /* ---- apertura ---- */
-.ed-portada--obturador {
+.ed-portada--anillos {
   opacity: 0;
   outline: none;
   transition: opacity var(--ed-fundido) ease var(--ed-fundidoDesde);
 }
-.ed-portada--obturador .ed-obturador__latido {
-  animation: none;
+.ed-portada--anillos .ed-cubierta__latido {
+  animation: ed-girar var(--ed-anillos) ease-in-out forwards;
 }
-.ed-portada--obturador .ed-obturador__giro {
-  animation: ed-abrir var(--ed-obturador) cubic-bezier(0.6, 0, 0.8, 0.4) forwards;
+.ed-portada--anillos .ed-cubierta__giro {
+  animation: ed-girar-anillos var(--ed-anillos) ease-in-out forwards;
 }
-.ed-portada--obturador .ed-obturador__tapon {
-  animation: ed-desvanecer 300ms ease forwards;
+.ed-portada--anillos .ed-anillo--izq {
+  animation: ed-acercar-izq var(--ed-anillos) ease-in-out forwards;
 }
-.ed-portada--obturador .ed-obturador__lineas {
-  animation: ed-desvanecer var(--ed-obturador) ease-in forwards;
+.ed-portada--anillos .ed-anillo--der {
+  animation: ed-acercar-der var(--ed-anillos) ease-in-out forwards;
 }
-.ed-portada--obturador .ed-portada__tocar {
+.ed-portada--anillos .ed-cubierta__corona path {
+  animation: ed-trazar var(--ed-corona) ease-in-out var(--ed-coronaDesde) forwards;
+}
+.ed-portada--anillos .ed-cubierta {
+  animation: ed-desvanecer var(--ed-cubierta) ease var(--ed-cubiertaDesde) forwards;
+}
+.ed-portada--anillos .ed-portada__tocar {
   animation: ed-desvanecer 200ms ease forwards;
 }
-.ed-portada--obturador .ed-destello {
-  animation: ed-destellar var(--ed-destello) ease-out 150ms;
+.ed-portada--anillos .ed-destello {
+  animation: ed-destellar var(--ed-destello) ease-out var(--ed-destelloDesde);
 }
-.ed-portada--obturador .ed-cabecera__foto {
+.ed-portada--anillos .ed-cabecera__foto {
   animation: ed-enfocar var(--ed-enfoque) ease-out var(--ed-enfoqueDesde) both;
 }
-.ed-portada--obturador .ed-cabecera__nombres i {
+.ed-portada--anillos .ed-cabecera__nombres i {
   animation: ed-juntar var(--ed-nombres) cubic-bezier(0.2, 0.7, 0.2, 1) var(--ed-nombresDesde) both;
 }
-.ed-portada--obturador .ed-cabecera__fecha,
-.ed-portada--obturador .ed-cabecera__flecha {
+.ed-portada--anillos .ed-cabecera__fecha,
+.ed-portada--anillos .ed-cabecera__flecha {
   animation: ed-subir var(--ed-fecha) ease-out var(--ed-fechaDesde) both;
 }
-@keyframes ed-abrir {
+@keyframes ed-girar {
   to {
-    transform: rotate(120deg) scale(24);
+    transform: scale(1);
+  }
+}
+@keyframes ed-girar-anillos {
+  to {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes ed-acercar-izq {
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ed-acercar-der {
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes ed-trazar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ed-aparecer-sube {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }
 @keyframes ed-desvanecer {
@@ -191,7 +247,7 @@
   font-style: normal;
   opacity: 0;
 }
-.ed-portada--obturador .ed-para i {
+.ed-portada--anillos .ed-para i {
   animation: ed-teclear 1ms linear calc(var(--ed-escribirDesde) + var(--ed-letra) * var(--ed-escribir)) forwards;
 }
 @keyframes ed-teclear {
