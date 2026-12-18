@@ -2,7 +2,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { temas } from '../temas/index.js'
 import { planes } from '../planes/planes.js'
-import demoBoda from '../eventos/demo-boda.js'
+import { eventoDeCategoria } from '../eventos/index.js'
 import { useInvitado } from '../logica/useInvitado.js'
 import BarraDemo, { ALTO_BARRA } from '../comun/BarraDemo.jsx'
 import ContenedorCelular from '../comun/ContenedorCelular.jsx'
@@ -21,7 +21,8 @@ export default function Demo() {
   const yaAbrio = useRef(false)
   // control de la música del tema (lo completa Extras, si el plan tiene música)
   const musica = useRef(null)
-  const invitado = useInvitado(demoBoda)
+  const evento = eventoDeCategoria(categoria)
+  const invitado = useInvitado(evento)
 
   // Al abrirse la portada, el foco pasa al primer título de la invitación.
   // Las secciones son lazy: si todavía no cargaron, se reintenta unos cuadros.
@@ -78,7 +79,7 @@ export default function Demo() {
             <CapaPortada>
               <Suspense fallback={<Cargando />}>
                 <Portada
-                  evento={demoBoda}
+                  evento={evento}
                   tema={tema}
                   funciones={plan.funciones}
                   invitado={plan.funciones.invitadoPersonal ? invitado : null}
@@ -90,12 +91,12 @@ export default function Demo() {
           )
         }
       >
-        {tema.Extras && <tema.Extras evento={demoBoda} tema={tema} funciones={plan.funciones} abierta={abierta} musica={musica} />}
+        {tema.Extras && <tema.Extras evento={evento} tema={tema} funciones={plan.funciones} abierta={abierta} musica={musica} />}
         <Suspense fallback={<Cargando />}>
           {plan.secciones.map((id) => {
             const Seccion = Object.hasOwn(tema.secciones, id) ? tema.secciones[id] : undefined
             return Seccion ? (
-              <Seccion key={id} evento={demoBoda} tema={tema} funciones={plan.funciones} />
+              <Seccion key={id} evento={evento} tema={tema} funciones={plan.funciones} />
             ) : (
               <SeccionFaltante key={id} id={id} tema={tema} />
             )
