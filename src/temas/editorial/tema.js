@@ -1,9 +1,11 @@
 import { lazy } from 'react'
+import Extras from './Extras.jsx'
 import './tema.css'
 import './Cabecera.css'
 import './secciones/base.css'
+import './secciones/premium.css'
 
-// Diseñada la Estándar. Las secciones propias de Premium y Pro son solo el título (secciones/Pendientes.jsx).
+// Diseñadas la Estándar y la Premium. Las secciones propias de Pro son solo el título (secciones/Pendientes.jsx).
 const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
 
 // Imágenes del tema (ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
@@ -39,12 +41,13 @@ const tema = {
     link.href = href
     document.head.appendChild(link)
   },
+  Extras,
   secciones: {
     bienvenida: lazy(() => import('./secciones/Bienvenida.jsx')),
-    cuentaRegresiva: pendiente('CuentaRegresiva'),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     lugar: lazy(() => import('./secciones/Lugar.jsx')),
-    programa: pendiente('Programa'),
-    historia: pendiente('Historia'),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     hospedaje: pendiente('Hospedaje'),
     mesa: pendiente('Mesa'),
@@ -77,9 +80,10 @@ const tema = {
     fiesta: 'Fiesta',
     comoLlegar: 'Ver mapa',
     mapaCeremonia: 'Mapa de la ceremonia',
-    agendar: 'Agendar',
+    agendar: 'Agregar al calendario',
     cuenta: 'Para el casamiento',
     cuentaSub: 'falta muy poco',
+    faltan: 'Faltan',
     cuentaLlego: '¡Llegó el día!',
     programa: 'Programa del día',
     // renglón chico de cada actividad, por su texto en el evento
@@ -108,6 +112,7 @@ const tema = {
     album: 'Álbum de fotos',
     albumTexto: 'Escaneá el código en la fiesta y compartí tus fotos con nosotros.',
     playlist: 'Playlist',
+    playlistTexto: 'Sumá la canción que no puede faltar en la pista.',
     sumarCancion: 'Sumar canción',
     confirmacion: 'Confirmá tu asistencia',
     confirmacionTexto: 'Confirmá tu asistencia antes del {fecha}.',

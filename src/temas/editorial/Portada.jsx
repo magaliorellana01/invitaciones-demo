@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import Cabecera from './Cabecera.jsx'
-import { APERTURA_SIMPLE } from './composicion.js'
+import { APERTURA_ANIMADA, APERTURA_SIMPLE } from './composicion.js'
+import Obturador from './Obturador.jsx'
 import './Portada.css'
 
-// Portada: la foto a pantalla completa. Al tocar, Enter, Espacio o deslizar, se funde (también con
-// prefers-reduced-motion). La animada de Premium y Pro todavía no está diseñada.
-const SALTO_DESLIZAR = 40 // px en cualquier dirección para contar como deslizamiento
+// Portada. Estándar: la foto a pantalla completa, que se funde al tocar, Enter, Espacio o deslizar.
+// Con funciones.portadaAnimada (Premium y Pro): un obturador cerrado que se abre (ver composicion.js);
+// se desliza hacia arriba y, con prefers-reduced-motion, todo se reemplaza por el fundido.
+const SALTO_DESLIZAR = 40 // px para contar como deslizamiento
 
-export default function Portada({ evento, tema, onAbierta, onGesto }) {
-  const [abriendo, setAbriendo] = useState(false)
+// duración (--ed-x) de cada etapa de la animada
+const VARIABLES_ANIMADA = Object.fromEntries(Object.entries(APERTURA_ANIMADA).map(([etapa, ms]) => [`--ed-${etapa}`, `${ms}ms`]))
+
+export default function Portada({ evento, tema, funciones, onAbierta, onGesto }) {
+  const animada = Boolean(funciones?.portadaAnimada)
+  const [apertura, setApertura] = useState(null) // null | 'fundido' | 'obturador'
   const yaTocada = useRef(false) // bloquea dobles toques aunque todavía no se haya redibujado
   const inicio = useRef(null)
   const timer = useRef(0)
@@ -21,8 +27,9 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     if (yaTocada.current) return
     yaTocada.current = true
     onGesto?.() // dentro del gesto: acá arranca la música
-    setAbriendo(true)
-    timer.current = setTimeout(onAbierta, APERTURA_SIMPLE.fundido)
+    const conObturador = animada && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setApertura(conObturador ? 'obturador' : 'fundido')
+    timer.current = setTimeout(onAbierta, conObturador ? APERTURA_ANIMADA.fundidoDesde + APERTURA_ANIMADA.fundido : APERTURA_SIMPLE.fundido)
   }
 
   const alEmpezarToque = (e) => {
@@ -33,22 +40,33 @@ export default function Portada({ evento, tema, onAbierta, onGesto }) {
     inicio.current = null
     if (!desde) return
     const hasta = e.changedTouches[0]
-    if (Math.hypot(hasta.clientX - desde.clientX, hasta.clientY - desde.clientY) > SALTO_DESLIZAR) abrir()
+    const [dx, dy] = [hasta.clientX - desde.clientX, hasta.clientY - desde.clientY]
+    const deslizo = animada ? -dy > SALTO_DESLIZAR && -dy > Math.abs(dx) : Math.hypot(dx, dy) > SALTO_DESLIZAR
+    if (deslizo) abrir()
   }
 
   return (
     <button
       type="button"
-      className={`ed-portada${abriendo ? ' ed-portada--abriendo' : ''}`}
-      style={{ '--ed-fundido': `${APERTURA_SIMPLE.fundido}ms` }}
+      className={`ed-portada${animada ? ' ed-portada--animada' : ''}${apertura ? ` ed-portada--${apertura}` : ''}`}
+      style={{ ...(animada && VARIABLES_ANIMADA), '--ed-simple': `${APERTURA_SIMPLE.fundido}ms` }}
       aria-label={textos.abrirEtiqueta.replace('{nombres}', `${a} y ${b}`)}
       onClick={abrir}
       onTouchStart={alEmpezarToque}
       onTouchEnd={alTerminarToque}
     >
-      <Cabecera evento={evento} tema={tema}>
-        <span className="ed-portada__tocar">{textos.tocar}</span>
-      </Cabecera>
+      {animada ? (
+        <>
+          <Cabecera evento={evento} tema={tema} letras className="ed-tapa" />
+          <Obturador />
+          <span className="ed-destello" aria-hidden="true" />
+          <span className="ed-portada__tocar">{textos.tocar}</span>
+        </>
+      ) : (
+        <Cabecera evento={evento} tema={tema}>
+          <span className="ed-portada__tocar">{textos.tocar}</span>
+        </Cabecera>
+      )}
     </button>
   )
 }

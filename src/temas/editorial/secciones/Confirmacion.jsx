@@ -1,6 +1,7 @@
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
 import { Monograma } from '../Adornos.jsx'
+import Seccion from './Seccion.jsx'
 
 const externo = { target: '_blank', rel: 'noopener noreferrer' }
 
@@ -13,7 +14,7 @@ export default function Confirmacion({ evento, tema, funciones }) {
 
   return (
     <>
-      <section className="ed-s ed-confirmacion" id="ed-confirmacion">
+      <Seccion clase="ed-confirmacion" id="ed-confirmacion" funciones={funciones}>
         <h2 className="ed-titulo" tabIndex="-1">
           {textos.confirmacion}
         </h2>
@@ -32,10 +33,18 @@ export default function Confirmacion({ evento, tema, funciones }) {
           </>
         )}
         <Monograma iniciales={evento.iniciales} tam={64} className="ed-confirmacion__monograma" />
-      </section>
+      </Seccion>
 
       <footer className="ed-pie">
-        {assets.anillo && <img className="ed-pie__foto" src={assets.anillo} alt="El novio le pone el anillo a la novia" loading="lazy" decoding="async" />}
+        {assets.anillo && (
+          <Seccion clase="ed-franja" funciones={funciones}>
+            <div data-aparece>
+              <span className="ed-enfoca">
+                <img className="ed-pie__foto" src={assets.anillo} alt="El novio le pone el anillo a la novia" loading="lazy" decoding="async" />
+              </span>
+            </div>
+          </Seccion>
+        )}
         <p className="ed-pie__marca">{textos.pie}</p>
       </footer>
     </>

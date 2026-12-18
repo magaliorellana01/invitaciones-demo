@@ -1,8 +1,9 @@
 import { fechaDiaMes } from '../../../logica/fechas.js'
 import { LineaVertical } from '../Adornos.jsx'
 import Cabecera from '../Cabecera.jsx'
+import Seccion from './Seccion.jsx'
 
-export default function Bienvenida({ evento, tema }) {
+export default function Bienvenida({ evento, tema, funciones }) {
   const { textos, assets } = tema
   const [dia, mes] = fechaDiaMes(evento.fechaLimiteConfirmacion).split(' de ')
 
@@ -20,13 +21,15 @@ export default function Bienvenida({ evento, tema }) {
     <>
       {/* lo que aparece detrás de la portada */}
       <header>
-        <Cabecera evento={evento} tema={tema} titulo="h1" className="ed-tapa" />
+        <Cabecera evento={evento} tema={tema} titulo="h1" letras={funciones?.portadaAnimada} className="ed-tapa" />
       </header>
 
-      <section className="ed-s ed-bienvenida">
+      <Seccion clase="ed-bienvenida" funciones={funciones}>
         <h2 className="ed-bienvenida__saludo">{textos.bienvenida}</h2>
         <p>{textos.bienvenidaTexto}</p>
-        <LineaVertical alto={48} className="ed-bienvenida__linea" />
+        <div data-aparece>
+          <LineaVertical alto={48} className="ed-bienvenida__linea ed-dibuja ed-dibuja--vertical" />
+        </div>
         <p className="ed-bienvenida__limite">
           {textos.confirmaAntes} <b>{dia}</b> de <b>{mes}</b>
         </p>
@@ -34,9 +37,17 @@ export default function Bienvenida({ evento, tema }) {
         <a className="ed-enlace" href="#ed-confirmacion" onClick={irAConfirmacion}>
           {textos.irConfirmacion}
         </a>
-      </section>
+      </Seccion>
 
-      {assets.manos && <img className="ed-manos" src={assets.manos} alt="Una mano le ofrece un anillo a la otra" decoding="async" />}
+      {assets.manos && (
+        <Seccion clase="ed-franja" funciones={funciones}>
+          <div data-aparece>
+            <span className="ed-enfoca">
+              <img className="ed-manos" src={assets.manos} alt="Una mano le ofrece un anillo a la otra" decoding="async" />
+            </span>
+          </div>
+        </Seccion>
+      )}
     </>
   )
 }

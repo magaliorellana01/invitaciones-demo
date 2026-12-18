@@ -1,4 +1,4 @@
-// Secciones de Premium y Pro sin diseñar: solo el título, para que esos planes no se rompan.
+// Secciones de Pro sin diseñar: solo el título, para que ese plan no se rompa.
 const pendiente = (clave) =>
   function Pendiente({ tema }) {
     return (
@@ -8,9 +8,6 @@ const pendiente = (clave) =>
     )
   }
 
-export const CuentaRegresiva = pendiente('cuenta')
-export const Programa = pendiente('programa')
-export const Historia = pendiente('historia')
 export const Hospedaje = pendiente('hospedaje')
 export const Mesa = pendiente('mesa')
 export const Album = pendiente('album')
