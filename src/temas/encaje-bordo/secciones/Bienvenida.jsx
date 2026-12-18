@@ -1,6 +1,7 @@
 import Adorno from './Adorno.jsx'
 import Collage from './Collage.jsx'
 import Filete from './Filete.jsx'
+import Pases from './Pases.jsx'
 import Seccion from './Seccion.jsx'
 
 // Tapa (collage) y, debajo, el texto de invitación con un adorno fino
@@ -18,6 +19,7 @@ export default function Bienvenida({ evento, tema, funciones }) {
         <Filete />
         <Adorno recorte="marcoOvalo" assets={tema.assets} foto clase="eb-adorno--ovalo" />
       </Seccion>
+      {funciones?.invitadoPersonal && <Pases evento={evento} tema={tema} funciones={funciones} />}
     </>
   )
 }

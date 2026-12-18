@@ -1,4 +1,5 @@
 import Adorno from './Adorno.jsx'
+import FormularioRsvp from './FormularioRsvp.jsx'
 import Seccion from './Seccion.jsx'
 import { fechaDiaMes, fechaLarga } from '../../../logica/fechas.js'
 import { linkWhatsapp } from '../../../logica/whatsapp.js'
@@ -20,15 +21,23 @@ export default function Confirmacion({ evento, tema, funciones }) {
         <div className="eb-confirmacion__adornos">
           <Adorno recorte="sobreRsvp" assets={assets} clase="eb-adorno--sobre" />
         </div>
-        <p className="eb-confirmacion__aviso">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
-        <div className="eb-botones">
-          <a className="eb-boton eb-boton--lleno" href={confirmar} {...externo}>
-            {textos.confirmar}
-          </a>
-          <a className="eb-boton" href={rechazar} {...externo}>
-            {textos.noPodemos}
-          </a>
-        </div>
+        {funciones?.formulario ? (
+          <div className="eb-tarjeta-claro eb-confirmacion__form" data-aparece>
+            <FormularioRsvp evento={evento} tema={tema} />
+          </div>
+        ) : (
+          <>
+            <p className="eb-confirmacion__aviso">{textos.confirmacionTexto.replace('{fecha}', fechaDiaMes(evento.fechaLimiteConfirmacion))}</p>
+            <div className="eb-botones">
+              <a className="eb-boton eb-boton--lleno" href={confirmar} {...externo}>
+                {textos.confirmar}
+              </a>
+              <a className="eb-boton" href={rechazar} {...externo}>
+                {textos.noPodemos}
+              </a>
+            </div>
+          </>
+        )}
       </Seccion>
       <Seccion como="footer" base="eb-pie" funciones={funciones}>
         <Adorno recorte="corazonEncaje" assets={assets} clase="eb-adorno--corazon" />

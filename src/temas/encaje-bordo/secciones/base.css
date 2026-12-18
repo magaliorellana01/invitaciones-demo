@@ -53,9 +53,6 @@
   stroke: var(--t-bordo);
   stroke-width: 0.8;
 }
-.eb-pendiente {
-  min-height: 140px;
-}
 
 /* ---- botones ---- */
 .eb-boton {

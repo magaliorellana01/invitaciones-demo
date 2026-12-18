@@ -3,6 +3,7 @@ import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
 import './secciones/premium.css'
+import './secciones/pro.css'
 
 // Imágenes del tema (en assets/, ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -20,9 +21,6 @@ const musica = Object.values(audios)[0] ?? null
 const RECORTES = ['sobreFoto', 'marcoOvalo', 'relicario', 'lacre', 'tiraFotos', 'sobreRsvp', 'cisnes', 'corazonEncaje', 'disco', 'calas', 'tarjetaOrnamental', 'carpeta']
 const IMAGENES = [...RECORTES, ...RECORTES.map((n) => `${n}Sombra`), 'fotoCorriendo', 'seda', 'papelCrema', 'damascoBordo', 'historia']
 const ARCHIVO = (n) => n.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
-
-// Secciones de Pro todavía sin diseñar: muestran solo el título (secciones/Pendientes.jsx)
-const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
 
 const tema = {
   id: 'encaje-bordo',
@@ -43,9 +41,9 @@ const tema = {
     cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
     programa: lazy(() => import('./secciones/Programa.jsx')),
     historia: lazy(() => import('./secciones/Historia.jsx')),
-    hospedaje: pendiente('Hospedaje'),
-    mesa: pendiente('Mesa'),
-    album: pendiente('Album'),
+    hospedaje: lazy(() => import('./secciones/Hospedaje.jsx')),
+    mesa: lazy(() => import('./secciones/Mesa.jsx')),
+    album: lazy(() => import('./secciones/Album.jsx')),
   },
   assets: {
     ...Object.fromEntries(IMAGENES.map((n) => [n, buscar(ARCHIVO(n))])),
@@ -95,6 +93,30 @@ const tema = {
     playlistTexto: 'Sumá la canción que no puede faltar en la pista.',
     sumarCancion: 'Sumar canción',
     agendar: 'Agregar al calendario',
+    // Pro
+    para: 'Para',
+    conAmor: 'Con amor', // portada Pro sin ?i=CODIGO válido
+    pases: 'Pases',
+    pasesReservados: 'Tenemos reservados para vos',
+    pasesLugar: 'lugar',
+    pasesLugares: 'lugares',
+    pasesPorDefecto: 2, // sin ?i=CODIGO
+    reserva: 'Reservamos {lugares} para vos.',
+    reservaGrupal: 'Reservamos {lugares} para ustedes.',
+    formularioTexto: 'Completen el formulario de a uno, así conocemos las preferencias de cada persona.',
+    rsvpSi: '¡Sí, voy a estar!',
+    rsvpNo: 'No voy a poder ir',
+    rsvpGracias: '¡Gracias! Tu respuesta les llegó a los novios.',
+    regaloDinero: 'Si querés ayudarnos con la luna de miel, elegí un monto o escribí el tuyo.',
+    hospedaje: 'Hospedaje',
+    hospedajeTexto: 'Si venís de lejos, estas son las opciones que nos recomiendan cerca de la fiesta.',
+    verMapa: 'Ver mapa',
+    mesa: 'Tu mesa',
+    mesaTexto: 'Escribí tu nombre y te contamos dónde te sentás.',
+    album: 'Álbum',
+    albumTexto: 'Escaneá el código y compartí tus fotos de la fiesta con nosotros.',
+    verFotos: 'Ver fotos',
+    subirFotos: 'Subir fotos',
   },
 }
 

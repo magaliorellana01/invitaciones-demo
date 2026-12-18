@@ -75,10 +75,11 @@ export const OVALO = { x: 17, y: 13, ancho: 66, alto: 71 }
 //   Funciones: calendario ("Agregar al calendario"), iconosDressCode, enlaces (playlist), musica, animaciones.
 //
 // PRO (suma hospedaje, mesa, album)
-//   Portada "Etiqueta con moño" con "Para {nombre}" cuando hay ?i=CODIGO. Usa el recorte "carpeta" (carpeta bordó abierta
-//     con una tarjeta crema con foto B/N y un moño).
-//   Hospedaje: bloque bordó con ícono, hoteles y VER MAPA. Mesa. Álbum (con la tira de fotos).
-//   Formulario de confirmación (en lugar de los botones de WhatsApp), regalo en dinero.
+//   Portada "Carpeta con moño": la carpeta (recorte "carpeta") con una etiqueta de papel colgada del moño: "Para" y el nombre del
+//     invitado (?i=CODIGO) escrito a mano, o "Con amor" sin código. Al tocar la etiqueta cae, la carpeta se va y sigue la apertura de Premium.
+//   Pases (dentro de la bienvenida): tarjeta bordó con el cupo del invitado.
+//   Hospedaje: bloque bordó con ícono, hoteles y VER MAPA. Mesa: buscador y número en la tarjeta ornamental chica. Álbum: QR sobre seda.
+//   Formulario de confirmación (en lugar de los botones de WhatsApp) y regalo en dinero (en Regalos), cada uno en una tarjeta crema claro.
 //   Funciones: invitadoPersonal, formulario, regaloDinero, album, panel, iconosAnimados.
 
 export const ORDEN = {
@@ -101,4 +102,4 @@ export const VUELO = 1150
 // Tiempos de las portadas, en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
 export const APERTURA_PREMIUM = { total: 3600 } // "Sobre de recuerdos": lacre y solapa (0-1 s), piezas (0,65-3,25 s), el sobre baja (2,8-3,5 s)
-export const APERTURA_PRO = { total: 4000 } // "Etiqueta con moño"
+export const APERTURA_PRO = { total: 4200, previa: 600 } // "Carpeta con moño": la etiqueta cae y la carpeta se va (0-0,6 s), después sigue la de Premium (previa = ms de adelanto)
