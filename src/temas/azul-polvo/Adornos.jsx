@@ -15,9 +15,9 @@ const linea = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.2, strokeLi
 
 export const Regalo = ({ className }) => (
   <svg className={className} viewBox="0 0 32 32" width="30" height="30" {...linea}>
-    <rect x="5" y="12" width="22" height="5" />
-    <path d="M7 17v10h18V17M16 12v15" />
-    <path d="M16 12c-1-4-6-6-7-3s3 3 7 3zM16 12c1-4 6-6 7-3s-3 3-7 3z" />
+    <rect x="5" y="12" width="22" height="5" pathLength="1" />
+    <path d="M7 17v10h18V17M16 12v15" pathLength="1" />
+    <path d="M16 12c-1-4-6-6-7-3s3 3 7 3zM16 12c1-4 6-6 7-3s-3 3-7 3z" pathLength="1" />
   </svg>
 )
 
@@ -83,5 +83,34 @@ export const IconoNotas = ({ className }) => (
     <path d="M18 36V11l20-4v25M18 17l20-4" />
     <circle cx="13" cy="36" r="5" />
     <circle cx="33" cy="32" r="5" />
+  </svg>
+)
+
+// Íconos de línea fina de las secciones Pro. Cada trazo lleva pathLength="1" para poder dibujarse (stroke-dashoffset).
+export const IconoEntradas = ({ className }) => (
+  <svg className={className} viewBox="0 0 32 32" width="30" height="30" {...linea}>
+    <path d="M3 8h26v5a3.500 3.500 0 0 0 0 7v4H3v-4a3.500 3.500 0 0 0 0-7z" pathLength="1" />
+    <path d="M21 9.500v2.500M21 14.500v3M21 20v2.500" pathLength="1" />
+  </svg>
+)
+
+export const IconoCama = ({ className }) => (
+  <svg className={className} viewBox="0 0 32 32" width="30" height="30" {...linea}>
+    <path d="M4 8v17M4 20h24v5M28 20v-4a3 3 0 0 0-3-3H13v7" pathLength="1" />
+    <circle cx="8.500" cy="15.500" r="2.500" pathLength="1" />
+  </svg>
+)
+
+export const IconoMesa = ({ className }) => (
+  <svg className={className} viewBox="0 0 32 32" width="30" height="30" {...linea}>
+    <ellipse cx="16" cy="13" rx="11" ry="4" pathLength="1" />
+    <path d="M16 17v9M11 26h10" pathLength="1" />
+  </svg>
+)
+
+export const IconoCamara = ({ className }) => (
+  <svg className={className} viewBox="0 0 32 32" width="30" height="30" {...linea}>
+    <path d="M5 11h5l2-3h8l2 3h5v14H5z" pathLength="1" />
+    <circle cx="16" cy="17.500" r="4.500" pathLength="1" />
   </svg>
 )

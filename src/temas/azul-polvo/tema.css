@@ -11,6 +11,10 @@
   --t-pizarra: #4f6785;
   --t-salvia: #9fb3a0;
 
+  /* dorado apagado del monograma de la portada Pro (foil: gradiente fino entre estos dos tonos) */
+  --t-dorado: #7d6228;
+  --t-dorado-claro: #a8894a;
+
   /* nombres que usan el contenedor y la capa de la portada */
   --t-fondo: var(--t-blanco);
   --t-fondo-2: var(--t-blanco);

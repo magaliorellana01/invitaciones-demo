@@ -171,3 +171,193 @@
     transition-duration: var(--az-fundido) !important;
   }
 }
+
+/* ---- Pro: "Papel vegetal" ---- */
+.az-portada--pro .az-portada__ramo {
+  /* los ramos y la acuarela se adivinan, dormidos, detrás del papel */
+  opacity: 0.9;
+  transform: scale(0.8) rotate(-3deg);
+  filter: blur(2px);
+}
+.az-portada--pro .az-portada__tinta {
+  opacity: 0.8;
+  transform: scale(0.8);
+}
+/* la tarjeta de Premium (monograma negro) se revela cuando el papel se levanta */
+.az-portada--pro .az-portada__centro {
+  opacity: 0;
+}
+.az-vegetal {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  perspective: 900px;
+  transform-origin: 50% 0;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  background: color-mix(in srgb, var(--t-blanco) 14%, transparent);
+  /* borde apenas más claro */
+  box-shadow: inset 0 0 0 7px color-mix(in srgb, var(--t-blanco) 70%, transparent);
+}
+.az-portada .az-vegetal__papel {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  opacity: 0.55;
+  mix-blend-mode: normal;
+}
+.az-vegetal__brillo {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -60%;
+  width: 45%;
+  opacity: 0;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--t-blanco) 85%, transparent), transparent);
+  rotate: 12deg;
+}
+.az-vegetal__centro {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  translate: 0 -52%;
+}
+/* monograma en foil: gradiente fino entre dos dorados apagados */
+.az-mono--foil {
+  color: var(--t-dorado);
+}
+.az-mono--foil > span:not(.az-mono__linea) {
+  display: inline-block;
+  padding-bottom: 0.16em; /* que el fondo cubra el rabito de la J */
+  margin-bottom: -0.16em;
+  background: linear-gradient(135deg, var(--t-dorado) 10%, var(--t-dorado-claro) 48%, var(--t-dorado) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.az-mono--foil .az-mono__linea {
+  background: linear-gradient(var(--t-dorado), var(--t-dorado-claro), var(--t-dorado));
+}
+/* "Para {nombre}" se escribe de izquierda a derecha */
+.az-para {
+  max-width: 86%;
+  /* más oscuro que el azul polvo: se lee sobre la acuarela difusa (≥ 4,5:1) */
+  color: color-mix(in srgb, var(--t-azul-polvo) 65%, var(--t-negro));
+  font-family: var(--t-fuente-nombres);
+  font-size: min(38px, 9.6cqw);
+  line-height: 1.15;
+  text-wrap: balance;
+  clip-path: inset(-10% 100% -10% 0);
+  animation: az-escribir 1800ms cubic-bezier(0.45, 0, 0.35, 1) 500ms forwards;
+}
+@keyframes az-escribir {
+  to {
+    clip-path: inset(-10% -4% -10% 0);
+  }
+}
+.az-portada--pro .az-portada__tocar {
+  margin-top: 8px;
+  color: var(--t-texto);
+}
+
+/* al abrir: el papel se levanta desde su borde superior, cruzado por un brillo, y corre la apertura de Premium */
+.az-portada--abriendo.az-portada--pro {
+  transition-delay: 3000ms;
+}
+.az-portada--abriendo.az-portada--pro .az-vegetal {
+  animation: az-levantar 1900ms cubic-bezier(0.55, 0, 0.3, 1) 150ms both;
+}
+.az-portada--abriendo.az-portada--pro .az-vegetal__brillo {
+  animation: az-brillo 1300ms ease 100ms both;
+}
+.az-portada--abriendo.az-portada--pro .az-portada__ramo {
+  animation: az-florecer-pro 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--az-demora) both;
+}
+.az-portada--abriendo.az-portada--pro .az-portada__tinta {
+  animation: az-tinta-pro 2400ms cubic-bezier(0.25, 0.6, 0.3, 1) 300ms both;
+}
+.az-portada--abriendo.az-portada--pro .az-portada__centro {
+  animation: az-aparece 1300ms ease 1000ms both;
+}
+@keyframes az-levantar {
+  0% {
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+  100% {
+    transform: perspective(900px) translateY(-110%) rotateX(14deg);
+  }
+}
+@keyframes az-brillo {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(520%);
+  }
+}
+@keyframes az-florecer-pro {
+  from {
+    opacity: 0.9;
+    transform: scale(0.8) rotate(-3deg);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+@keyframes az-tinta-pro {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes az-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* el papel se desvanece con la portada (600 ms) y el nombre ya está escrito */
+  .az-portada--pro .az-portada__ramo {
+    opacity: 0.9;
+    transform: none;
+    filter: blur(2px);
+  }
+  .az-para {
+    clip-path: none;
+    animation: none;
+  }
+  .az-portada--abriendo.az-portada--pro {
+    transition-delay: 0s !important;
+  }
+  .az-portada--abriendo.az-portada--pro .az-vegetal,
+  .az-portada--abriendo.az-portada--pro .az-vegetal__brillo,
+  .az-portada--abriendo.az-portada--pro .az-portada__ramo,
+  .az-portada--abriendo.az-portada--pro .az-portada__centro { animation: none !important; }
+}

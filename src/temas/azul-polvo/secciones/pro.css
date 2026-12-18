@@ -1,0 +1,402 @@
+/* Secciones y efectos del plan Pro: pases, formulario, regalo en dinero, hospedaje, mesa y álbum */
+
+/* ---- piezas comunes ---- */
+.az-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.az-campo {
+  margin: 0 0 16px;
+  text-align: left;
+}
+.az-campo > label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.az-inp {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--t-texto);
+  border-radius: 0;
+  background: transparent;
+  color: var(--t-texto);
+  font-family: var(--t-fuente-texto);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+textarea.az-inp {
+  min-height: 80px;
+  border: 1px solid var(--t-texto);
+  border-radius: 4px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+select.az-inp {
+  appearance: none;
+  padding-right: 22px;
+}
+.az-inp::placeholder {
+  color: var(--t-texto-suave);
+  opacity: 1;
+}
+.az-inp:focus-visible {
+  outline: 2px solid var(--t-pizarra);
+  outline-offset: 2px;
+}
+.az-inp[readonly] {
+  color: var(--t-texto-suave);
+}
+.az-desplegable {
+  position: relative;
+  display: block;
+}
+.az-desplegable::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--t-texto);
+  border-bottom: 1px solid var(--t-texto);
+  pointer-events: none;
+  rotate: 45deg;
+  translate: 0 -75%;
+}
+.az-error {
+  margin: 4px 0 0;
+  color: var(--t-texto);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.az-error::before {
+  content: "• ";
+}
+
+/* ---- pases ---- */
+.az-pases__fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.az-pases__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 10px;
+  border: 1px solid var(--t-azul-polvo);
+  color: var(--t-azul-polvo);
+  font-family: var(--t-fuente-serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* ---- confirmación con formulario ---- */
+.az-rsvp {
+  max-width: 320px;
+  margin: 14px auto 0;
+}
+.az-rsvp > p {
+  margin-bottom: 8px;
+}
+.az-rsvp__reserva {
+  color: var(--t-azul-polvo);
+  font-weight: 600;
+}
+.az-form {
+  margin-top: 18px;
+}
+.az-rsvp__opciones {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.az-rsvp__opciones legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.az-rsvp__opciones label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.az-rsvp__opciones input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--t-pizarra);
+}
+.az-rsvp__respuesta {
+  margin: 6px 0 12px;
+  color: var(--t-azul-polvo);
+  font-family: var(--t-fuente-serif);
+  font-size: 24px;
+  font-style: italic;
+}
+.az-rsvp--resumen .az-boton {
+  margin-top: 18px;
+}
+
+/* ---- regalo en dinero ---- */
+.az-dinero {
+  max-width: 320px;
+  margin: 18px auto 0;
+}
+.az-dinero__montos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.az-chip {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid var(--t-pizarra);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-pizarra);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.az-chip[aria-pressed="true"] {
+  background: var(--t-pizarra);
+  color: var(--t-blanco);
+}
+.az-chip:focus-visible,
+.az-boton:focus-visible {
+  outline: 2px solid var(--t-texto);
+  outline-offset: 3px;
+}
+.az-regalos__transferencia {
+  margin-top: 26px;
+}
+
+/* ---- hospedaje ---- */
+.az-hospedaje__ramito {
+  margin-top: 12px;
+}
+.az-hospedaje__lista {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.az-hospedaje__lista li {
+  padding: 22px 0 24px;
+}
+.az-hospedaje__lista li + li {
+  border-top: 1px solid color-mix(in srgb, var(--t-texto) 25%, transparent);
+}
+.az-hospedaje__nombre {
+  margin: 0;
+  font-family: var(--t-fuente-serif);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.az-hospedaje__texto {
+  max-width: 260px;
+  margin: 6px auto 16px !important;
+}
+
+/* ---- mesa ---- */
+.az-mesa__texto {
+  max-width: 260px;
+  margin: 0 auto 10px;
+}
+.az-mesa .az-campo {
+  max-width: 280px;
+  margin: 0 auto;
+}
+.az-mesa__resultado {
+  min-height: 150px;
+  padding-top: 18px;
+}
+.az-mesa__circulo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 10px !important;
+  border: 1px solid var(--t-azul-polvo);
+  border-radius: 50%;
+}
+.az-mesa__num {
+  color: var(--t-azul-polvo);
+  font-family: var(--t-fuente-serif);
+  font-size: 54px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.az-mesa__nombre {
+  color: var(--t-azul-polvo);
+  font-family: var(--t-fuente-serif);
+  font-size: 24px;
+  font-style: italic;
+}
+
+/* ---- álbum ---- */
+.az-album {
+  position: relative;
+  padding-bottom: 150px;
+  overflow: hidden;
+}
+.az-album > :not(.az-album__ramo) {
+  position: relative;
+  z-index: 1;
+}
+.az-album__texto {
+  max-width: 260px;
+  margin: 0 auto 18px;
+}
+.az-album__qr {
+  width: 180px;
+  margin: 0 auto 12px;
+  padding: 10px;
+  background: var(--t-blanco);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-texto) 22%, transparent);
+}
+.az-album__qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.az-album__enlace {
+  color: var(--t-azul-polvo);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.az-album__ramo {
+  position: absolute;
+  bottom: -14px;
+  left: -30px;
+  width: 200px;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.az-album__ramo--der {
+  right: -30px;
+  left: auto;
+  scale: -1 1; /* el mismo ramo, espejado */
+}
+.az-album__fotos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.az-album__fotos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.az-dialogo {
+  width: min(92vw, 380px);
+  max-height: 86vh;
+  padding: 24px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--t-blanco);
+  color: var(--t-texto);
+  font-family: var(--t-fuente-texto);
+  text-align: center;
+  overflow-y: auto;
+}
+.az-dialogo::backdrop {
+  background: color-mix(in srgb, var(--t-negro) 55%, transparent);
+}
+
+/* ---- efectos (solo con funciones.animaciones: .az-anima) ---- */
+/* íconos que se dibujan al entrar y después laten muy suave */
+.az-traza * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.az-anima [data-aparece="oculto"] .az-traza * {
+  stroke-dashoffset: 1;
+}
+.az-anima [data-aparece="visto"] .az-traza * {
+  transition: stroke-dashoffset 1500ms ease var(--aparece-retraso, 0ms);
+}
+.az-anima [data-aparece="visto"] .az-traza {
+  animation: az-latido 3600ms ease-in-out 1800ms infinite;
+}
+@keyframes az-latido {
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* los números de pases y de mesa aparecen con un pequeño rebote */
+.az-anima [data-aparece="oculto"].az-pases__num {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.az-anima [data-aparece="visto"].az-pases__num {
+  animation: az-rebote 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.az-anima .az-mesa__circulo {
+  animation: az-rebote 800ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes az-rebote {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .az-anima [data-aparece="visto"] .az-traza,
+  .az-anima [data-aparece="visto"].az-pases__num,
+  .az-anima .az-mesa__circulo {
+    animation: none;
+  }
+  .az-anima [data-aparece="oculto"] .az-traza * {
+    stroke-dashoffset: 0;
+  }
+  .az-anima [data-aparece="oculto"].az-pases__num {
+    opacity: 1;
+    transform: none;
+  }
+}
