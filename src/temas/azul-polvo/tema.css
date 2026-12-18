@@ -1,0 +1,30 @@
+[data-tema="azul-polvo"] {
+  --t-blanco: #ffffff;
+  --t-negro: #1c1c1e;
+  --t-texto: #26282c;
+  --t-texto-suave: #4d5560;
+  --t-linea: #26282c;
+
+  /* azules y verde del ramo: celeste empolvado (fondos y muestras), azul polvo (texto y número), azul pizarra (botones) */
+  --t-celeste: #b9cbe3;
+  --t-azul-polvo: #526e92;
+  --t-pizarra: #4f6785;
+  --t-salvia: #9fb3a0;
+
+  /* nombres que usan el contenedor y la capa de la portada */
+  --t-fondo: var(--t-blanco);
+  --t-fondo-2: var(--t-blanco);
+
+  --t-fuente-nombres: "Allura", "Snell Roundhand", cursive;
+  --t-fuente-serif: "Cormorant Garamond", Georgia, serif;
+  --t-fuente-texto: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  font-family: var(--t-fuente-texto);
+  font-weight: 400;
+  color: var(--t-texto);
+}
+/* papel de acuarela de textura sutil debajo de todo */
+[data-tema="azul-polvo"] .invitacion {
+  background-image: linear-gradient(color-mix(in srgb, var(--t-blanco) 72%, transparent), color-mix(in srgb, var(--t-blanco) 72%, transparent)), url("./assets/papel-acuarela.webp");
+  background-size: 512px 512px;
+}
