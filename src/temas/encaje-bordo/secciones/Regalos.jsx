@@ -1,8 +1,9 @@
 import { useCopiar } from '../../../comun/useCopiar.js'
 import Adorno from './Adorno.jsx'
+import Seccion from './Seccion.jsx'
 
 // Regalos sobre seda: título en crema y el marco de encaje ovalado con el texto, el alias y el CBU (con "Copiar")
-export default function Regalos({ evento, tema }) {
+export default function Regalos({ evento, tema, funciones }) {
   const { aviso, copiar } = useCopiar()
   const { textos, assets } = tema
   const datos = [
@@ -11,9 +12,10 @@ export default function Regalos({ evento, tema }) {
   ].filter(([, valor]) => valor)
 
   return (
-    <section className="eb-s eb-regalos" id="eb-regalos" style={assets.seda ? { '--eb-seda': `url("${assets.seda}")` } : undefined}>
+    <Seccion clase="eb-regalos" id="eb-regalos" funciones={funciones} style={assets.seda ? { '--eb-seda': `url("${assets.seda}")` } : undefined}>
+      <span className="eb-seda" aria-hidden="true" />
       <h2 className="eb-regalos__titulo">{textos.regalos}</h2>
-      <div className="eb-marco">
+      <div className="eb-marco" data-aparece>
         {assets.marcoOvaloSombra && <img className="eb-marco__sombra" src={assets.marcoOvaloSombra} alt="" aria-hidden="true" width="720" height="901" />}
         <span className="eb-marco__fondo" aria-hidden="true" />
         {assets.marcoOvalo && <img className="eb-marco__img" src={assets.marcoOvalo} alt="" width="640" height="821" />}
@@ -36,6 +38,6 @@ export default function Regalos({ evento, tema }) {
         </div>
       </div>
       <Adorno recorte="cisnes" assets={assets} clase="eb-adorno--cisnes" />
-    </section>
+    </Seccion>
   )
 }

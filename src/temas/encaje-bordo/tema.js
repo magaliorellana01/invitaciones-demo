@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import Extras from './Extras.jsx'
 import './tema.css'
 import './secciones/base.css'
+import './secciones/premium.css'
 
 // Imágenes del tema (en assets/, ver assets/README.md). Si un archivo no existe queda en null y no se muestra.
 const archivos = import.meta.glob('./assets/*.{jpg,jpeg,webp,png}', { eager: true, query: '?url', import: 'default' })
@@ -17,10 +18,10 @@ const musica = Object.values(audios)[0] ?? null
 
 // Recortes con transparencia (cada uno puede tener su "-sombra"), fotos y texturas
 const RECORTES = ['sobreFoto', 'marcoOvalo', 'relicario', 'lacre', 'tiraFotos', 'sobreRsvp', 'cisnes', 'corazonEncaje', 'disco', 'calas', 'tarjetaOrnamental', 'carpeta']
-const IMAGENES = [...RECORTES, ...RECORTES.map((n) => `${n}Sombra`), 'fotoCorriendo', 'seda', 'papelCrema', 'damascoBordo']
+const IMAGENES = [...RECORTES, ...RECORTES.map((n) => `${n}Sombra`), 'fotoCorriendo', 'seda', 'papelCrema', 'damascoBordo', 'historia']
 const ARCHIVO = (n) => n.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
 
-// Secciones de Premium y Pro todavía sin diseñar: muestran solo el título (secciones/Pendientes.jsx)
+// Secciones de Pro todavía sin diseñar: muestran solo el título (secciones/Pendientes.jsx)
 const pendiente = (nombre) => lazy(() => import('./secciones/Pendientes.jsx').then((m) => ({ default: m[nombre] })))
 
 const tema = {
@@ -39,9 +40,9 @@ const tema = {
     dresscode: lazy(() => import('./secciones/Dresscode.jsx')),
     regalos: lazy(() => import('./secciones/Regalos.jsx')),
     confirmacion: lazy(() => import('./secciones/Confirmacion.jsx')),
-    cuentaRegresiva: pendiente('CuentaRegresiva'),
-    programa: pendiente('Programa'),
-    historia: pendiente('Historia'),
+    cuentaRegresiva: lazy(() => import('./secciones/CuentaRegresiva.jsx')),
+    programa: lazy(() => import('./secciones/Programa.jsx')),
+    historia: lazy(() => import('./secciones/Historia.jsx')),
     hospedaje: pendiente('Hospedaje'),
     mesa: pendiente('Mesa'),
     album: pendiente('Album'),
@@ -83,6 +84,17 @@ const tema = {
     confirmar: 'Confirmar',
     noPodemos: 'No podemos ir',
     pie: 'Invitación hecha por OESTACK',
+    // Premium
+    faltan: 'Faltan',
+    cuentaLlego: '¡Llegó el día!',
+    programa: 'Nuestro día',
+    historia: 'Nuestra historia',
+    // texto de la historia (editable): evento.historia lo reemplaza
+    historiaTexto: 'Nos conocimos entre risas y cafés, y desde entonces no dejamos de elegirnos. Hoy, rodeados de quienes más queremos, damos juntos el próximo paso.',
+    playlist: 'Playlist',
+    playlistTexto: 'Sumá la canción que no puede faltar en la pista.',
+    sumarCancion: 'Sumar canción',
+    agendar: 'Agregar al calendario',
   },
 }
 

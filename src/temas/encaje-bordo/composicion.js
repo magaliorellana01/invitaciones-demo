@@ -19,6 +19,11 @@ export const COLLAGE = {
   tarjetaFecha: { x: 46, y: 190, ancho: 46, rot: 1.5, z: 2 }, // bordó con esquinas recortadas: fecha en Pinyon + hora y lugar
 }
 
+// Proporción (alto / ancho) de las tarjetas hechas en CSS; los recortes usan DIMENSIONES
+export const ASPECTO = { tarjetaNombres: 3 / 2, tarjetaFecha: 58 / 41 }
+// Qué recorte es cada objeto de la tapa (los que no están son tarjetas en CSS)
+export const RECORTE_DE = { sobreFoto: 'sobreFoto', calasArriba: 'calas', lacre: 'lacre' }
+
 // Alto del collage en % del ancho (para reservar el espacio antes de que carguen las imágenes)
 export const COLLAGE_ALTO = 264
 
@@ -78,11 +83,22 @@ export const OVALO = { x: 17, y: 13, ancho: 66, alto: 71 }
 
 export const ORDEN = {
   estandar: ['bienvenida', 'lugar', 'dresscode', 'regalos', 'confirmacion'],
-  premium: ['bienvenida', 'programa', 'historia', 'cuentaRegresiva', 'lugar', 'dresscode', 'regalos', 'confirmacion'],
-  pro: ['bienvenida', 'programa', 'historia', 'cuentaRegresiva', 'lugar', 'dresscode', 'hospedaje', 'mesa', 'regalos', 'album', 'confirmacion'],
+  premium: ['bienvenida', 'cuentaRegresiva', 'lugar', 'programa', 'historia', 'dresscode', 'regalos', 'confirmacion'],
+  pro: ['bienvenida', 'cuentaRegresiva', 'lugar', 'programa', 'historia', 'dresscode', 'hospedaje', 'mesa', 'regalos', 'album', 'confirmacion'],
 }
+
+// Portada Premium "Sobre de recuerdos": cada pieza de la tapa sale del sobre, gira y cae en su lugar.
+// retraso: ms desde el toque; giro: grados con los que sale (se corrige hasta 0). Duración de cada vuelo: VUELO ms.
+export const PIEZAS_PORTADA = {
+  sobreFoto: { retraso: 650, giro: -14 },
+  tarjetaNombres: { retraso: 1050, giro: 12 },
+  calasArriba: { retraso: 1400, giro: -26 },
+  tarjetaFecha: { retraso: 1700, giro: -10 },
+  lacre: { retraso: 2100, giro: 40 },
+}
+export const VUELO = 1150
 
 // Tiempos de las portadas, en milisegundos desde el toque (valores de partida)
 export const APERTURA_SIMPLE = { fundido: 600 } // Estándar (y Premium/Pro con prefers-reduced-motion)
-export const APERTURA_PREMIUM = { total: 3600 } // "Sobre de recuerdos"
+export const APERTURA_PREMIUM = { total: 3600 } // "Sobre de recuerdos": lacre y solapa (0-1 s), piezas (0,65-3,25 s), el sobre baja (2,8-3,5 s)
 export const APERTURA_PRO = { total: 4000 } // "Etiqueta con moño"

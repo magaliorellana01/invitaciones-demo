@@ -33,7 +33,7 @@ export function Recorte({ recorte, assets, children, diferida = false }) {
 export default function Adorno({ recorte, assets, clase = '', foto = false }) {
   if (!assets[recorte]) return null
   return (
-    <span className={`eb-adorno ${clase}`} aria-hidden="true">
+    <span className={`eb-adorno ${clase}`} data-aparece aria-hidden="true">
       <Recorte recorte={recorte} assets={assets} diferida>
         {foto && assets.fotoCorriendo && (
           <img

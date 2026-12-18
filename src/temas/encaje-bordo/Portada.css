@@ -98,3 +98,215 @@
     transition-duration: var(--eb-fundido) !important;
   }
 }
+
+/* ---- Premium y Pro: "Sobre de recuerdos" (solo transform, opacity, filter y las propiedades individuales translate/rotate/scale) ---- */
+.eb-portada--animada {
+  container-type: size; /* cqh: la altura de la pantalla, para ubicar la boca del sobre */
+  position: relative;
+  overflow: hidden;
+}
+.eb-sobre--animado {
+  perspective: 900px;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  z-index: 1;
+  animation: eb-balanceo 5s ease-in-out infinite alternate;
+}
+@keyframes eb-balanceo {
+  from {
+    rotate: -0.6deg;
+  }
+  to {
+    rotate: 0.6deg;
+  }
+}
+.eb-sobre__fondo,
+.eb-sobre__frente,
+.eb-sobre__cara {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+/* el interior: oscuro, se ve cuando la solapa se abre */
+.eb-sobre__fondo {
+  border-radius: var(--t-radio);
+  background-color: color-mix(in srgb, var(--t-bordo) 62%, black);
+  box-shadow: var(--t-sombra-objeto);
+}
+/* el frente: todo el sobre menos el triángulo de la solapa */
+.eb-sobre__frente,
+.eb-sobre__cara--frente {
+  background-color: var(--t-bordo);
+  background-image: url("./assets/damasco-bordo.webp");
+  background-size: 128px 128px;
+}
+.eb-sobre__frente {
+  border-radius: var(--t-radio);
+  clip-path: polygon(0 0, 50% 57.14%, 100% 0, 100% 100%, 0 100%);
+}
+.eb-sobre__frente svg,
+.eb-sobre__cara svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: color-mix(in srgb, var(--t-crema) 55%, transparent);
+}
+.eb-sobre__frente path,
+.eb-sobre__cara path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+}
+.eb-sobre__solapa {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.eb-sobre__cara {
+  clip-path: polygon(0 0, 100% 0, 50% 57.14%);
+  backface-visibility: hidden;
+}
+.eb-sobre__cara--dorso {
+  background-color: color-mix(in srgb, var(--t-bordo) 78%, black);
+  transform: rotateY(180deg); /* el triángulo es simétrico: queda espalda con espalda con la cara frontal */
+}
+.eb-portada__piezas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+}
+.eb-portada__piezas .eb-collage {
+  background: none;
+}
+
+/* apertura: lacre (0-0,6 s), solapa (0,25-1,05 s), piezas (0,65-3,25 s), el sobre baja y se va (2,8-3,5 s) */
+.eb-portada--abriendo .eb-sobre__lacre {
+  animation: eb-lacre-va 700ms cubic-bezier(0.4, 0, 0.9, 0.6) both;
+}
+@keyframes eb-lacre-va {
+  to {
+    translate: 24cqw -30cqw;
+    rotate: 140deg;
+    scale: 1.2;
+    opacity: 0;
+  }
+}
+.eb-portada--abriendo .eb-sobre__solapa {
+  animation: eb-solapa 800ms cubic-bezier(0.5, 0, 0.3, 1) 250ms both;
+}
+@keyframes eb-solapa {
+  to {
+    transform: rotateX(-180deg);
+  }
+}
+.eb-portada--abriendo .eb-portada__tocar {
+  animation: eb-tocar-va 400ms ease both;
+}
+@keyframes eb-tocar-va {
+  to {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.eb-portada--abriendo .eb-sobre--animado {
+  animation: eb-sobre-baja 700ms ease-in 2800ms both;
+}
+@keyframes eb-sobre-baja {
+  from {
+    translate: 0 0;
+    opacity: 1;
+  }
+  to {
+    translate: 0 14cqw;
+    opacity: 0;
+  }
+}
+/* cada pieza sale de la boca del sobre, sube, gira y cae en su lugar */
+.eb-obj--sale {
+  animation: eb-sale var(--eb-vuelo) cubic-bezier(0.3, 0.7, 0.25, 1) var(--eb-retraso) both paused;
+}
+.eb-portada--abriendo .eb-obj--sale {
+  animation-play-state: running;
+}
+@keyframes eb-sale {
+  0% {
+    translate: var(--dx) var(--dy);
+    scale: 0.3;
+    rotate: var(--r0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  45% {
+    translate: calc(var(--dx) * 0.2) calc(var(--dy) * 0.2 - 16cqw);
+    scale: 1.14;
+    rotate: calc(var(--r0) * -0.35);
+    opacity: 1;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1;
+    rotate: 0deg;
+    opacity: 1;
+  }
+}
+/* la sombra: grande y tenue en el aire, más chica y marcada al apoyar */
+.eb-obj--sale .eb-obj__sombra {
+  animation: eb-sombra var(--eb-vuelo) ease-in-out var(--eb-retraso) both paused;
+}
+.eb-portada--abriendo .eb-obj--sale .eb-obj__sombra {
+  animation-play-state: running;
+}
+@keyframes eb-sombra {
+  0%,
+  45% {
+    scale: 1.3;
+    opacity: 0.35;
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.eb-tarjeta.eb-obj--sale {
+  animation: eb-sale var(--eb-vuelo) cubic-bezier(0.3, 0.7, 0.25, 1) var(--eb-retraso) both paused, eb-sombra-css var(--eb-vuelo) ease-in-out var(--eb-retraso) both paused;
+}
+.eb-portada--abriendo .eb-tarjeta.eb-obj--sale {
+  animation-play-state: running;
+}
+@keyframes eb-sombra-css {
+  0%,
+  45% {
+    filter: drop-shadow(0 28px 22px color-mix(in srgb, black 12%, transparent));
+  }
+  100% {
+    filter: var(--t-sombra-recorte);
+  }
+}
+/* antes de tocar, las piezas esperan dentro del sobre (animación en pausa, opacidad 0 por el fill-mode) */
+
+/* movimiento reducido: sin balanceo ni vuelos; se muestra el sobre y se funde (600 ms) */
+@media (prefers-reduced-motion: reduce) {
+  .eb-portada--animada .eb-portada__piezas {
+    display: none;
+  }
+  .eb-portada--animada .eb-sobre--animado,
+  .eb-portada--animada .eb-sobre__lacre,
+  .eb-portada--animada .eb-sobre__solapa,
+  .eb-portada--animada .eb-portada__tocar {
+    animation: none !important;
+  }
+  .eb-portada--abriendo {
+    opacity: 0;
+    transition: opacity var(--eb-fundido) ease !important;
+  }
+}
